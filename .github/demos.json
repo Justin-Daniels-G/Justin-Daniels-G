@@ -5,7 +5,7 @@
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "606b74f3b8fb20fd1104d05b40c4f1b2e7684dee"
+    "revision": "e4bea739e28075814dba6624dc3011d3d462582a"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
@@ -13,6 +13,6 @@
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
-    "revision": "2c1ee309ae250d8218de263aa200e3bef5ea5d4d"
+    "revision": "205dfca8a9fdc58b567a97079bcf5ab99274d1d3"
   }
 }

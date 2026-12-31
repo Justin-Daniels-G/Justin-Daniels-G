@@ -37,6 +37,13 @@ def run():
                 if filename == 'broadband':
                     page.locator('#est').click()
                     assert '23,815' in page.locator('#detail').inner_text()
+                    page.locator('#swap').click()
+                    assert '23,809' in page.locator('#mismatch').inner_text()
+                    page.locator('#swap').click()
+                    assert page.locator('#mismatch').is_hidden()
+                    page.locator('#replay').click()
+                    assert '2,182,895' in page.locator('#proof').inner_text()
+                    assert '23,815' in page.locator('#detail').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'), (filename,width)
                 assert not errors, errors
                 print(filename,width,'passed')
