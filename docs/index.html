@@ -4,68 +4,105 @@
 <title>Justin Gallegos · Data science and analytics engineering</title>
 <meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore bike rental forecasts, delivery delays, model evaluation and SQL data checks.">
 <style>
-:root{color-scheme:light;--ink:#142f38;--green:#056e5a;--light:#d4dfdb}
-*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
-main{max-width:1130px;margin:auto;padding:0 34px}nav,footer,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-nav{padding:24px 0;border-bottom:1px solid var(--light)}
-nav strong{font-size:20px;letter-spacing:-.6px}a{color:var(--green);font-weight:650;text-underline-offset:4px;font-size:14px}
-a:hover{color:#984322}a:focus-visible{outline:3px solid #df813b;outline-offset:5px}
-h1,h2,p{margin:0}header{padding-block:38px 30px}h1,h2{font:400 clamp(36px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-1.8px}
-.education{display:flex;flex-wrap:wrap;gap:4px 20px;margin:13px 0 0;color:var(--green);font-size:15px;font-weight:600}
-header p{max-width:750px;color:#3e555e;margin-top:15px;font-size:17px}
-h2{font-size:31px;line-height:1.15;letter-spacing:-.7px;margin:11px 0 13px}small{font:700 12px/1.45 Consolas,monospace;letter-spacing:.9px;text-transform:uppercase;color:var(--green)}
-.feature,.panel{padding:30px;border-radius:17px}
-.feature{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:36px;background:#112d37;color:#fff}
-.feature small,.feature a{color:#94ead0}.feature a:hover{color:white}.feature p{color:#dbe7eb}
-.feature .links{justify-content:flex-start;gap:20px}
-.feature .button{background:#a9f0d0;color:#112d37}.feature .button:hover{background:white;color:#112d37}
-.button{border-radius:8px;background:#143c45;color:white;text-decoration:none;padding:11px 15px;display:inline-block}.button:hover{background:#056e5a;color:white}
-figure{margin:0;background:#1c3c47;border-radius:12px;padding:22px}
-figcaption{font-size:14px;font-weight:650;color:#ebf6f4;margin-bottom:18px}
-.metric{display:grid;grid-template-columns:125px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:9px 0 14px}
-.track{position:relative;height:20px;background:#264c57;border-radius:3px}
-.track:before{content:"";position:absolute;left:0;top:-6px;bottom:-6px;border-left:1px solid #bdcfd4}
-.track i{position:absolute;top:3px;height:14px;border-radius:2px;left:0;background:#7ce5bf}
-.metric b{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
-figure p{font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin:19px 0 30px}
-.panel{display:flex;flex-direction:column;background:#fff;border:1px solid var(--light)}
-.panel p{color:#415962;margin-bottom:24px}
-.links{margin-top:24px}.panel .links{margin-top:auto;gap:12px 16px}.panel{padding:24px}.panel .links a{font-size:13px}.panel .links a:last-child{margin-right:3px}
-footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18px 0 36px}
-@media(max-width:1080px){.panel .links{align-items:flex-start;flex-direction:column}}
-@media(max-width:960px){main{padding:0 20px}.feature,.grid{grid-template-columns:1fr}.feature,.panel{padding:22px}.grid{gap:14px}.panel .links{align-items:center;flex-direction:row}.feature{gap:24px}.metric{grid-template-columns:98px 1fr 62px;gap:8px}figure{padding:14px}.metric b{font-size:13px}header{padding-block:26px}.links{gap:11px}.button{padding:9px 11px}h2{font-size:27px}}
-@media(max-width:420px){main{padding:0 12px}.panel,.feature{padding:17px}.metric{font-size:11px;grid-template-columns:96px 1fr 38px;gap:5px}.metric b{font-size:12px}nav strong{font-size:18px}}
-</style></head><body><main>
-<nav><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G">GitHub profile ↗</a></nav>
-<header><h1>Data science &amp; analytics engineering</h1>
-<p>I build reporting pipelines, automate data checks, and test predictive models. These projects use public datasets and fictional records.</p>
-<p class="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics with a minor in Computer Science</span></p></header>
-<section class="feature">
-<div><small>Urban mobility · Python, SQL &amp; Jupyter</small><h2>How busy will tomorrow be?</h2>
-<p>I tested four ways to forecast bike rentals. Ridge regression cut average error by 27.3% compared with repeating last week. Its lead over boosted trees depended on <a href="mobility.html#stability">which weeks I scored</a>.</p>
-<div class="links"><a class="button" href="mobility.html">Explore forecasts →</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code &amp; notebook ↗</a></div></div>
-<figure><figcaption>Mean absolute error · rentals per five-hour window</figcaption>
-<div class="metric">Last week<span class="track"><i style="width:100.00%;background:#85b8fe"></i></span><b>442.1</b></div>
-<div class="metric">4-week median<span class="track"><i style="width:88.87%;background:#85b8fe"></i></span><b>392.9</b></div>
-<div class="metric">Boosted trees<span class="track"><i style="width:74.24%;background:#85b8fe"></i></span><b>328.2</b></div>
-<div class="metric">Ridge<span class="track"><i style="width:72.74%;background:#7ce5bf"></i></span><b>321.6</b></div>
-<p>Lower is better. I scored 271 complete windows from October through December 2012.</p></figure>
+:root{--paper:#fbfaf6;--ink:#20211f;--blue:#2246b5;--muted:#595b59;--line:#c7c8c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{width:min(1120px,90%);margin:0 auto;padding:clamp(36px,5vw,74px) 0;display:grid;grid-template-columns:29% 1fr;gap:9%;align-items:start}
+h1,h2,h3,p,figure{margin:0}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(60px,6vw,86px);letter-spacing:-.055em;line-height:.94}
+h1 span{display:block}
+header{align-self:start}
+@media(min-width:901px) and (min-height:800px){header{position:sticky;top:28px}}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,summary:hover{color:#933413}a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.bio{margin:22px 0 16px;font-size:17px;max-width:36ch}
+.education{text-wrap:balance;font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:16px}
+.education span{display:block}
+.profile,article nav,footer{font-size:14px}
+figure{margin-top:36px;max-width:290px}
+svg{display:block;width:100%;overflow:visible}
+polyline{stroke:var(--blue);stroke-width:1.5;fill:none;stroke-linejoin:round}
+svg text{font:10px monospace;fill:var(--muted)}
+figcaption{font:italic 14px/1.5 Georgia,serif;color:var(--muted);margin-top:9px}
+figcaption a{color:inherit}
+h2{font-size:16px;font-weight:600;border-bottom:2px solid;padding-bottom:12px}
+article{padding:23px 0 24px;border-bottom:1px solid var(--line)}
+h3{font-size:clamp(28px,2.7vw,36px);letter-spacing:-.035em;line-height:1.15}
+h3 a{color:inherit;text-decoration:none}
+h3 a:hover{text-decoration:underline}
+article p{margin:8px 0 13px;max-width:66ch;color:#343734;text-wrap:pretty}
+article nav,footer,.work-head{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.work-head{justify-content:space-between}
+.tools{font:13px/1.5 "Courier New",monospace;color:var(--muted)}
+article nav a:first-child{font-weight:600}
+footer{padding:19px 0 0;column-gap:16px}
+footer a{color:var(--muted)}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;color:var(--muted);width:fit-content}
+table{margin-top:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{font-weight:bold;text-align:left;margin-bottom:8px}
+th,td{padding:5px 0;border-bottom:1px dotted var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:1050px){main{gap:6%;grid-template-columns:31% 1fr}}
+@media(max-width:900px){main{display:block;width:min(90%,690px)}header{margin-bottom:36px;position:relative;min-height:290px}h1 span{display:inline}.bio{max-width:60%}figure{position:absolute;width:34%;top:50px;right:0}.education{max-width:62%}figcaption{font-size:12px}}
+@media(max-width:670px){main{width:89%;padding:28px 0}figure{position:static;width:100%;margin:24px auto 0;max-width:330px;display:flex;align-items:center;gap:16px}svg{width:59%;flex-shrink:0}figcaption{margin:0}.education,.bio{max-width:none}.bio{margin:13px 0 10px;font-size:16px}h1{font-size:clamp(35px,11.6vw,56px)}header{margin-bottom:24px;min-height:0}.work-head{display:block}.tools{display:block;margin-top:4px}article{padding:20px 0}article nav{gap:9px 13px;font-size:13px}footer strong{width:100%}}
+@media print{header{position:static}article{break-inside:avoid}}
+</style></head>
+<body>
+<main>
+<header>
+<h1>Justin <span>Gallegos</span></h1>
+<p class="bio">I build reporting pipelines, automate analysis, and test how well predictive models hold up on new data.</p>
+<p class="education"><span>M.S. in Data Science</span>B.S. in Applied Mathematics with a minor in Computer Science</p>
+<a class="profile" href="https://github.com/Justin-Daniels-G">GitHub profile</a>
+<figure>
+<svg viewBox="0 0 266 171" role="img" aria-labelledby="rental-title rental-desc">
+<title id="rental-title">A week of Capital Bikeshare rentals</title>
+<desc id="rental-desc">Seven profiles of hourly rentals, Monday through Sunday, October 1–7, 2012. Weekday commute peaks give way to broader weekend peaks.</desc>
+<text x="0" y="68">Mo</text><polyline points="32,63.4 42,65.0 52,65.3 62,65.6 72,65.4 82,63.9 92,57.2 102,38.5 112,21.3 122,46.6 132,55.8 142,50.5 152,47.6 162,48.6 172,52.1 182,47.2 192,39.8 202,17.2 212,31.1 222,36.6 232,51.1 242,53.6 252,54.2 262,60.0"/>
+<text x="0" y="82">Tu</text><polyline points="32,78.2 42,79.4 52,79.9 62,79.7 72,79.4 82,77.5 92,69.8 102,65.2 112,72.4 122,75.1 132,77.4 142,74.4 152,74.1 162,71.2 172,70.7 182,68.1 192,58.7 202,39.2 212,40.8 222,57.5 232,62.6 242,63.5 252,66.3 262,74.4"/>
+<text x="0" y="96">We</text><polyline points="32,91.0 42,92.9 52,93.5 62,93.6 72,93.4 82,92.1 92,83.9 102,64.6 112,47.9 122,73.4 132,84.0 142,80.9 152,73.6 162,78.1 172,79.7 182,75.8 192,66.8 202,41.7 212,47.8 222,60.2 232,65.7 242,82.1 252,80.3 262,81.5"/>
+<text x="0" y="110">Th</text><polyline points="32,103.7 42,106.6 52,107.3 62,107.4 72,107.4 82,105.8 92,100.4 102,85.7 112,65.9 122,87.5 132,97.9 142,95.8 152,91.6 162,91.2 172,92.8 182,89.5 192,79.7 202,56.6 212,57.4 222,77.6 232,82.9 242,89.7 252,94.8 262,99.2"/>
+<text x="0" y="124">Fr</text><polyline points="32,116.2 42,119.4 52,121.4 62,121.1 72,121.4 82,119.7 92,114.2 102,97.6 112,77.3 122,100.1 132,107.2 142,104.7 152,95.3 162,97.8 172,99.2 182,95.2 192,85.9 202,70.7 212,78.6 222,93.5 232,100.8 242,106.8 252,107.0 262,112.3"/>
+<text x="0" y="138">Sa</text><polyline points="32,125.1 42,128.0 52,131.7 62,132.8 72,135.4 82,135.4 92,134.3 102,131.2 112,124.3 122,113.5 132,105.3 142,99.1 152,93.6 162,95.5 172,103.2 182,100.7 192,98.4 202,101.2 212,107.8 222,116.6 232,121.9 242,123.7 252,125.5 262,125.8"/>
+<text x="0" y="152">Su</text><polyline points="32,142.8 42,143.8 52,145.8 62,148.7 72,149.4 82,149.4 92,148.7 102,148.0 112,146.5 122,145.1 132,139.5 142,130.8 152,127.7 162,131.8 172,132.1 182,132.6 192,131.0 202,141.1 212,144.0 222,143.5 232,143.4 242,143.6 252,145.5 262,145.4"/>
+<text x="32" y="168">0h</text><text x="92" y="168" text-anchor="middle">6</text><text x="152" y="168" text-anchor="middle">12</text><text x="212" y="168" text-anchor="middle">18</text><text x="262" y="168" text-anchor="end">23</text>
+</svg>
+<figcaption>Hourly bike rentals, Oct. 1–7, 2012. <a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/data/README.md">H. Fanaee-T, UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+</figure>
+</header>
+<section aria-labelledby="work">
+<h2 id="work">Selected projects</h2>
+<article>
+<div class="work-head"><h3><a href="mobility.html">Urban Mobility Forecasting</a></h3><span class="tools">Python / SQL / Jupyter</span></div>
+<p>Ridge regression cut bike rental forecast error by 27.3% compared with repeating the prior week. Excluding December 8–14 from scoring put boosted trees ahead.</p>
+<nav aria-label="Forecasting"><a class="button" href="mobility.html">Explore forecasts</a><a href="mobility.html#stability">Compare weeks</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code &amp; notebook</a></nav>
+<details><summary>See the four model scores</summary>
+<table><caption>Mean absolute error across 271 five-hour windows, October–December 2012</caption>
+<thead><tr><th>Method</th><th>Rentals per window</th></tr></thead>
+<tbody><tr><td>Last week</td><td>442.1</td></tr><tr><td>Four-week median</td><td>392.9</td></tr><tr><td>Boosted trees</td><td>328.2</td></tr><tr><td>Ridge regression</td><td>321.6</td></tr></tbody></table>
+</details></article>
+<article>
+<div class="work-head"><h3><a href="fulfillment.html">Fulfillment Intelligence</a></h3><span class="tools">DuckDB / Python</span></div>
+<p>I traced 1.24 million scans to 200,000 synthetic orders. After accounting for changes in the shipment mix, I found that parcels at one site waited an extra 146 minutes for pickup.</p>
+<nav aria-label="Fulfillment"><a class="button" href="fulfillment.html">Test earlier pickups</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code &amp; notebook</a></nav>
+</article>
+<article>
+<div class="work-head"><h3><a href="relay.html">Relay</a></h3><span class="tools">Python / scikit-learn</span></div>
+<p>A support classifier missed a callback request. In a follow-up test, a keyword rule caught all 36 requests for help. It also transferred all 12 people who said “No callback needed.”</p>
+<nav aria-label="Relay"><a class="button" href="relay.html">Inspect the miss</a><a href="relay.html#challenge">Compare messages</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests</a></nav>
+</article>
+<article>
+<div class="work-head"><h3><a href="controls.html">Analytics Control Room</a></h3><span class="tools">SQL / SQLite</span></div>
+<p>A $24 bill became $72 when a query joined two charges to three support tickets. I used a fictional ledger to show why checking for duplicate accounts missed the error.</p>
+<nav aria-label="Billing"><a class="button" href="controls.html">Trace the join</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code &amp; tests</a></nav>
+</article>
+<article>
+<div class="work-head"><h3><a href="broadband.html">Public Data Lab</a></h3><span class="tools">Python / SQLite</span></div>
+<p>I compared Census estimates for 16 Colorado counties. Denver ranked first by the number of households without a broadband subscription and tied for ninth by share.</p>
+<nav aria-label="County analysis"><a class="button" href="broadband.html">Compare counties</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code &amp; sources</a></nav>
+</article>
+<footer><strong>Earlier work</strong><a class="button" href="cash-flow.html">Cash flow</a><a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Cash flow source</a><a href="https://github.com/Justin-Daniels-G/deck_of_cards">Sampling in C++</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site source</a></footer>
 </section>
-<div class="grid">
-<article class="panel"><small>Fulfillment Intelligence · DuckDB &amp; Python</small><h2>Why did more orders arrive late?</h2>
-<p>I traced 1.24 million scans to 200,000 synthetic orders. At one site, parcels waited an extra 146 minutes for pickup after adjusting for the mix of shipments.</p>
-<div class="links"><a class="button" href="fulfillment.html">Test earlier pickups →</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code &amp; notebook ↗</a></div></article>
-<article class="panel"><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
-<p>A missed callback prompted a <a href="relay.html#challenge">test with paired messages</a>. A keyword rule caught every explicit request for help but also transferred 12 people who declined a call.</p>
-<div class="links"><a class="button" href="relay.html">Inspect the miss →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></article>
-<article class="panel"><small>Analytics Control Room · SQL</small><h2>How did a $24 bill become $72?</h2>
-<p>A join counted each charge three times. Compare the two SQL queries to see why checking for duplicate accounts missed the error.</p>
-<div class="links"><a class="button" href="controls.html">Trace the error →</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code &amp; tests ↗</a></div></article>
-<article class="panel"><small>Public Data Lab · Python &amp; SQLite</small><h2>Can a bad join pass a totals check?</h2>
-<p>Swap two counties’ rates in a simulation with Census estimates. The household total stays the same, but the estimated subscription gap changes by 23,809 households.</p>
-<div class="links"><a class="button" href="broadband.html">Test the join →</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code &amp; sources ↗</a></div></article>
-</div>
-<div class="row" style="margin-bottom:24px"><strong>Earlier work</strong> &nbsp; <a class="button" href="cash-flow.html">Cash flow demo →</a> &nbsp; <a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Jupyter notebook ↗</a></div>
-<footer><span>Justin Gallegos</span><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">View the repository ↗</a></footer>
 </main></body></html>
