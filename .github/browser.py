@@ -1,0 +1,48 @@
+"""Smoke-test the published documents in an installed Chromium browser."""
+from pathlib import Path
+import json
+import shutil
+from playwright.sync_api import sync_playwright
+
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
+
+
+def run():
+    demos = json.loads(Path(__file__).with_name('demos.json').read_text(encoding='utf-8'))
+    with sync_playwright() as runner:
+        executable = shutil.which('google-chrome') or shutil.which('chromium')
+        browser = runner.chromium.launch(executable_path=executable, headless=True)
+        for width in (390, 1366):
+            page = browser.new_page(viewport={'width':width, 'height':900})
+            errors = []
+            page.on('pageerror', lambda exc: errors.append(str(exc)))
+            for filename in ['index', *(Path(name).stem for name in demos)]:
+                page.goto((DOCS / (filename + '.html')).as_uri())
+                page.locator('h1').wait_for()
+                if filename == 'index':
+                    links = [a.get_attribute('href') for a in page.locator('a.button').all()]
+                    assert sorted(links) == sorted(demos), links
+                if filename == 'controls':
+                    page.locator('#fix').click()
+                    assert '$1,037' in page.locator('#content').inner_text()
+                if filename == 'relay':
+                    page.locator('#jump').click()
+                    assert 'T34' in page.locator('#trace').inner_text()
+                if filename == 'cash-flow':
+                    assert '180.00' in page.locator('#change').inner_text()
+                    page.locator('#month').select_option('2025-02')
+                    assert '$1,835.00' in page.locator('#cards').inner_text()
+                    page.get_by_role('button', name='Other', exact=True).click()
+                    assert '$260.00' in page.locator('#body').inner_text()
+                if filename == 'broadband':
+                    page.locator('#est').click()
+                    assert '23,815' in page.locator('#detail').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'), (filename,width)
+                assert not errors, errors
+                print(filename,width,'passed')
+            page.close()
+        browser.close()
+
+
+if __name__ == '__main__':
+    run()

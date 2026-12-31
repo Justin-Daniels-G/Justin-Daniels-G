@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Gallegos · Data science and analytics engineering</title>
+<meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore classification errors, SQL joins, household cash flow and public Census estimates.">
+<style>
+:root{color-scheme:light;--ink:#142f38;--green:#056e5a;--light:#d4dfdb}
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:0 34px}nav,footer,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:24px 0;border-bottom:1px solid var(--light)}
+nav strong{font-size:20px;letter-spacing:-.6px}a{color:var(--green);font-weight:650;text-underline-offset:4px;font-size:14px}
+a:hover{color:#984322}a:focus-visible{outline:3px solid #df813b;outline-offset:5px}
+h1,h2,p{margin:0}header{padding-block:38px 30px}h1,h2{font:400 clamp(36px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-1.8px}
+header p{max-width:750px;color:#3e555e;margin-top:15px;font-size:17px}
+h2{font-size:31px;line-height:1.15;letter-spacing:-.7px;margin:11px 0 13px}small{font:700 12px/1.45 Consolas,monospace;letter-spacing:.9px;text-transform:uppercase;color:var(--green)}
+.feature,.panel{padding:30px;border-radius:17px}
+.feature{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:36px;background:#112d37;color:#fff}
+.feature small,.feature a{color:#94ead0}.feature a:hover{color:white}.feature p{color:#dbe7eb}
+.feature .links{justify-content:flex-start;gap:20px}
+.feature .button{background:#a9f0d0;color:#112d37}.feature .button:hover{background:white;color:#112d37}
+.button{border-radius:8px;background:#143c45;color:white;text-decoration:none;padding:11px 15px;display:inline-block}.button:hover{background:#056e5a;color:white}
+figure{margin:0;background:#1c3c47;border-radius:12px;padding:22px}
+figcaption{font-size:14px;font-weight:650;color:#ebf6f4;margin-bottom:18px}
+.metric{display:grid;grid-template-columns:125px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:9px 0 14px}
+.track{position:relative;height:20px;background:#264c57;border-radius:3px}
+.track:before{content:"";position:absolute;left:0;top:-6px;bottom:-6px;border-left:1px solid #bdcfd4}
+.track i{position:absolute;top:3px;height:14px;border-radius:2px;left:0;background:#7ce5bf}
+.metric b{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+figure p{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin:19px 0 30px}
+.panel{display:flex;flex-direction:column;background:#fff;border:1px solid var(--light)}
+.panel p{color:#415962;margin-bottom:24px}
+.links{margin-top:24px}.panel .links{margin-top:auto;gap:12px 16px}.panel{padding:24px}.panel .links a{font-size:13px}.panel .links a:last-child{margin-right:3px}
+footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18px 0 36px}
+@media(max-width:1080px){.panel .links{align-items:flex-start;flex-direction:column}}
+@media(max-width:960px){main{padding:0 20px}.feature,.grid{grid-template-columns:1fr}.feature,.panel{padding:22px}.grid{gap:14px}.panel .links{align-items:center;flex-direction:row}.feature{gap:24px}.metric{grid-template-columns:98px 1fr 62px;gap:8px}figure{padding:14px}.metric b{font-size:13px}header{padding-block:26px}.links{gap:11px}.button{padding:9px 11px}h2{font-size:27px}}
+@media(max-width:420px){main{padding:0 12px}.panel,.feature{padding:17px}.metric{font-size:11px;grid-template-columns:103px 1fr 30px;gap:5px}.metric b{font-size:12px}nav strong{font-size:18px}}
+</style></head><body><main>
+<nav><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G">GitHub profile ↗</a></nav>
+<header><h1>Data science &amp; analytics engineering</h1>
+<p>I build reporting pipelines, design automation systems, and test predictive models. Explore four projects built with fictional records and public U.S. Census Bureau estimates.</p></header>
+<section class="feature">
+<div><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
+<p>On 36 synthetic requests, the second policy caught seven more required handoffs. I would still hold the release. It missed a direct request for a callback.</p>
+<div class="links"><a class="button" href="relay.html">Inspect the missed request →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></div>
+<figure><figcaption>Routing errors across 36 test cases</figcaption>
+<p><b>Missed required transfers</b></p>
+<div class="metric">Baseline<span class="track"><i style="width:100%;background:#85b8fe"></i></span><b>8</b></div>
+<div class="metric">With checks<span class="track"><i style="width:12.5%"></i></span><b>1</b></div>
+<p><b>Unnecessary transfers</b></p>
+<div class="metric">Baseline<span class="track"><i style="width:37.5%;background:#85b8fe"></i></span><b>3</b></div>
+<div class="metric">With checks<span class="track"><i style="width:62.5%"></i></span><b>5</b></div>
+<p>The checks reduced misses but added two unnecessary transfers.</p></figure>
+</section>
+<div class="grid">
+<article class="panel"><small>Analytics Control Room · SQL</small><h2>Can a unique row hide a duplicate?</h2>
+<p>Two charges joined to three tickets turned a $24 total into $72. Trace the error through a fictional membership ledger and compare two SQL queries.</p>
+<div class="links"><a class="button" href="controls.html">Trace the error →</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code &amp; tests ↗</a></div></article>
+<article class="panel"><small>Cash flow · Jupyter &amp; pandas</small><h2>Why did a higher income leave less to save?</h2>
+<p>Income rose $100 and the balance fell $180. Follow a purchase and refund through 19 fictional household transactions to see where the money went.</p>
+<div class="links"><a class="button" href="cash-flow.html">Explore the ledger →</a><a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Notebook &amp; code ↗</a></div></article>
+<article class="panel"><small>Public Data Lab · SQLite</small><h2>Which county ranks first?</h2>
+<p>Compare Census Bureau estimates for 16 Colorado counties. Switch between household counts and percentages to see why the leader changes.</p>
+<div class="links"><a class="button" href="broadband.html">Compare rankings →</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code &amp; sources ↗</a></div></article>
+</div>
+<footer><span>All demos run in your browser. Use Back to return to the portfolio.</span><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">View the repository ↗</a></footer>
+</main></body></html>
