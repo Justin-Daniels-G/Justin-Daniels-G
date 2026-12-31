@@ -23,6 +23,11 @@ def run():
                     links = [a.get_attribute('href') for a in page.locator('a.button').all()]
                     assert sorted(links) == sorted(demos), links
                 if filename == 'mobility':
+                    assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
+                    page.locator('#rival').select_option('median_4w')
+                    assert '86 of 86' in page.locator('#pairNote').inner_text()
+                    page.locator('#omit').press('Home')
+                    assert 'Oct 1 – Oct 7' in page.locator('#omitReadout').inner_text()
                     assert '2,948' in page.locator('#detail').inner_text()
                     page.locator('#Morning').click()
                     assert '66.7%' in page.locator('#metrics').inner_text()
@@ -43,6 +48,10 @@ def run():
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()
                 if filename == 'relay':
+                    page.locator('#baseCase').select_option('P08')
+                    page.locator('#changeText').select_option('declined')
+                    assert 'No callback needed.' in page.locator('#pair').inner_text()
+                    assert 'got 0 right' in page.locator('#probeResult').inner_text()
                     page.locator('#jump').click()
                     assert 'T34' in page.locator('#trace').inner_text()
                 if filename == 'cash-flow':

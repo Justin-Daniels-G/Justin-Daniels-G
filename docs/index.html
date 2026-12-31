@@ -41,7 +41,7 @@ footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18
 <p>I build reporting pipelines, automate data checks, and test predictive models. Explore forecasts and data quality checks using public bike rental and Census data alongside fictional case studies.</p></header>
 <section class="feature">
 <div><small>Urban mobility · Python, SQL &amp; Jupyter</small><h2>How busy will tomorrow be?</h2>
-<p>I tested four ways to forecast bike rentals. Ridge regression cut average error by 27.3% compared with repeating last week, but the model often predicted too many rentals.</p>
+<p>I tested four ways to forecast bike rentals. Ridge regression cut average error by 27.3% compared with repeating last week. Its lead over boosted trees depended on <a href="mobility.html#stability">which weeks I scored</a>.</p>
 <div class="links"><a class="button" href="mobility.html">Explore forecasts →</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code &amp; notebook ↗</a></div></div>
 <figure><figcaption>Mean absolute error · rentals per five-hour window</figcaption>
 <div class="metric">Last week<span class="track"><i style="width:100.00%;background:#85b8fe"></i></span><b>442.1</b></div>
@@ -55,7 +55,7 @@ footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18
 <p>I traced 1.24 million scans to 200,000 synthetic orders. At one site, parcels waited an extra 146 minutes for pickup after adjusting for the mix of shipments.</p>
 <div class="links"><a class="button" href="fulfillment.html">Test earlier pickups →</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code &amp; notebook ↗</a></div></article>
 <article class="panel"><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
-<p>Adding checks caught seven more required transfers across 36 synthetic requests. The remaining miss was a direct request for a callback.</p>
+<p>A missed callback prompted a <a href="relay.html#challenge">test with paired messages</a>. A keyword rule caught every explicit request for help but also transferred 12 people who declined a call.</p>
 <div class="links"><a class="button" href="relay.html">Inspect the miss →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></article>
 <article class="panel"><small>Analytics Control Room · SQL</small><h2>How did a $24 bill become $72?</h2>
 <p>A join counted each charge three times. Compare the two SQL queries to see why checking for duplicate accounts missed the error.</p>

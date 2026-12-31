@@ -9,7 +9,7 @@
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
-    "revision": "ed16103bb9cadc6747e06b8c17c769b3be710327"
+    "revision": "0498d29415f713af819d1947cdeb1327c8836723"
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
@@ -17,7 +17,7 @@
   },
   "mobility.html": {
     "repo": "urban-mobility-forecasting",
-    "revision": "8ac65b87c88f1926c86603454d618af9294189d3"
+    "revision": "d127470e60eabe38d56e7af3567bbdb74ce3850b"
   },
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
