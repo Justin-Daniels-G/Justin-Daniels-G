@@ -3,28 +3,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next shift · Urban mobility forecasting | Justin Gallegos</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#192f3a;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:auto;padding:0 34px}header,nav,.row,.legend,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #bccbc8}
+*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#20211f;font:15px/1.5 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:0 34px}header,nav,.row,.legend,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:18px 0 12px;border-bottom:2px solid #20211f}
 .brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:760;letter-spacing:-.4px}
 .tag,small,th{font:600 11px/1.45 ui-monospace,Consolas,monospace;letter-spacing:1.15px;text-transform:uppercase}
-.tag,small{color:#44616a}h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-1.7px;margin:12px 0 14px}h2{font-size:21px;letter-spacing:-.6px}p{color:#435c64}
-.intro{padding:30px 0 24px}.intro p{max-width:780px;font-size:17px}.tools{justify-content:start;padding:4px;background:#e3e9e6;border-radius:9px;gap:3px}
-button{cursor:pointer;color:#203b45;font:600 14px system-ui;background:transparent;padding:9px 14px;border:0;border-radius:6px}
-button[aria-pressed=true]{color:white;background:#193843}button:hover{box-shadow:0 0 0 1px #779392}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d48424;outline-offset:2px}
-nav{margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#163743;color:white;border-radius:14px;padding:22px 0}
-.metrics div{padding:0 24px;border-left:1px solid #44616a}.metrics div:first-child{border:0}.metrics span{display:block;font-size:13px;color:#c3d6d8}
-.metrics b{display:block;font-size:34px;line-height:1.2;margin:5px 0;letter-spacing:-1px}.metrics .gain{color:#83ebc8}.metrics .warn{color:#ffbd82}
-.panel{margin-top:16px;border-radius:14px;background:#fff;border:1px solid #d6e0dc;padding:23px}
-.legend{font-size:12px;gap:15px;color:#344e57}.legend i{display:inline-block;width:16px;margin-right:5px;vertical-align:middle;border-top:3px solid #123a49}
-.legend i.green{border-color:#008765}.legend i.shade{border:6px solid #cdeee4}.legend i.dot{border:0;width:8px;height:8px;border-radius:50%;background:#be4915}
+.tag,small{color:#555850}h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-1.7px;margin:12px 0 14px}h2{font:normal 26px/1.2 Georgia,serif;letter-spacing:-.6px}p{color:#414345}
+.intro{padding:30px 0 24px}.intro p{max-width:780px;font-size:17px}.tools{justify-content:start;padding:0;gap:8px}
+button{cursor:pointer;color:#203b45;font:600 14px system-ui;background:transparent;padding:9px 14px;border:0;border-radius:2px}
+button[aria-pressed=true]{color:white;background:#2246b5}button:hover{box-shadow:0 0 0 1px #779392}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d48424;outline-offset:2px}
+nav{margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #a8a9a6;padding:18px 0}
+.metrics div{padding:0 24px;border-left:1px solid #555850}.metrics div:first-child{border:0}.metrics span{display:block;font-size:13px;color:#444744}
+.metrics b{display:block;font:normal 38px/1.1 Georgia,serif;margin:5px 0;letter-spacing:-1px}.metrics .gain{color:#2246b5}.metrics .warn{color:#a53d0d}
+.panel{margin-top:16px;padding:10px 0 18px;border-bottom:1px solid #c7c8c3}
+.legend{font-size:12px;gap:15px;color:#344e57}.legend i{display:inline-block;width:16px;margin-right:5px;vertical-align:middle;border-top:3px solid #212326}
+.legend i.green{border-top:2px dashed #2246b5}.legend i.shade{border:6px solid #dce5ff}.legend i.dot{border:0;width:8px;height:8px;border-radius:50%;background:#be4915}
 #chart{display:block;width:100%;height:276px;cursor:crosshair;touch-action:pan-y}
-.rail{display:flex;align-items:center;gap:14px;border-top:1px solid #e0e7e4;padding-top:14px}input{min-width:40px;flex:1;accent-color:#00795d;cursor:pointer}.rail button{background:#f7e9df;color:#913509}
-#detail{margin-top:14px;display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:10px;padding:14px 18px;background:#f2f6f4;border-radius:9px}#detail b{display:block;font-size:17px}
-#note{margin-top:9px;font-size:13px}.lower{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.lower p{font-size:14px;margin-top:10px}
+.rail{display:flex;align-items:center;gap:14px;border-top:1px solid #e0e7e4;padding-top:14px}input{min-width:40px;flex:1;accent-color:#2246b5;cursor:pointer}.rail button{background:#f7e9df;color:#913509}
+#detail{margin-top:14px;display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:10px;padding:14px 18px;background:#f0f0eb;border-radius:0}#detail b{display:block;font-size:17px}
+#note{margin-top:9px;font-size:13px}.lower{display:grid;grid-template-columns:1.55fr 1fr;gap:42px}.lower p{font-size:14px;margin-top:10px}
 table{border-collapse:collapse;width:100%;margin-top:14px}td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #dce6e2}th{color:#526b71}td:first-child,th:first-child{text-align:left}
-.pick{background:#e3f6ee;color:#005f4a;font-weight:700}.call{border-top:4px solid #c76122}.call h2{margin-top:9px;font:normal 27px/1.1 Georgia,serif}
-footer{font-size:12px;padding:22px 0 32px;color:#48646b}a{color:#006b55}.fine{font-size:13px;color:#46656c}
-@media(max-width:780px){main{padding:0 14px}.metrics{grid-template-columns:1fr 1fr;row-gap:18px}.metrics div:nth-child(3){border:0}.metrics div{padding:0 14px}.metrics b{font-size:27px}.panel{padding:16px}.lower{display:block}#detail{grid-template-columns:1fr 1fr}#detail div:first-child{grid-column:1/-1}.legend{gap:8px}.tools button{padding:8px 10px}.tag,th,small{font-size:10px}.rail button{font-size:12px;padding:9px}.rail{gap:6px}td{font-size:13px}header{padding:14px 0;gap:5px}.intro{padding:22px 0}.intro p{font-size:15px}}
+.pick{background:#ebeffc;color:#2246b5;font-weight:700}.call{border-top:2px solid #a53d0d}.call h2{margin-top:9px;font:normal 27px/1.1 Georgia,serif}
+footer{font-size:12px;padding:22px 0 32px;color:#48646b}a{color:#2246b5}.fine{font-size:13px;color:#46656c}
+@media(max-width:780px){main{padding:0 14px}.metrics{grid-template-columns:1fr 1fr;row-gap:18px}.metrics div:nth-child(3){border:0}.metrics div{padding:0 14px}.metrics b{font-size:27px}.panel{padding:6px 0 16px}.lower{display:block}#detail{grid-template-columns:1fr 1fr}#detail div:first-child{grid-column:1/-1}.legend{gap:8px}.tools button{padding:8px 10px}.tag,th,small{font-size:10px}.rail button{font-size:12px;padding:9px}.rail{gap:6px}td{font-size:13px}header{padding:14px 0;gap:5px}.intro{padding:22px 0}.intro p{font-size:15px}}
 #stability h2{margin:5px 0 10px}
 #stability select{margin-bottom:8px;border:1px solid #99b2ae;background:white;border-radius:7px;padding:8px;font:600 14px system-ui;color:#193843;max-width:100%}
 #stability .rail{margin:15px 0 12px;flex-wrap:wrap}
@@ -32,16 +32,23 @@ footer{font-size:12px;padding:22px 0 32px;color:#48646b}a{color:#006b55}.fine{fo
 #weekBars{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:14px 0}
 #weekBars span{text-align:center;font-size:12px;min-width:0;font-weight:650}
 #weekBars i{display:block;border-radius:4px;height:20px;margin-bottom:5px;font:700 11px/20px system-ui;color:white}
-#omitReadout{display:grid;grid-template-columns:repeat(3,1fr);background:#f0f6f3;border-radius:10px;padding:15px;gap:14px}
+#omitReadout{display:grid;grid-template-columns:repeat(3,1fr);background:#f0f0eb;border-radius:0;padding:15px;gap:14px}
 #omitReadout b{display:block;font-size:19px}#omitReadout span{font-size:13px}
 #pairNote{margin:12px 0 6px}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}
 @media(max-width:640px){#omitReadout{grid-template-columns:1fr;gap:8px}#weekBars{gap:3px}#weekBars span{font-size:10px}#stability input{flex-basis:100%}}
+.metrics div:first-child{padding-left:0}
+.brand{font:bold italic 26px Georgia,serif}
+a{text-underline-offset:3px}.intro a{white-space:nowrap}
+@media(max-width:780px){.metrics div:nth-child(3){padding-left:0}.legend{font-size:11px;gap:8px 11px}.legend i{width:13px;margin-right:4px}.intro h1{font-size:38px}.intro small{letter-spacing:.55px}.tools button{padding:8px}.tools{gap:4px}#detail{padding:12px}.brand{font-size:22px}}
 </style></head>
 <body><main>
-<header><div class="brand"><svg width="48" height="30" viewBox="0 0 48 30" aria-hidden="true"><path d="M5 23h11L31 7h12" fill="none" stroke="#00795d" stroke-width="4"/><g fill="#f4f4ef" stroke="#173844" stroke-width="3"><circle cx="6" cy="23" r="4"/><circle cx="41" cy="7" r="4"/></g></svg>Next shift</div><span class="tag">Justin Gallegos &nbsp; / &nbsp; Urban mobility forecasting</span></header>
+<header><div class="brand"><svg width="52" height="34" viewBox="0 0 60 38" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#212326"><circle cx="13" cy="25" r="10"/><circle cx="47" cy="25" r="10"/><path d="M16 6h10M40 4h7q5 0 3 5h-2"/></g>
+<path stroke="#2246b5" d="M21 7l7 18H13l10-14h19L28 25m12-21 7 21"/>
+<circle cx="28" cy="25" r="2.8" fill="#2246b5"/></svg>Next Shift</div><span class="tag">Justin Gallegos</span></header>
 <div class="intro"><small>Capital Bikeshare &nbsp; · &nbsp; October – December 2012</small>
-<h1>How busy will tomorrow be?</h1>
-<p>Across 271 complete five-hour windows, ridge regression cut average error by <strong>27.3%</strong> compared with repeating last week. Its prediction bands missed too often, especially in the morning. <a href="#stability">Compare models week by week ↓</a></p></div>
+<h1>Forecasting tomorrow’s bike rentals</h1>
+<p>Across 271 complete five-hour windows, ridge regression cut average error by <strong>27.3%</strong> compared with repeating last week. Its prediction bands missed too often, especially in the morning. <a href="#stability">Compare weeks</a></p></div>
 <nav aria-label="Rental window"><div class="tools"><button id="Morning">Morning</button><button id="Midday">Midday</button><button id="Evening">Evening</button></div><span id="hours" class="fine"></span></nav>
 <section class="metrics" id="metrics" aria-label="Metrics for selected window"></section>
 <section class="panel"><div class="row"><h2>Observed and predicted rentals</h2>
@@ -63,7 +70,7 @@ footer{font-size:12px;padding:22px 0 32px;color:#48646b}a{color:#006b55}.fine{fo
 <label>Compare ridge with <select id="rival"><option value="boosted">Boosted trees</option><option value="median_4w">Four-week median</option><option value="last_week">Last week</option></select></label></div>
 <p id="weekCount"></p>
 <div id="weekBars" aria-label="Winner in each full week, starting October 1"></div>
-<div class="fine"><i class="swatch" style="background:#00795d"></i>R · Ridge &nbsp; <i class="swatch" style="background:#ba541b"></i>A · <span id="altName"></span> &nbsp; · &nbsp; Weeks 1–13 run Monday through Sunday. December 31 counts only in the full-quarter and omission comparisons.</div>
+<div class="fine"><i class="swatch" style="background:#2246b5"></i>R · Ridge &nbsp; <i class="swatch" style="background:#ba541b"></i>A · <span id="altName"></span> &nbsp; · &nbsp; Weeks 1–13 run Monday through Sunday. December 31 counts only in the full-quarter and omission comparisons.</div>
 <div class="rail"><label for="omit" class="tag">Exclude seven days</label><input type="range" id="omit" min="0" step="1"><button id="fragile">Worst week to omit for ridge</button></div>
 <div aria-live="polite"><div id="omitReadout"></div><p id="pairNote"></p></div>
 <p class="fine">Each comparison uses the same observed windows for both models. Lower mean absolute error wins. Omission changes scoring only. Predictions stay fixed, so a dropped week can still inform later forecasts. Date ranges overlap and cannot establish statistical significance.</p>
@@ -77,7 +84,7 @@ const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-
 const shifts={Morning:'06:00–10:59',Midday:'11:00–15:59',Evening:'16:00–20:59'};
 const names={last_week:'Last week',median_4w:'Four-week median',ridge:'Ridge regression',boosted:'Boosted trees'};
 const date=r=>new Date(r.date.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'});
-let series=[],selected=29,span=0;
+let series=[],selected=29,span=0,ceiling=1;
 $('models').innerHTML=Object.keys(names).map(k=>'<tr class="'+(k===summary.selected?'pick':'')+'"><td>'+names[k]+'</td><td>'+summary.development[k].mae.toFixed(1)+'</td><td>'+summary.holdout[k].mae.toFixed(1)+'</td></tr>').join('');
 function select(i){
  selected=Math.max(0,Math.min(series.length-1,Math.round(i)));
@@ -86,23 +93,31 @@ function select(i){
  const field=(k,v)=>'<div><small>'+k+'</small><b>'+v+'</b></div>';
  $('detail').innerHTML=field('Local date',date(r))+field('Observed',valid?fmt(r.rentals):'Incomplete')+field('Forecast',fmt(r.forecast))+field(r.fallback?'Fallback':'Last week',fmt(r.last_week))+field('Band',fmt(r.lo)+' – '+fmt(r.hi));
  $('note').textContent=valid?('Forecast '+(r.forecast>r.rentals?'above':'below')+' actual by '+fmt(Math.abs(r.forecast-r.rentals))+' rentals. '+(r.rentals<r.lo||r.rentals>r.hi?'Outside':'Inside')+' the target band.'+(r.fallback?' The prior week was incomplete.':'')):'Only '+r.observed_hours+' of 5 hourly records available. No score for this window.';
- $('marker').setAttribute('x1',46+span*selected/(series.length-1));$('marker').setAttribute('x2',46+span*selected/(series.length-1));
+ const pos=46+span*selected/(series.length-1);
+ const tagX=Math.min(46+span-25,Math.max(71,pos));
+ const label=new Date(r.date.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ const dot=(v,color)=>'<circle cx="'+pos+'" cy="'+(240-215*v/ceiling)+'" r="4.4" fill="'+color+'" stroke="#fff" stroke-width="1.7"/>';
+ $('marker').innerHTML='<path d="M'+pos+' 21V241" stroke="#565960" stroke-dasharray="3 3"/>'+
+  dot(r.forecast,'#2246b5')+(valid?dot(r.rentals,r.rentals<r.lo||r.rentals>r.hi?'#be4915':'#212326'):'')+
+  '<rect x="'+(tagX-25)+'" y="0" width="50" height="20" rx="2" fill="#212326"/>'+
+  '<text x="'+tagX+'" y="14" text-anchor="middle" fill="white" font-size="12">'+label+'</text>';
 }
 function draw(){
  const w=$('chart').clientWidth||880;span=w-56;
  const x=i=>46+i*span/(series.length-1),max=1000*Math.ceil(Math.max(...series.map(r=>Math.max(r.hi,r.rentals||0)))/1000),y=v=>240-215*v/max;
+ ceiling=max;
  let svg='';
- for(let k=0;k<=max;k+=1000)svg+='<path stroke="#e1e9e6" d="M46 '+y(k)+'H'+(w-10)+'"/><text x="39" y="'+(y(k)+4)+'" text-anchor="end">'+fmt(k)+'</text>';
+ for(let k=0;k<=max;k+=1000)svg+='<path stroke="#dcdcd7" d="M46 '+y(k)+'H'+(w-10)+'"/><text x="39" y="'+(y(k)+4)+'" text-anchor="end">'+fmt(k)+'</text>';
  for(let i of [0,31,61])svg+='<text x="'+x(i)+'" y="263">'+['Oct','Nov','Dec'][[0,31,61].indexOf(i)]+'</text>';
  const band=series.map((r,i)=>[x(i),y(r.hi)]).concat(series.map((r,i)=>[x(i),y(r.lo)]).reverse());
- svg+='<polygon fill="#cdeee4" points="'+band.join(' ')+'"/>';
- for(const [k,c] of [['forecast','#008765'],['rentals','#123a49']]){
+ svg+='<polygon fill="#dce5ff" points="'+band.join(' ')+'"/>';
+ for(const [k,c] of [['forecast','#2246b5'],['rentals','#212326']]){
  let path='',start=true;
  series.forEach((r,i)=>{if(r[k]===null){start=true;return}path+=(start?'M':'L')+x(i)+' '+y(r[k]);start=false});
- svg+='<path fill="none" stroke="'+c+'" stroke-width="'+(w<500?1.4:2.2)+'" stroke-linejoin="round" d="'+path+'"/>';
+ svg+='<path fill="none" stroke="'+c+'" stroke-dasharray="'+(k==='forecast'?'5 3':'none')+'" stroke-width="'+(w<500?1.4:2.2)+'" stroke-linejoin="round" d="'+path+'"/>';
  }
  series.forEach((r,i)=>{if(r.rentals!==null&&(r.rentals<r.lo||r.rentals>r.hi))svg+='<circle cx="'+x(i)+'" cy="'+y(r.rentals)+'" r="3.2" fill="#be4915" stroke="white"/>'});
- $('chart').innerHTML='<g fill="#49646b" font-size="11">'+svg+'</g><line id="marker" y1="12" y2="244" stroke="#4a5c64" stroke-dasharray="4 3"/>';
+ $('chart').innerHTML='<g fill="#49646b" font-size="11">'+svg+'</g><g id="marker"></g>';
  select(selected);
 }
 function choose(k){
@@ -144,7 +159,7 @@ function compareWeeks(){
  $('weekBars').innerHTML=aligned.map((r,i)=>{
   const winner=r.week_gain>0?'Ridge':r.week_gain<0?names[key]:'Tie';
   const label='Week '+(i+1)+' starting '+r.start+' · '+winner+' · '+r.n+' observations';
-  return '<span role="img" title="'+label+'" aria-label="'+label+'"><i style="background:'+(r.week_gain>0?'#00795d':r.week_gain<0?'#ba541b':'#aab7bd')+'">'+(r.week_gain>0?'R':r.week_gain<0?'A':'=')+'</i>'+(i+1)+'</span>'
+  return '<span role="img" title="'+label+'" aria-label="'+label+'"><i style="background:'+(r.week_gain>0?'#2246b5':r.week_gain<0?'#ba541b':'#aab7bd')+'">'+(r.week_gain>0?'R':r.week_gain<0?'A':'=')+'</i>'+(i+1)+'</span>'
  }).join('');
  leastFavorable()
 }
