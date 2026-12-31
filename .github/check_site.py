@@ -27,8 +27,14 @@ def check(local):
     if not manifest or pages != set(manifest):
         raise ValueError(f"Demo inventory mismatch: {sorted(pages ^ set(manifest))}")
     links = Links()
-    links.feed((DOCS / "index.html").read_text(encoding="utf-8"))
+    homepage = (DOCS / "index.html").read_text(encoding="utf-8")
+    links.feed(homepage)
     profile = (ROOT / "README.md").read_text(encoding="utf-8")
+    for label, introduction in (("README", profile.split("## Selected projects")[0]),
+                                ("portfolio", homepage.split("</header>")[0])):
+        for credential in ("M.S. in Data Science", "B.S. in Applied Mathematics", "minor in Computer Science"):
+            if credential not in introduction:
+                raise ValueError(f"Missing {credential} in {label} introduction")
     for filename, version in manifest.items():
         repo, revision = version["repo"], version["revision"]
         source = f"https://github.com/{OWNER}/{repo}"
