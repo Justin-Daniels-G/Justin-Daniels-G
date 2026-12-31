@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Justin Gallegos · Data science and analytics engineering</title>
-<meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore classification errors, SQL joins, household cash flow and public Census estimates.">
+<meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore bike rental forecasts, model evaluation and SQL data checks.">
 <style>
 :root{color-scheme:light;--ink:#142f38;--green:#056e5a;--light:#d4dfdb}
 *{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
@@ -34,34 +34,33 @@ figure p{font-size:13px}
 footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18px 0 36px}
 @media(max-width:1080px){.panel .links{align-items:flex-start;flex-direction:column}}
 @media(max-width:960px){main{padding:0 20px}.feature,.grid{grid-template-columns:1fr}.feature,.panel{padding:22px}.grid{gap:14px}.panel .links{align-items:center;flex-direction:row}.feature{gap:24px}.metric{grid-template-columns:98px 1fr 62px;gap:8px}figure{padding:14px}.metric b{font-size:13px}header{padding-block:26px}.links{gap:11px}.button{padding:9px 11px}h2{font-size:27px}}
-@media(max-width:420px){main{padding:0 12px}.panel,.feature{padding:17px}.metric{font-size:11px;grid-template-columns:103px 1fr 30px;gap:5px}.metric b{font-size:12px}nav strong{font-size:18px}}
+@media(max-width:420px){main{padding:0 12px}.panel,.feature{padding:17px}.metric{font-size:11px;grid-template-columns:96px 1fr 38px;gap:5px}.metric b{font-size:12px}nav strong{font-size:18px}}
 </style></head><body><main>
 <nav><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G">GitHub profile ↗</a></nav>
 <header><h1>Data science &amp; analytics engineering</h1>
-<p>I build reporting pipelines, automate data checks, and test predictive models. These four examples use fictional records and public U.S. Census Bureau estimates.</p></header>
+<p>I build reporting pipelines, automate data checks, and test predictive models. Explore forecasts and data quality checks using public bike rental and Census data alongside fictional case studies.</p></header>
 <section class="feature">
-<div><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
-<p>I’d hold the release. Adding checks caught seven more required transfers across 36 synthetic requests, but the assistant still missed a direct request for a callback.</p>
-<div class="links"><a class="button" href="relay.html">Inspect the missed request →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></div>
-<figure><figcaption>Routing errors across 36 test cases</figcaption>
-<p><b>Missed required transfers</b></p>
-<div class="metric">Baseline<span class="track"><i style="width:100%;background:#85b8fe"></i></span><b>8</b></div>
-<div class="metric">With checks<span class="track"><i style="width:12.5%"></i></span><b>1</b></div>
-<p><b>Unnecessary transfers</b></p>
-<div class="metric">Baseline<span class="track"><i style="width:37.5%;background:#85b8fe"></i></span><b>3</b></div>
-<div class="metric">With checks<span class="track"><i style="width:62.5%"></i></span><b>5</b></div>
-<p>The checks reduced misses but added two unnecessary transfers.</p></figure>
+<div><small>Urban mobility · Python, SQL &amp; Jupyter</small><h2>How busy will tomorrow be?</h2>
+<p>I tested four ways to forecast bike rentals. Ridge regression cut average error by 27.3% compared with repeating last week, but the model often predicted too many rentals.</p>
+<div class="links"><a class="button" href="mobility.html">Explore forecasts →</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code &amp; notebook ↗</a></div></div>
+<figure><figcaption>Mean absolute error · rentals per five-hour window</figcaption>
+<div class="metric">Last week<span class="track"><i style="width:100.00%;background:#85b8fe"></i></span><b>442.1</b></div>
+<div class="metric">4-week median<span class="track"><i style="width:88.87%;background:#85b8fe"></i></span><b>392.9</b></div>
+<div class="metric">Boosted trees<span class="track"><i style="width:74.24%;background:#85b8fe"></i></span><b>328.2</b></div>
+<div class="metric">Ridge<span class="track"><i style="width:72.74%;background:#7ce5bf"></i></span><b>321.6</b></div>
+<p>Lower is better. I scored 271 complete windows from October through December 2012.</p></figure>
 </section>
 <div class="grid">
+<article class="panel"><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
+<p>Adding checks caught seven more required transfers across 36 synthetic requests. The remaining miss was a direct request for a callback.</p>
+<div class="links"><a class="button" href="relay.html">Inspect the miss →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></article>
 <article class="panel"><small>Analytics Control Room · SQL</small><h2>How did a $24 bill become $72?</h2>
 <p>A join counted each charge three times. Compare the two SQL queries to see why checking for duplicate accounts missed the error.</p>
 <div class="links"><a class="button" href="controls.html">Trace the error →</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code &amp; tests ↗</a></div></article>
-<article class="panel"><small>Cash flow · Jupyter &amp; pandas</small><h2>Why did cash flow fall as income rose?</h2>
-<p>A $500 purchase and a $50 refund help explain the drop. Follow the money through 19 fictional transactions in a Jupyter notebook.</p>
-<div class="links"><a class="button" href="cash-flow.html">Explore the ledger →</a><a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Notebook &amp; code ↗</a></div></article>
 <article class="panel"><small>Public Data Lab · Python &amp; SQLite</small><h2>Can a bad join pass a totals check?</h2>
 <p>Swap two counties’ rates in a simulation with Census estimates. The household total stays the same, but the estimated subscription gap changes by 23,809 households.</p>
 <div class="links"><a class="button" href="broadband.html">Test the join →</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code &amp; sources ↗</a></div></article>
 </div>
+<div class="row" style="margin-bottom:24px"><strong>Earlier work</strong> &nbsp; <a class="button" href="cash-flow.html">Cash flow demo →</a> &nbsp; <a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Jupyter notebook ↗</a></div>
 <footer><span>Justin Gallegos · M.S. in Data Science</span><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">View the repository ↗</a></footer>
 </main></body></html>

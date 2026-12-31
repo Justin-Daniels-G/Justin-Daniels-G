@@ -22,6 +22,12 @@ def run():
                 if filename == 'index':
                     links = [a.get_attribute('href') for a in page.locator('a.button').all()]
                     assert sorted(links) == sorted(demos), links
+                if filename == 'mobility':
+                    assert '2,948' in page.locator('#detail').inner_text()
+                    page.locator('#Morning').click()
+                    assert '66.7%' in page.locator('#metrics').inner_text()
+                    page.locator('#worst').click()
+                    assert 'Outside' in page.locator('#note').inner_text()
                 if filename == 'controls':
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()

@@ -5,7 +5,7 @@
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "e4bea739e28075814dba6624dc3011d3d462582a"
+    "revision": "8125ee221d5c174bf7f10a3fafce7d1d2d5d90aa"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
@@ -14,5 +14,9 @@
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
     "revision": "205dfca8a9fdc58b567a97079bcf5ab99274d1d3"
+  },
+  "mobility.html": {
+    "repo": "urban-mobility-forecasting",
+    "revision": "8ac65b87c88f1926c86603454d618af9294189d3"
   }
 }
