@@ -28,6 +28,17 @@ def run():
                     assert '66.7%' in page.locator('#metrics').inner_text()
                     page.locator('#worst').click()
                     assert 'Outside' in page.locator('#note').inner_text()
+                if filename == 'fulfillment':
+                    assert page.locator('#saved').inner_text() == '4,018'
+                    page.locator('#slider').press('End')
+                    assert page.locator('#saved').inner_text() == '8,272'
+                    page.locator('#hubFlint').click()
+                    assert 'Flint' in page.locator('#scenario').inner_text()
+                    page.locator('#service').select_option('Express')
+                    page.locator('#pieces').select_option('2')
+                    assert '881 late orders out of 4,888' in page.locator('#insight').inner_text()
+                    page.locator('#slider').press('Home')
+                    assert page.locator('#saved').inner_text() == '0'
                 if filename == 'controls':
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()

@@ -18,5 +18,9 @@
   "mobility.html": {
     "repo": "urban-mobility-forecasting",
     "revision": "8ac65b87c88f1926c86603454d618af9294189d3"
+  },
+  "fulfillment.html": {
+    "repo": "fulfillment-intelligence",
+    "revision": "b168bce322a7d281f10618a1a4d6acc6b40012f5"
   }
 }

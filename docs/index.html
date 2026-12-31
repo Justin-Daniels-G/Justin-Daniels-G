@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Justin Gallegos · Data science and analytics engineering</title>
-<meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore bike rental forecasts, model evaluation and SQL data checks.">
+<meta name="description" content="Interactive Python and SQL projects by Justin Gallegos. Explore bike rental forecasts, delivery delays, model evaluation and SQL data checks.">
 <style>
 :root{color-scheme:light;--ink:#142f38;--green:#056e5a;--light:#d4dfdb}
 *{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
@@ -27,7 +27,7 @@ figcaption{font-size:14px;font-weight:650;color:#ebf6f4;margin-bottom:18px}
 .track i{position:absolute;top:3px;height:14px;border-radius:2px;left:0;background:#7ce5bf}
 .metric b{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
 figure p{font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin:19px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin:19px 0 30px}
 .panel{display:flex;flex-direction:column;background:#fff;border:1px solid var(--light)}
 .panel p{color:#415962;margin-bottom:24px}
 .links{margin-top:24px}.panel .links{margin-top:auto;gap:12px 16px}.panel{padding:24px}.panel .links a{font-size:13px}.panel .links a:last-child{margin-right:3px}
@@ -51,6 +51,9 @@ footer{font-size:13px;color:#496168;border-top:1px solid var(--light);padding:18
 <p>Lower is better. I scored 271 complete windows from October through December 2012.</p></figure>
 </section>
 <div class="grid">
+<article class="panel"><small>Fulfillment Intelligence · DuckDB &amp; Python</small><h2>Why did more orders arrive late?</h2>
+<p>I traced 1.24 million scans to 200,000 synthetic orders. At one site, parcels waited an extra 146 minutes for pickup after adjusting for the mix of shipments.</p>
+<div class="links"><a class="button" href="fulfillment.html">Test earlier pickups →</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code &amp; notebook ↗</a></div></article>
 <article class="panel"><small>Relay · Python classification</small><h2>When should an assistant ask for help?</h2>
 <p>Adding checks caught seven more required transfers across 36 synthetic requests. The remaining miss was a direct request for a callback.</p>
 <div class="links"><a class="button" href="relay.html">Inspect the miss →</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code &amp; tests ↗</a></div></article>
