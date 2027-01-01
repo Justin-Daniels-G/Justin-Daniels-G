@@ -36,6 +36,10 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    assert page.locator('[data-river]').count() == 4
+                    page.locator('#rmap g[data-basin="roaring"] circle').click()
+                    assert 'Schofield Pass' in page.inner_text('main')
+                    page.select_option('#methodChoice','Blend')
                     page.locator('#rmap g[data-basin="eagle"] circle').click()
                     page.select_option('#methodChoice','Snow-aware')
                     page.select_option('#meltSeason','Spring')

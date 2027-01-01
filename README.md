@@ -27,7 +27,7 @@ I’m interested in moving applied research into production, especially how to e
 ## Selected projects
 
 **[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Seasonal errors](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#seasons) · [Track record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)  
-I publish forecast ranges for three Colorado rivers and score them against USGS readings. On two rivers, I also run a PyTorch Transformer with and without weather forecasts to measure what the outlook adds. [See the experiment history](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#experiment-history).
+I publish forecast ranges for four Colorado rivers and score them against USGS readings. On two rivers, I also run a PyTorch Transformer with and without weather forecasts to measure what the outlook adds. [See the experiment history](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#experiment-history).
 
 **[Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html)** · [Benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) · [Excel audit](https://github.com/Justin-Daniels-G/gridshift/blob/main/reports/Gridshift.xlsx) · [Code](https://github.com/Justin-Daniels-G/gridshift)  
 I trained a battery controller on 1,500 synthetic days. It beat the planner by $13.11 per day on average, yet finished below zero on 21 of 240 days when the price peak moved earlier. [Try running a shift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#challenge).
