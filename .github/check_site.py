@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from benchmarks import build
 from html.parser import HTMLParser
+import hashlib
 import json
 from pathlib import Path
 from urllib.request import urlopen
@@ -32,6 +33,12 @@ def check(local):
     links = Links()
     homepage = (DOCS / "index.html").read_text(encoding="utf-8")
     links.feed(homepage)
+    # GitHub Pages may serve the previous CSS and JS alongside a fresh HTML file.
+    for asset in ("portfolio.css", "portfolio.js"):
+        version = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:12]
+        ref = f"{asset}?v={version}"
+        if ref not in homepage:
+            raise ValueError(f"Refresh the homepage asset reference to {ref}")
     profile = (ROOT / "README.md").read_text(encoding="utf-8")
     for label, introduction in (("README", profile.split("## Selected projects")[0]),
                                 ("portfolio", homepage.split("</header>")[0])):
