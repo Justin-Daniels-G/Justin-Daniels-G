@@ -73,6 +73,16 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    page.locator('.tabs a[href="#rises"]').click()
+                    assert page.inner_text('#rFlow') == '610'
+                    page.locator('#rSlider').press('Home')
+                    assert page.inner_text('#rFlow') == '185'
+                    page.locator('#rSlider').press('End')
+                    assert page.inner_text('#rFlow') == '584'
+                    for series, hits in [('current',17),('longer',8),('upstream',23),('yesterday',26)]:
+                        page.locator(f'[data-rise="{series}"]').click()
+                        assert f'{hits} of 109' in page.inner_text('#rPanel')
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('.tabs a[href="#monitor"]').click()
                     page.locator('#watch18').wait_for()
                     assert page.locator('[data-study]').count() == 4
@@ -201,6 +211,11 @@ def run():
                     assert page.locator('#trace .total td').all_inner_texts() == ['$63', '$0', '$63']
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()
+                    page.locator('#scenario').select_option('swap')
+                    assert page.locator('#terms tbody tr').count() == 2
+                    assert page.locator('#terms td.warning').all_inner_texts() == ['-$20', '+$20']
+                    assert page.inner_text('#badge') == 'Blocked'
+                    assert page.locator('#buttons').is_hidden()
                 if filename == 'relay':
                     assert page.locator('#matrix button').count() == 36
                     page.locator('#matrix button').nth(8).click()

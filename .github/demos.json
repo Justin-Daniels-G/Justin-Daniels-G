@@ -1,12 +1,12 @@
 {
   "headwaters.html": {
     "repo": "public-data-lab",
-    "revision": "1457e9e21dbd70cfece291bf108ca2eb504022eb",
+    "revision": "832d3b54cd52fdee08a12cf97779bf4ee1f2fdf5",
     "path": "headwaters/index.html"
   },
   "controls.html": {
     "repo": "analytics-control-room",
-    "revision": "216581b882845fe14307dddff5a30512c27bd8c7"
+    "revision": "13af3260614f38efdce6b9315c9f2e6901e24f34"
   },
   "broadband.html": {
     "repo": "public-data-lab",

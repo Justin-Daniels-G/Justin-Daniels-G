@@ -35,6 +35,15 @@ def build(local=None):
         return f"Trees had lower MAE at {wins} of {len(runs)} gauges across {sum(r['n'] for r in runs):,} windows"
     rows[-1] += ("Overlapping five-day windows | " + comparison('2024') + " in 2024–25. "
                  + comparison('2026') + " in 2026. | Shared Transformer versus local trees. No forecast weather. |")
+    rise = read('headwaters', 'studies/evidence.json', 'Poudre · reporting delay')
+    page = ((local/'public-data-lab'/'headwaters'/'index.html') if local else ROOT/'docs'/'headwaters.html').read_text()
+    if json.loads(page.split('id="riseData">')[1].split('</script>')[0]) != rise:
+        raise ValueError('The rapid-rise display differs from its source')
+    base, fresh = (rise['comparison']['models'][k] for k in ('current', 'yesterday'))
+    rows[-1] += (f"{rise['comparison']['n']:,} five-day windows in water years 2017–26 | "
+                 f"Mean absolute error fell from {base['mae']:.2f} to {fresh['mae']:.2f} ft³/s with a one-day fresher input. "
+                 f"Detected {fresh['hits']} of {rise['risk']['crossings']} crossings versus {base['hits']}. | "
+                 "Historical what-if using revised observations. First release times are unverified. |")
     river = read('headwaters', 'studies/calendar.json', 'Poudre · seven days')['seven']
     models = river["models"]
     rows[-1] += (f"{river['origins']} overlapping seven-day windows in 2024–25 | "
@@ -75,10 +84,14 @@ def build(local=None):
                  "Hold release while any required transfer is missed. |")
 
     controls = read('controls','reports/audit.json','Analytics Control Room')['runs']['2025-03']
+    swap = controls['swap']
+    offsets = [x['charged'] - x['expected'] for x in swap['exceptions']]
+    if sorted(offsets) != [-2000, 2000] or swap['status'] != 'blocked':
+        raise ValueError('Two offsetting plan errors must block approval')
     error, clean = (controls[k]['audit'] for k in ('fanout','clean'))
     rows[-1] += (f"March billing reconciliation | Incorrect join overstated the total by "
                  f"${(error['proposed']-error['control'])/100:,.0f} | "
-                 f"{error['errors']} mismatches with the faulty join, {clean['errors']} after correction. |")
+                 f"{error['errors']} mismatches with the faulty join, {clean['errors']} after correction. Two offsetting $20 plan errors also blocked approval. |")
 
     if covered != {k for k, v in versions.items() if not v.get('legacy')}:
         raise ValueError('Add evidence for each published project')
