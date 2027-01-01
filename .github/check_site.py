@@ -44,6 +44,8 @@ def check(local):
     for label, introduction in (("README", profile.split("## Selected projects")[0]),
                                 ("portfolio", homepage.split("</header>")[0])):
         for credential in ("M.S. in Data Science", "B.S. in Applied Mathematics", "minor in Computer Science"):
+            if label == "portfolio" and credential.startswith("minor"):
+                credential = "Minor in Computer Science"
             if credential not in introduction:
                 raise ValueError(f"Missing {credential} in {label} introduction")
     for content in (homepage, profile):

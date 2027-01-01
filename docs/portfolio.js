@@ -179,13 +179,13 @@ window.addEventListener('resize',drawRiver);
   const buttons=[...document.querySelectorAll('[data-flow]')];
   const slider=byId('date'), play=byId('play'), motion=byId('motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const draw=headwatersScene(byId('current'),flowData[7]);
+  const draw=headwatersScene(byId('current'),flowData[0]);
   const names={observed:'Observed',trees:'Local trees',shared:'Shared Transformer'};
   const mediaIcons={
     play:'<path d="M5 2v14l11-7Z"/>',
     pause:'<path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/>'
   };
-  let mode='observed', target=flowData[7], flow=target;
+  let mode='observed', target=flowData[0], flow=target;
   let moving=!reduced.matches, visible=true, raf=0, last=0, clock=0, timer;
   function animate(time) {
     raf=0;
@@ -261,9 +261,12 @@ window.addEventListener('resize',drawRiver);
     render();
     icon(play,true,'Pause ten-day replay');
     timer=setInterval(()=>{
-      slider.value=+slider.value+1;
+      // Show the last reading for a full interval before returning to low flow.
+      if(slider.value===slider.max){
+        stop();
+        slider.value=slider.min;
+      }else slider.stepUp();
       render();
-      if(+slider.value===10)stop();
     },1050);
   };
   buttons.forEach(b=>b.onclick=()=>{stop();mode=b.dataset.flow;render()});
@@ -280,6 +283,7 @@ window.addEventListener('resize',drawRiver);
   document.querySelector('.numbers').addEventListener('toggle',drawRiver);
   document.querySelector('.transport').hidden=false;
   motion.hidden=false;
+  slider.value=slider.min;
   setMotion(moving);
   render();
 })();

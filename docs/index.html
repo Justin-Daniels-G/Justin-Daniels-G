@@ -38,22 +38,22 @@
 <button type="button" id="motion" hidden aria-label="Pause river animation" title="Pause river animation"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
 </div>
 <div class="console wrap">
-<div class="gauge"><div class="location">Poudre at Fort Collins</div><div id="when">June 8, 2024</div></div>
+<div class="gauge"><div class="location">Poudre at Fort Collins</div><div id="when">June 1, 2024</div></div>
 <div class="transport" hidden>
 <button type="button" id="play" aria-label="Play ten-day replay" title="Play ten-day replay"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v14l11-7Z"/></svg></button>
 <div class="rail"><svg id="spark" viewBox="0 0 900 80" preserveAspectRatio="none" aria-hidden="true"></svg>
-<input id="date" type="range" min="1" max="10" value="8" step="1" aria-label="Day of historical replay, June 2024">
+<input id="date" type="range" min="1" max="10" value="1" step="1" aria-label="Day of historical replay, June 2024">
 <div class="scrubDates" aria-hidden="true"><span>Jun 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
 </div>
 </div>
 <div class="measurements" role="group" aria-label="Select which flow drives the illustration. Daily means in cubic feet per second.">
-<button type="button" data-flow="observed" aria-pressed="true"><span>Observed</span><b>987</b></button>
-<button type="button" data-flow="trees" aria-pressed="false"><span>Local trees</span><b>180</b></button>
-<button type="button" data-flow="shared" aria-pressed="false"><span>Transformer</span><b>341</b></button>
+<button type="button" data-flow="observed" aria-pressed="true"><span>Observed</span><b>160</b></button>
+<button type="button" data-flow="trees" aria-pressed="false" disabled><span>Local trees</span><b>—</b></button>
+<button type="button" data-flow="shared" aria-pressed="false" disabled><span>Transformer</span><b>—</b></button>
 </div>
 </div>
 <div class="subline wrap">
-<div id="statusFlow" role="status">June 8 · Observed daily mean flow of 987 ft³/s</div>
+<div id="statusFlow" role="status">June 1 · Observed daily mean flow of 160 ft³/s</div>
 <details class="numbers"><summary>Forecast chart &amp; method</summary>
 <div class="study">
 <figure class="river" aria-labelledby="replayTitle">
@@ -76,7 +76,7 @@
 </div></details>
 </div>
 </section>
-<div class="education wrap" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>minor in Computer Science</span></div>
+<div class="education wrap" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>Minor in Computer Science</span></div>
 </header>
 <main class="wrap" id="projects">
 <div class="heading"><h2>Selected work</h2><div class="views" hidden>
@@ -157,6 +157,6 @@
 <p>Hourly chart adapted from Hadi Fanaee-T, <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> (2013), UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are monthly means for each observed hour in 2012. Missing hours are excluded. Lines between observations are interpolated.</p>
 </footer>
 <script src="valley.js?v=3accc50daf72"></script>
-<script src="portfolio.js?v=a6bc088b7bf0"></script>
+<script src="portfolio.js?v=bd71e5e8b522"></script>
 </body>
 </html>

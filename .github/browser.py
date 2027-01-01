@@ -27,7 +27,8 @@ def run():
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
                     assert page.locator('a.button:visible').count() == 3
                     assert page.locator('a[href^="mailto:"]').first.is_visible()
-                    assert '987' in page.inner_text('#statusFlow')
+                    assert page.inner_text('#when') == 'June 1, 2024'
+                    assert '160' in page.inner_text('#statusFlow')
                     page.locator('#motion').click()
                     page.locator('#date').press('Home')
                     assert '160' in page.inner_text('#statusFlow')
@@ -42,6 +43,14 @@ def run():
                     assert page.locator('#play').get_attribute('aria-label').startswith('Pause')
                     page.locator('#play').click()
                     assert page.locator('#play').get_attribute('aria-label').startswith('Resume')
+                    page.locator('#play').click()
+                    page.wait_for_function("document.querySelector('#date').value === '10'", timeout=18000)
+                    assert '928' in page.inner_text('#statusFlow')
+                    page.wait_for_function("document.querySelector('#date').value === '1'", timeout=5000)
+                    assert page.locator('#play').get_attribute('aria-label') == 'Play ten-day replay'
+                    assert page.inner_text('#when') == 'June 1, 2024'
+                    assert '160' in page.inner_text('#statusFlow')
+                    assert page.locator('[data-flow=shared]').is_disabled()
                     page.locator('.numbers summary').click()
                     assert page.locator('#riverPlot polyline').count() == 3
                     page.locator('#reveal').press('Enter')
@@ -233,7 +242,10 @@ def run():
             assert page.locator('#motion').get_attribute('title') == 'Animate river'
             assert page.locator('#current').bounding_box()['height'] > 100
             pixels = "Array.from(document.querySelector('#current').getContext('2d').getImageData(0,0,1020,480).data).filter((v,i)=>i%4===3 && v>180).length"
+            low = page.evaluate(pixels)
+            page.locator('#date').press('End')
             high = page.evaluate(pixels)
+            assert high > low > 0
             page.locator('[data-flow=trees]').click()
             assert high > page.evaluate(pixels) > 0
             page.locator('.numbers summary').click()
