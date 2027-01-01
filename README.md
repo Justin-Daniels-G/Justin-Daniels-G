@@ -1,24 +1,41 @@
-[![Justin Gallegos · Data science and analytics engineering](https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/docs/art/profile.png?v=2)](https://justin-daniels-g.github.io/Justin-Daniels-G/)
+<picture>
+  <source media="(max-width: 940px)" srcset="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile-mobile.svg">
+  <img src="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile.svg" alt="Justin Gallegos, data science and analytics engineering. ASCII self-portrait and profile. Skills and education are available in text below.">
+</picture>
 
-I build reporting pipelines and automate recurring analysis with Python and SQL. I also train predictive models and test where they break down. In my bike rental study, leaving out a single week changed which model came out ahead.
+**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)** · [justin.gallegos.data@gmail.com](mailto:justin.gallegos.data@gmail.com)
 
-**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
+I’m Justin Gallegos. I build reporting pipelines and automate analysis with Python and SQL. I also train predictive models. Two tests I’ve enjoyed building are a forecast comparison that lets you omit any week and a classifier test that changes just the last sentence of a message.
 
-M.S. in Data Science · B.S. in Applied Mathematics with a minor in Computer Science
+<details>
+<summary>Skills, education, and interests in plain text</summary>
+
+I work in data science and analytics engineering. My main tools are Python and SQL.
+
+- **Languages** · Python, SQL, R, C++, Java
+- **Data and reporting** · Jupyter, pandas, NumPy, DuckDB, Snowflake, Databricks, Power BI, Tableau
+- **Machine learning** · scikit-learn, XGBoost, TensorFlow
+- **Web and document formats** · HTML, CSS, JSON, LaTeX
+
+I earned an M.S. in Data Science at Stevens Institute of Technology with a 3.89 GPA. At the University of Northern Colorado, I earned a B.S. in Applied Mathematics with a minor in Computer Science and was named Student of the Semester during my sophomore year.
+
+My interests include automata theory, advanced mathematics, physics, and machine learning.
+
+</details>
 
 ## Selected projects
 
 **[Urban Mobility Forecasting](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
-I compared four ways to predict the next shift’s demand. [Change the evaluation window](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how each model performs.
+Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. [Leave out December 8–14](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how the ranking changes.
 
 **[Fulfillment Intelligence](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html)** · [Notebook](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb) · [Code](https://github.com/Justin-Daniels-G/fulfillment-intelligence)  
-I traced 1.24 million scans through DuckDB to see why orders arrived late. In the simulation, counting late parcels missed the impact of split shipments on customers.
+I used DuckDB to trace 1.24 million scans to 200,000 simulated orders. In the final four weeks, 14.04% of parcels arrived late. Counting complete orders put the late rate at 17.43%.
 
 **[Public Data Lab](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html)** · [Tests](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py) · [Code](https://github.com/Justin-Daniels-G/public-data-lab)  
-I mapped Census Bureau estimates for 16 Colorado counties. The map lets you switch between the number and the share of households without broadband subscriptions.
+I mapped Census Bureau estimates for 16 Colorado counties. Denver had the most households without broadband subscriptions. Fremont had the highest percentage.
 
 **[Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html)** · [Behavioral tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py) · [Code](https://github.com/Justin-Daniels-G/agent-evaluation-lab)  
-“Please call me back” and “No callback needed” should lead to different actions. I adapted the CheckList paper’s testing methods to see how a support classifier handled both.
+“Please call me back” and “No callback needed” should lead to different actions. I adapted the [CheckList paper](https://arxiv.org/abs/2005.04118) to test how a support classifier handled both.
 
 **[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)  
 A join inflated monthly billings by $3,168 in a fictional ledger. I traced the error to individual bills and fixed the query by aggregating each input before joining.
