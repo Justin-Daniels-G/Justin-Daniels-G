@@ -36,6 +36,18 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    page.locator('.tabs a[href="#research"]').click()
+                    page.locator('#gauge16').wait_for()
+                    assert 'TimeXer' in page.inner_text('main')
+                    assert 'RiverFormer' in page.inner_text('main')
+                    assert page.locator('.sides16 table').first.locator('tbody tr').count() == 5
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.select_option('#gauge16','eagle')
+                    page.select_option('#year16','2024')
+                    assert '68 issues' in page.inner_text('main')
+                    assert '4.52' in page.inner_text('main')
+                    page.locator('.tabs a[href="#runoff"]').click()
+                    page.locator('#rmap').wait_for()
                     assert page.locator('[data-river]').count() == 4
                     page.locator('#rmap g[data-basin="roaring"] circle').click()
                     assert 'Schofield Pass' in page.inner_text('main')

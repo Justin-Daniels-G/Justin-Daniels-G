@@ -4,7 +4,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 | Evidence | Evaluation set | Result | Limitation or check |
 |---|---|---|---|
-| [Headwaters](https://github.com/Justin-Daniels-G/public-data-lab/blob/593193026ffdb2e62bed000dbf193384abbf9ab4/headwaters/benchmark.json) | 725 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 53.93, ridge 44.43, Transformer 52.97 | Historical test. The Transformer’s 80% intervals covered 77.0% of outcomes. |
+| [Headwaters](https://github.com/Justin-Daniels-G/public-data-lab/blob/e8eb1515ecc50b65febeca6b294f4094088bb518/headwaters/benchmark.json) | 725 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 53.93, ridge 44.43, Transformer 52.97 | Historical test. The Transformer’s 80% intervals covered 77.0% of outcomes. |
 | [Gridshift](https://github.com/Justin-Daniels-G/gridshift/blob/acef0e3319c6c4104a3e3466373790fa2101df7a/reports/02.json) | 240 typical days per policy | Planner $251.68 → learned $264.79 per day | Earlier peak produced 21 negative days out of 240. |
 | [Urban Mobility](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/2953e38146621f8965752b401875d285adfa6690/output/metrics.json) | 271 of 276 five-hour windows | Mean absolute error fell from 442.1 to 321.6 rentals | The 80% bands covered 74.5% of outcomes. Recheck calibration. |
 | [Fulfillment](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/633c70665c6cdf07fd96a3449a334cef6f9ea34b/results/summary.json) | 1,240,177 scans for 200,000 orders | 200,000 order rows after removing 24,317 repeated scans | Two hours earlier at Cedar recovered 4,018 orders assuming transit times stayed fixed. |
