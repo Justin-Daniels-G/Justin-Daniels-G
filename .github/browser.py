@@ -39,6 +39,11 @@ def run():
                     assert page.locator('[data-river]').count() == 4
                     page.locator('#rmap g[data-basin="roaring"] circle').click()
                     assert 'Schofield Pass' in page.inner_text('main')
+                    page.select_option('#pairedPeriod15','2024')
+                    assert '713 matched' in page.inner_text('#trial15')
+                    page.select_option('#pairedPeriod15','2026')
+                    assert '346 matched' in page.inner_text('#trial15')
+                    assert page.locator('.pair15').count() == 5
                     page.select_option('#methodChoice','Blend')
                     page.locator('#rmap g[data-basin="eagle"] circle').click()
                     page.select_option('#methodChoice','Snow-aware')
