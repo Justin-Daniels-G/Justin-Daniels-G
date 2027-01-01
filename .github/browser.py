@@ -25,6 +25,19 @@ def run():
                     assert sorted(links) == sorted(featured), links
                     assert page.locator('article .preview img').count() == len(featured)
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
+                    assert page.locator('a.button:visible').count() == 3
+                    assert page.locator('a[href^="mailto:"]').first.is_visible()
+                    assert page.locator('#riverPlot polyline').count() == 3
+                    page.locator('#reveal').press('Enter')
+                    assert page.locator('#riverPlot polyline').count() == 4
+                    assert '987' in page.inner_text('#finding')
+                    page.locator('#reveal').press('Space')
+                    assert page.locator('#riverPlot polyline').count() == 3
+                    page.locator('.numbers summary').click()
+                    assert page.locator('.numbers tbody tr').count() == 5
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.locator('.numbers summary').click()
+                    page.locator('#more > summary').click()
                     assert '751 rentals at 5 pm' in page.locator('#peak').inner_text()
                     page.locator('#month').press('Home')
                     assert 'January 2012' in page.locator('#period').inner_text()
@@ -47,6 +60,7 @@ def run():
                     page.locator('[data-study="roaring"]').click()
                     page.locator('.tabs a[href="#research"]').click()
                     page.locator('#gauge16').wait_for()
+                    assert page.input_value('#gauge16') == 'roaring'
                     assert page.locator('[data-flowday]').count() == 5
                     page.locator('[data-flowday="3"]').click()
                     assert 'DAY 4' in page.inner_text('#read17').upper()
@@ -66,6 +80,7 @@ def run():
                     assert '4.52' in page.inner_text('main')
                     page.locator('.tabs a[href="#runoff"]').click()
                     page.locator('#rmap').wait_for()
+                    assert page.locator('[data-river=eagle]').get_attribute('aria-pressed') == 'true'
                     assert page.locator('[data-river]').count() == 4
                     page.locator('#rmap g[data-basin="roaring"] circle').click()
                     assert 'Schofield Pass' in page.inner_text('main')
@@ -195,6 +210,14 @@ def run():
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'), (filename,width)
                 assert not errors, errors
                 print(filename,width,'passed')
+            page.close()
+        for width in (320, 360, 768, 1024):
+            page = browser.new_page(viewport={'width':width, 'height':850})
+            page.goto((DOCS / 'index.html').as_uri())
+            page.locator('#reveal').click()
+            page.locator('#more > summary').click()
+            page.locator('.numbers summary').click()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), width
             page.close()
         browser.close()
 

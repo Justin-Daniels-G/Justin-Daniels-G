@@ -112,6 +112,63 @@ document.querySelector('.scrub').hidden=false;
 const views=document.querySelector('.views');
 views.hidden=false;
 views.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelector('.work').classList.toggle('list',btn.id==='list');
+  document.querySelectorAll('.work').forEach(group=>group.classList.toggle('list',btn.id==='list'));
   for (const b of views.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b===btn));
 }));
+
+// The retrospective example stays available offline. Live scores use a separate page.
+const replay=JSON.parse(document.getElementById('example').textContent);
+const river=document.getElementById('riverPlot');
+const reveal=document.getElementById('reveal');
+function drawRiver(){
+  river.replaceChildren();
+  const shown=reveal.getAttribute('aria-pressed')==='true';
+  const mobile=river.clientWidth<460;
+  const w=mobile?370:570, h=mobile?246:258, left=44, right=w-24, bottom=h-35;
+  river.setAttribute('viewBox','0 0 '+w+' '+h);
+  const x=i=>left+(right-left)*i/13;
+  const y=v=>bottom-(bottom-30)*v/1050;
+  function plot(tag,attributes,label){
+    const el=document.createElementNS(NS,tag);
+    for(const [key,value] of Object.entries(attributes))el.setAttribute(key,value);
+    if(label!=null)el.textContent=label;
+    river.appendChild(el);
+  }
+  function label(a,b,str,anchor='middle',fill='#c6d7e3'){
+    plot('text',{x:a,y:b,fill,'text-anchor':anchor,'font-size':mobile?13:14},str);
+  }
+  const rule=(a,b,c,d,color,dash='none')=>plot('line',{x1:a,y1:b,x2:c,y2:d,stroke:color,'stroke-dasharray':dash});
+  plot('rect',{x:x(6.5),y:23,width:x(8.5)-x(6.5),height:bottom-23,fill:'#ffffff',opacity:.065});
+  for(const v of [0,250,500,750,1000]){
+    rule(left,y(v),right,y(v),'#354758');
+    label(left-7,y(v)+5,String(v),'end');
+  }
+  label(left,14,'ft³/s','start');
+  label(x(7.5),14,'2-day lag');
+  label(x(11),14,'Forecast');
+  for(const [i,d] of [[0,'May 28'],[6,'Jun 3'],[9,'Jun 6'],[13,'Jun 10']])label(x(i),bottom+22,d);
+  rule(left,y(replay.threshold),right,y(replay.threshold),'#a9bcca','4 5');
+  label(left+4,y(replay.threshold)-8,'90th percentile','start');
+  function line(values,start,color,dash='none'){
+    const pts=values.map((v,i)=>[x(start+i),y(v)]);
+    plot('polyline',{points:pts.map(p=>p.join(',')).join(' '),stroke:color,'stroke-width':2.7,fill:'none','stroke-dasharray':dash});
+    for(const [cx,cy] of pts)plot('circle',{cx,cy,r:3.6,fill:color});
+  }
+  line(replay.history,0,'#f7fcff');
+  line(replay.trees.flow,9,'#89f0db');
+  line(replay.shared.flow,9,'#ffb479','6 4');
+  if(shown)line(replay.observed,9,'#f7fcff');
+  river.setAttribute('aria-label','Poudre daily mean flow. June 3 reading 115 cubic feet per second. June 8 forecasts were 180 for local trees and 341 for the shared Transformer.'+(shown?' The June 8 reading was 987.':''));
+}
+reveal.hidden=false;
+reveal.addEventListener('click',()=>{
+  const show=reveal.getAttribute('aria-pressed')!=='true';
+  reveal.setAttribute('aria-pressed',String(show));
+  reveal.textContent=show?'Hide readings':'Reveal readings';
+  document.getElementById('finding').textContent=show?
+    'June 8 reached 987 ft³/s. Trees predicted 180 and the shared Transformer predicted 341. Both missed the rise.':
+    'The highest five-day prediction was 411 ft³/s. The historical threshold was 542.3 ft³/s.';
+  drawRiver();
+});
+drawRiver();
+window.addEventListener('resize',drawRiver);

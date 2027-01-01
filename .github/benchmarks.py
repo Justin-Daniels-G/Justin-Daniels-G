@@ -12,9 +12,11 @@ OWNER = 'Justin-Daniels-G'
 def build(local=None):
     versions = json.loads((ROOT/'.github/demos.json').read_text())
     rows = []
+    covered = set()
 
     def read(key, filename, name):
         v = versions[key+'.html']
+        covered.add(key+'.html')
         repo, rev = v['repo'], v['revision']
         if local:
             text = (local/repo/filename).read_text(encoding='utf-8')
@@ -26,7 +28,14 @@ def build(local=None):
         rows.append(f'| [{name}]({link}) | ')
         return json.loads(text) if filename.endswith('.json') else list(csv.DictReader(text.splitlines()))
 
-    river = read('headwaters', 'headwaters/benchmark.json', 'Headwaters')
+    history = read('headwaters', 'headwaters/pooled.json', 'Headwaters · four gauges')
+    def comparison(period):
+        runs = [v[period] for v in history.values()]
+        wins = sum(r['trees']['mae'] < r['shared']['mae'] for r in runs)
+        return f"Trees had lower MAE at {wins} of {len(runs)} gauges across {sum(r['n'] for r in runs):,} windows"
+    rows[-1] += ("Overlapping five-day windows | " + comparison('2024') + " in 2024–25. "
+                 + comparison('2026') + " in 2026. | Shared Transformer versus local trees. No forecast weather. |")
+    river = read('headwaters', 'headwaters/benchmark.json', 'Poudre · seven days')
     models = river["models"]
     rows[-1] += (f"{river['origins']} overlapping seven-day windows in 2024–25 | "
                  f"Mean absolute error in ft³/s — persistence {models['Persistence']['mae']:.2f}, "
@@ -40,7 +49,7 @@ def build(local=None):
                  f"learned ${trial['learned']:.2f} per day | Earlier peak produced "
                  f"{stress['negative_days']} negative days out of {stress['days']}. |")
 
-    f = read('mobility','output/metrics.json','Urban Mobility')['windows']['All']
+    f = read('mobility','output/metrics.json','Next Shift')['windows']['All']
     rows[-1] += (f"{f['n']} of {f['scheduled']} five-hour windows | Mean absolute error fell from "
                  f"{f['baseline_mae']:.1f} to {f['mae']:.1f} rentals | The 80% bands covered "
                  f"{f['coverage']:.1%} of outcomes. Recheck calibration. |")
@@ -49,7 +58,7 @@ def build(local=None):
     c = ops['counts']
     rows[-1] += (f"{c['scans']:,} scans for {c['orders']:,} orders | "
                  f"{c['order_facts']:,} order rows after removing {c['replays']:,} repeated scans | "
-                 f"Two hours earlier at Cedar recovered {ops['comparison']['Cedar']['recovered']:,} orders "
+                 f"Reducing waits by up to two hours at Cedar brought {ops['comparison']['Cedar']['recovered']:,} simulated orders back on time "
                  "assuming transit times stayed fixed. |")
 
     a = read('broadband','reports/audit.json','Public Data Lab')
@@ -71,7 +80,7 @@ def build(local=None):
                  f"${(error['proposed']-error['control'])/100:,.0f} | "
                  f"{error['errors']} mismatches with the faulty join, {clean['errors']} after correction. |")
 
-    if sum(not v.get("legacy") for v in versions.values()) != len(rows):
+    if covered != {k for k, v in versions.items() if not v.get('legacy')}:
         raise ValueError('Add evidence for each published project')
     return """# Portfolio benchmarks
 
@@ -83,9 +92,11 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Headwaters’ regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
+[Live weather scores](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) compare the three five-day forecasts on new dates. The monitor weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
 
-[Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The [Headwaters record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) scores issued forecasts as observations arrive. The remaining rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
+[Headwaters’ earlier regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
+
+[Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The [seven-day Poudre record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) scores issued forecasts as observations arrive. The remaining rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
 
 For a new revision, preserve the previous result, verify the evaluation population and record a downside measure alongside the primary score. Use new evaluation data for a fresh generalization claim after selecting changes against published results. A data pipeline can improve by catching a new error while preserving every correct row.
 

@@ -38,6 +38,25 @@ def check(local):
         for credential in ("M.S. in Data Science", "B.S. in Applied Mathematics", "minor in Computer Science"):
             if credential not in introduction:
                 raise ValueError(f"Missing {credential} in {label} introduction")
+    for content in (homepage, profile):
+        if 'mailto:' not in content or 'headwaters.html#monitor' not in content:
+            raise ValueError("Missing email or weather monitor link")
+    lab = manifest['headwaters.html']
+    example = 'studies/poudre.json'
+    if local:
+        data = (local / lab['repo'] / example).read_text(encoding='utf-8')
+    else:
+        url = f"https://raw.githubusercontent.com/{OWNER}/{lab['repo']}/{lab['revision']}/{example}"
+        with urlopen(url, timeout=30) as response:
+            data = response.read().decode('utf-8')
+    replay = json.loads(homepage.split('<script id="example" type="application/json">')[1].split('</script>')[0])
+    if replay != json.loads(data):
+        raise ValueError("River replay differs from source")
+    for i, obs in enumerate(replay['observed']):
+        t, h = replay['trees']['flow'][i], replay['shared']['flow'][i]
+        row = f'<th scope="row">{i+6}</th><td>{t}</td><td>{h}</td><td>{int(obs)}</td>'
+        if row not in homepage:
+            raise ValueError("Replay table differs from chart")
     for filename, version in manifest.items():
         repo, revision = version["repo"], version["revision"]
         source = f"https://github.com/{OWNER}/{repo}"

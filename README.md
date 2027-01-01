@@ -1,9 +1,9 @@
+**[Interactive portfolio](https://justin-daniels-g.github.io/Justin-Daniels-G/)**  ·  [River forecast replay](https://justin-daniels-g.github.io/Justin-Daniels-G/#replay)  ·  [Trace a SQL error](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)  ·  [justin.gallegos.data@gmail.com](mailto:justin.gallegos.data@gmail.com)
+
 <picture>
   <source media="(max-width: 940px)" srcset="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile-mobile.svg">
   <img src="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile.svg" alt="Justin Gallegos, data science and analytics engineering. ASCII self-portrait and profile. Skills and education are available in text below.">
 </picture>
-
-**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
 I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and built ensemble forecasts. My current focus is evaluating how models behave when conditions change.
 
@@ -26,27 +26,27 @@ I’m interested in moving applied research into production, especially how to e
 
 ## Selected projects
 
-**[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Applied research](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) · [Track record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)  
-I publish forecast ranges for four Colorado rivers and score them against USGS readings. I adapted cross-attention from TimeXer to test whether weather forecasts improve a shared PyTorch Transformer. Each day I compare both versions with local boosted trees. [See the experiment history](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#experiment-history).
-
-**[Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html)** · [Benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) · [Excel audit](https://github.com/Justin-Daniels-G/gridshift/blob/main/reports/Gridshift.xlsx) · [Code](https://github.com/Justin-Daniels-G/gridshift)  
-I trained a battery controller on 1,500 synthetic days. It beat the planner by $13.11 per day on average, yet finished below zero on 21 of 240 days when the price peak moved earlier. [Try running a shift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#challenge).
-
-**[Urban Mobility Forecasting](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
-Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. [Leave out December 8–14](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how the ranking changes.
+**[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Replay a missed rise](https://justin-daniels-g.github.io/Justin-Daniels-G/#replay) · [Live weather scores](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)  
+I kept local boosted trees as the baseline for five-day river forecasts. They had lower error at all four Colorado gauges in 2024–25. A shared Transformer led at two in 2026, but the sample missed high flows. I’m testing whether adding weather forecasts helps on new dates. [Research notes](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#experiment-history) · [Poudre seven-day record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record)
 
 **[Fulfillment Intelligence](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html)** · [Notebook](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb) · [Code](https://github.com/Justin-Daniels-G/fulfillment-intelligence)  
 I used DuckDB to trace 1.24 million scans to 200,000 simulated orders. In the final four weeks, 14.04% of parcels arrived late. Counting complete orders put the late rate at 17.43%.
 
-**[Public Data Lab](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html)** · [Tests](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py) · [Code](https://github.com/Justin-Daniels-G/public-data-lab)  
-I mapped Census Bureau estimates for 16 Colorado counties. Denver had the most households without broadband subscriptions. Fremont had the highest percentage.
-
-**[Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html)** · [Behavioral tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py) · [Code](https://github.com/Justin-Daniels-G/agent-evaluation-lab)  
-“Please call me back” and “No callback needed” should lead to different actions. I adapted the [CheckList paper](https://arxiv.org/abs/2005.04118) to test how a support classifier handled both.
-
 **[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)  
 A join inflated monthly billings by $3,168 in a fictional ledger. I traced the error to individual bills and fixed the query by aggregating each input before joining.
 
-The river, bike and county studies use public data. I used synthetic records for the other demos. [See the benchmarks and their limitations](https://github.com/Justin-Daniels-G/Justin-Daniels-G/blob/main/BENCHMARKS.md).
+## More studies
 
-**Earlier work** · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)
+**[Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html)** · [Benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) · [Excel audit](https://github.com/Justin-Daniels-G/gridshift/blob/main/reports/Gridshift.xlsx) · [Code](https://github.com/Justin-Daniels-G/gridshift)  
+I trained a battery controller on 1,500 synthetic days. It beat the planner by $13.11 per day on average, yet finished below zero on 21 of 240 simulated days when the price peak moved earlier. [Try running a shift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#challenge).
+
+**[Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html)** · [Behavioral tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py) · [Code](https://github.com/Justin-Daniels-G/agent-evaluation-lab)  
+“Please call me back” and “No callback needed” should lead to different actions. In a simulated support study, I adapted the [CheckList paper](https://arxiv.org/abs/2005.04118) to test how a support classifier handled both.
+
+**[Next Shift · Bike rentals](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
+Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. [Leave out December 8–14](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how the ranking changes.
+
+**[Colorado broadband](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html)** · [Tests](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py) · [Code](https://github.com/Justin-Daniels-G/public-data-lab)  
+I mapped Census Bureau estimates for 16 Colorado counties. Denver had the highest estimated count of households without broadband subscriptions. Fremont had the highest percentage.
+
+The river, bike and county studies use public data. I used synthetic records for the other demos. [See the benchmarks and their limitations](https://github.com/Justin-Daniels-G/Justin-Daniels-G/blob/main/BENCHMARKS.md).

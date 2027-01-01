@@ -15,24 +15,34 @@
 <div class="wrap">
 <nav class="top" aria-label="Primary">
 <a class="brand" href="#top" aria-label="Justin Gallegos"><img width="40" height="40" alt="" src="art/mark.svg">Justin Gallegos</a>
+<span class="role">Data science &amp; analytics engineering</span>
 <a href="#projects">Projects</a>
 <a class="out" href="https://github.com/Justin-Daniels-G">GitHub</a>
 </nav>
-<div class="hero">
+<div class="byline"><p>I build reporting pipelines in Python and SQL and test forecasts against real outcomes.</p><a href="mailto:justin.gallegos.data@gmail.com">justin.gallegos.data@gmail.com</a></div>
+<div class="hero" id="replay">
 <div class="intro">
-<h1>Data science<br><span>&amp; analytics <br>engineering.</span></h1>
-<p>I build pipelines in Python and SQL, automate reporting, and test forecasts against real outcomes.</p>
-<div class="actions"><a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-<a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip">Download demos</a></div>
+<div class="eyebrow">Headwaters &nbsp; / &nbsp; Colorado streamflow</div>
+<h1>A river rise<br><span>both models missed</span></h1>
+<p>On June 5, the latest available reading was two days old. I replayed the Poudre forecast to see how much of the coming rise the models could anticipate.</p>
+<div class="actions"><a class="primary" href="headwaters.html">Explore Headwaters <span aria-hidden="true">↗</span></a><a href="headwaters.html#monitor">Live weather scores</a></div>
 </div>
-<figure aria-labelledby="chartTitle">
-<div class="figtop"><h2 id="chartTitle">Bike rentals by hour</h2><a class="out" href="mobility.html">View study</a></div>
-<svg id="surface" viewBox="0 0 720 410" role="img" aria-label="Mean hourly bike rentals for each month of 2012. Each month peaks at 5 PM, with the highest average in September."></svg>
-<noscript>Across all twelve months of 2012, bike rentals peaked at 5 PM. September had the highest average at 751 rentals during that hour.</noscript>
-<div class="scrub" hidden>
-<div class="readout"><label for="month" id="period">September 2012</label><output for="month" id="peak"></output></div>
-<input type="range" id="month" min="1" max="12" value="9" step="1" aria-label="Explore bike rentals by month">
-</div>
+<figure class="river" aria-labelledby="replayTitle">
+<div class="figtop"><h2 id="replayTitle">Poudre at Fort Collins</h2><span>Historical replay · June 2024</span></div>
+<div class="legend"><span>Observed</span><span>Local trees</span><span>Shared Transformer</span></div>
+<svg id="riverPlot" viewBox="0 0 570 258" role="img" aria-label="Daily mean streamflow in cubic feet per second. Readings end June 3. Predictions cover June 6 through 10."></svg>
+<div class="reveal"><button id="reveal" type="button" aria-pressed="false" hidden>Reveal readings</button><p id="finding" aria-live="polite">The highest five-day prediction was 411 ft³/s. The historical threshold was 542.3 ft³/s.</p></div>
+<details class="numbers"><summary>Daily values and method</summary>
+<p>Both forecasts use data through June 3. This simulation uses archived readings and excludes the later weather trial. The dashed line marks the 2010–22 90th percentile, a research threshold only.</p>
+<table><caption>Daily mean flow in ft³/s · June 2024</caption><thead><tr><th>Day</th><th>Trees</th><th>Shared</th><th>Observed</th></tr></thead><tbody>
+<tr><th scope="row">6</th><td>144</td><td>224</td><td>900</td></tr>
+<tr><th scope="row">7</th><td>170</td><td>290</td><td>864</td></tr>
+<tr><th scope="row">8</th><td>180</td><td>341</td><td>987</td></tr>
+<tr><th scope="row">9</th><td>222</td><td>404</td><td>873</td></tr>
+<tr><th scope="row">10</th><td>185</td><td>411</td><td>928</td></tr>
+</tbody></table>
+<p>Both models missed all 13 five-day windows that started below the threshold and reached it in 2024–25. Those overlapping windows fell into two runs of dates. <a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/studies">Reproduce the comparison ↗</a></p></details>
+<noscript>On June 8 the observed flow reached 987 ft³/s. See the table for each prediction.</noscript>
 </figure>
 </div>
 <div class="education" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>minor in Computer Science</span></div>
@@ -43,59 +53,76 @@
 <button aria-pressed="true" id="grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Gallery</button>
 <button aria-pressed="false" id="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>List</button></div></div>
 <div class="work">
-<article class="featured">
+<article>
 <a href="headwaters.html" class="preview" aria-label="Open Headwaters, forecast ranges for four Colorado rivers."><img src="art/headwaters.svg" width="480" height="274" alt=""></a>
 <div class="method">River forecasting · PyTorch + GitHub Actions</div>
 <h3><a href="headwaters.html">Headwaters</a></h3>
-<p>Can a weather forecast improve river predictions? Follow two research papers into a daily test across four Colorado watersheds.</p>
-<nav aria-label="Headwaters"><a class="button" href="headwaters.html">Explore the map</a><a href="headwaters.html#research">Applied research</a><a href="headwaters.html#record">Track record</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters">Code</a></nav>
+<p>I kept local trees as the baseline. They led at all four gauges in 2024–25. A shared Transformer led at two in 2026, when none of the eligible windows reached the high-flow threshold.</p>
+<nav aria-label="Headwaters"><a class="button" href="headwaters.html">Explore the map</a><a href="headwaters.html#research">Weather test</a><a href="headwaters.html#monitor">Live scores</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters">Code</a></nav>
 </article>
 <article>
-<a href="gridshift.html" class="preview" aria-label="Open Gridshift. Learned dispatch averaged $264.79 versus $251.68 per simulated day under typical conditions."><img src="art/gridshift.svg" width="480" height="274" alt=""></a>
-<div class="method">Reinforcement learning · Python + SQL</div>
-<h3><a href="gridshift.html">Gridshift</a></h3>
-<p>Can you beat a battery controller without seeing the next price? My learned policy gained $13.11 per simulated day over the planner. When the price peak shifted earlier, it ended 21 days below zero.</p>
-<nav aria-label="Gridshift"><a class="button" href="gridshift.html">Replay a day</a><a href="gridshift.html#benchmarks">Benchmarks</a><a href="gridshift.html#challenge">Run a shift</a><a href="https://github.com/Justin-Daniels-G/gridshift">Code</a></nav>
-</article>
-<article>
-<a href="mobility.html" class="preview" aria-label="Open Urban Mobility Forecasting. October 2012 evening rentals and ridge predictions. October 29 has no observed count."><img src="art/ride.svg" width="480" height="274" alt=""></a>
-<div class="method">Forecasting · Python + Jupyter</div>
-<h3><a href="mobility.html">Urban Mobility Forecasting</a></h3>
-<p>Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. Leave one December week out of scoring and boosted trees take the lead.</p>
-<nav aria-label="Urban Mobility Forecasting"><a class="button" href="mobility.html">Explore forecasts</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code</a></nav>
-</article>
-<article>
-<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence. One hour earlier recovered 2,179 orders and two hours recovered 4,018."><img src="art/dock.svg" width="480" height="274" alt=""></a>
+<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence. Compare late parcels with late orders in a simulation."><img src="art/dock.svg" width="480" height="274" alt=""></a>
 <div class="method">Operations · DuckDB + SQL</div>
 <h3><a href="fulfillment.html">Fulfillment Intelligence</a></h3>
-<p>I traced 1.24 million scans to 200,000 synthetic orders. Simulating a two-hour head start for pickups at Cedar put 4,018 orders back on time.</p>
+<p>Customers wait for the last parcel. In the final four weeks of a 200,000-order simulation, 14.04% of parcels arrived late. Counting complete orders raised that rate to 17.43%.</p>
 <nav aria-label="Fulfillment Intelligence"><a class="button" href="fulfillment.html">Test a pickup</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code</a></nav>
 </article>
 <article>
-<a href="broadband.html" class="preview" aria-label="Open Public Data Lab. Fremont moves from first by share to eleventh by count. Denver moves from ninth to first."><img src="art/range.svg" width="480" height="274" alt=""></a>
-<div class="method">Geography · Python + SQLite</div>
-<h3><a href="broadband.html">Public Data Lab</a></h3>
-<p>Of 16 Colorado counties, Denver had the most households without a broadband subscription. By percentage, Fremont ranked first and Denver tied for ninth.</p>
-<nav aria-label="Public Data Lab"><a class="button" href="broadband.html">Compare counties</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py">Tests</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code</a></nav>
+<a href="controls.html" class="preview" aria-label="Open Analytics Control Room, a simulation. The join increased March billings from $11,380 to $14,548."><img src="art/ledger.svg" width="480" height="274" alt=""></a>
+<div class="method">Data quality · SQL + SQLite</div>
+<h3><a href="controls.html">Analytics Control Room</a></h3>
+<p>A SQL join turned a $24 bill into $72 in a fictional ledger. Checking for duplicate accounts missed the error. Reconciling each bill exposed a $3,168 overstatement.</p>
+<nav aria-label="Analytics Control Room"><a class="button" href="controls.html">Trace the $24 bill</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql">SQL</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code</a></nav>
 </article>
+</div>
+<details id="more">
+<summary>More studies <span>AI evaluation, energy, mobility and broadband</span></summary>
+<div class="work extras">
 <article>
-<a href="relay.html" class="preview" aria-label="Open Relay. The keyword rule flagged all 36 requests and all 12 refusals."><img src="art/relay.svg" width="480" height="274" alt=""></a>
+<a href="relay.html" class="preview" aria-label="Open Relay, a simulated support test. The keyword rule flagged all 36 requests and all 12 refusals."><img src="art/relay.svg" width="480" height="274" alt=""></a>
 <div class="method">Model evaluation · scikit-learn</div>
 <h3><a href="relay.html">Relay</a></h3>
 <p>I tested a keyword rule on simulated support chats. It caught all 36 requests for a person and also flagged all 12 messages that said “No callback needed.”</p>
 <nav aria-label="Relay"><a class="button" href="relay.html">Inspect the miss</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py">Paired tests</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code</a></nav>
 </article>
 <article>
-<a href="controls.html" class="preview" aria-label="Open Analytics Control Room. The join increased March billings from $11,380 to $14,548."><img src="art/ledger.svg" width="480" height="274" alt=""></a>
-<div class="method">Data quality · SQL + SQLite</div>
-<h3><a href="controls.html">Analytics Control Room</a></h3>
-<p>A SQL join turned a $24 bill into $72 in a fictional ledger. Checking for duplicate accounts missed the error. Reconciling each bill exposed a $3,168 overstatement.</p>
-<nav aria-label="Analytics Control Room"><a class="button" href="controls.html">Trace the join</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql">SQL</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code</a></nav>
+<a href="gridshift.html" class="preview" aria-label="Open Gridshift. Learned dispatch averaged $264.79 versus $251.68 per simulated day under typical conditions."><img src="art/gridshift.svg" width="480" height="274" alt=""></a>
+<div class="method">Reinforcement learning · Python + SQL</div>
+<h3><a href="gridshift.html">Gridshift</a></h3>
+<p>Can you beat a battery controller without seeing the next price? My learned policy gained $13.11 per simulated day over the planner. When the price peak shifted earlier, it lost money on 21 of 240 simulated days.</p>
+<nav aria-label="Gridshift"><a class="button" href="gridshift.html">Replay a day</a><a href="gridshift.html#benchmarks">Benchmarks</a><a href="gridshift.html#challenge">Run a shift</a><a href="https://github.com/Justin-Daniels-G/gridshift">Code</a></nav>
+</article>
+<article>
+<a href="mobility.html" class="preview" aria-label="Open Next Shift · Bike rentals. October 2012 evening rentals and ridge predictions. October 29 has no observed count."><img src="art/ride.svg" width="480" height="274" alt=""></a>
+<div class="method">Forecasting · Python + Jupyter</div>
+<h3><a href="mobility.html">Next Shift · Bike rentals</a></h3>
+<p>In late 2012, ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. Leave one December week out of scoring and boosted trees take the lead.</p>
+<nav aria-label="Next Shift · Bike rentals"><a class="button" href="mobility.html">Explore forecasts</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code</a></nav>
+</article>
+<article>
+<a href="broadband.html" class="preview" aria-label="Open Colorado broadband. Fremont moves from first by share to eleventh by count. Denver moves from ninth to first."><img src="art/range.svg" width="480" height="274" alt=""></a>
+<div class="method">Geography · Python + SQLite</div>
+<h3><a href="broadband.html">Colorado broadband</a></h3>
+<p>Among 16 selected Colorado counties in 2020–24, Denver had the highest estimated count of households without a broadband subscription. By percentage, Fremont ranked first and Denver tied for ninth.</p>
+<nav aria-label="Colorado broadband"><a class="button" href="broadband.html">Compare counties</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py">Tests</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code</a></nav>
 </article>
 </div>
+<section class="bike">
+<figure aria-labelledby="chartTitle">
+<div class="figtop"><h2 id="chartTitle">Next Shift · Rentals by hour</h2><a class="out" href="mobility.html">View study</a></div>
+<svg id="surface" viewBox="0 0 720 410" role="img" aria-label="Mean hourly bike rentals for each month of 2012. Each month peaks at 5 PM, with the highest average in September."></svg>
+<noscript>Across all twelve months of 2012, bike rentals peaked at 5 PM. September had the highest average at 751 rentals during that hour.</noscript>
+<div class="scrub" hidden>
+<div class="readout"><label for="month" id="period">September 2012</label><output for="month" id="peak"></output></div>
+<input type="range" id="month" min="1" max="12" value="9" step="1" aria-label="Explore bike rentals by month">
+</div>
+</figure>
+</section>
+</details>
 </main>
+<script id="example" type="application/json">{"issue":"2024-06-05","cutoff":"2024-06-03","threshold":542.3,"windows":713,"starts_below":702,"crossings":13,"consecutive_runs":2,"history":[181.0,195.0,14.3,125.0,160.0,150.0,115.0],"observed":[900.0,864.0,987.0,873.0,928.0],"trees":{"flow":[144,170,180,222,185],"hits":0,"false_alarms":9},"shared":{"flow":[224,290,341,404,411],"hits":0,"false_alarms":10}}</script>
 <footer class="wrap">
-<div><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G/deck_of_cards">Earlier work in C++</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></div>
+<div><strong>Justin Gallegos</strong><a href="mailto:justin.gallegos.data@gmail.com">Email Justin</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip">Download demos</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></div>
 <p>Hourly chart adapted from Hadi Fanaee-T, <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> (2013), UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are monthly means for each observed hour in 2012. Missing hours are excluded. Lines between observations are interpolated.</p>
 </footer>
 <script src="portfolio.js"></script>
