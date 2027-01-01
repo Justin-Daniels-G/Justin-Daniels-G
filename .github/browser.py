@@ -36,6 +36,14 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    page.locator('g[data-basin="clear"] circle').click()
+                    assert 'Golden' in page.inner_text('main')
+                    page.locator('[data-day="4"]').click()
+                    assert 'Loveland Basin' in page.inner_text('.callout')
+                    page.locator('[data-select="poudre"]').click()
+                    assert 'Joe Wright' in page.inner_text('.callout')
+                    page.locator('.tabs a[href="#river"]').click()
+                    page.locator('#days').wait_for()
                     assert page.locator('#days button').count() == 7
                     page.select_option('#model', 'Ridge')
                     page.locator('#days button').last.click()

@@ -83,6 +83,8 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
+[Headwaters’ regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
+
 [Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The [Headwaters record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) scores issued forecasts as observations arrive. The remaining rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
 
 For a new revision, preserve the previous result, verify the evaluation population and record a downside measure alongside the primary score. Use new evaluation data for a fresh generalization claim after selecting changes against published results. A data pipeline can improve by catching a new error while preserving every correct row.

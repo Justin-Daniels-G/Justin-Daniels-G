@@ -4,7 +4,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 | Evidence | Evaluation set | Result | Limitation or check |
 |---|---|---|---|
-| [Headwaters](https://github.com/Justin-Daniels-G/public-data-lab/blob/727c6575ddb64439b5b336cb6b9c11b3f8662e1f/headwaters/benchmark.json) | 725 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 53.93, ridge 44.43, Transformer 52.97 | Historical test. The Transformer’s 80% intervals covered 77.0% of outcomes. |
+| [Headwaters](https://github.com/Justin-Daniels-G/public-data-lab/blob/0708443f01920252b009dc849bd264cce9ba3ce3/headwaters/benchmark.json) | 725 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 53.93, ridge 44.43, Transformer 52.97 | Historical test. The Transformer’s 80% intervals covered 77.0% of outcomes. |
 | [Gridshift](https://github.com/Justin-Daniels-G/gridshift/blob/acef0e3319c6c4104a3e3466373790fa2101df7a/reports/02.json) | 240 typical days per policy | Planner $251.68 → learned $264.79 per day | Earlier peak produced 21 negative days out of 240. |
 | [Urban Mobility](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/2953e38146621f8965752b401875d285adfa6690/output/metrics.json) | 271 of 276 five-hour windows | Mean absolute error fell from 442.1 to 321.6 rentals | The 80% bands covered 74.5% of outcomes. Recheck calibration. |
 | [Fulfillment](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/633c70665c6cdf07fd96a3449a334cef6f9ea34b/results/summary.json) | 1,240,177 scans for 200,000 orders | 200,000 order rows after removing 24,317 repeated scans | Two hours earlier at Cedar recovered 4,018 orders assuming transit times stayed fixed. |
@@ -13,6 +13,8 @@ Each project links to the exact report or ledger behind its published demo. The 
 | [Analytics Control Room](https://github.com/Justin-Daniels-G/analytics-control-room/blob/216581b882845fe14307dddff5a30512c27bd8c7/reports/audit.json) | March billing reconciliation | Incorrect join overstated the total by $3,168 | 89 mismatches with the faulty join, 0 after correction. |
 
 ## Tracking changes
+
+[Headwaters’ regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
 
 [Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The [Headwaters record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) scores issued forecasts as observations arrive. The remaining rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
 
