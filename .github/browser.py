@@ -214,7 +214,7 @@ def run():
                     page.locator('#scenario').select_option('swap')
                     assert page.locator('#terms tbody tr').count() == 2
                     assert page.locator('#terms td.warning').all_inner_texts() == ['-$20', '+$20']
-                    assert page.inner_text('#badge') == 'Blocked'
+                    assert page.inner_text('#badge') == 'BLOCKED'
                     assert page.locator('#buttons').is_hidden()
                 if filename == 'relay':
                     assert page.locator('#matrix button').count() == 36
