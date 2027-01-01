@@ -53,6 +53,10 @@ def run():
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()
                 if filename == 'relay':
+                    assert page.locator('#matrix button').count() == 36
+                    page.locator('#matrix button').nth(8).click()
+                    assert 'T09' in page.locator('#trace').inner_text()
+                    assert 'An open dispute' in page.locator('#trace').inner_text()
                     page.locator('#baseCase').select_option('P08')
                     page.locator('#changeText').select_option('declined')
                     assert 'No callback needed.' in page.locator('#pair').inner_text()
