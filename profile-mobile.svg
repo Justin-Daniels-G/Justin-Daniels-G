@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 937" width="475" height="937" role="img" aria-labelledby="title summary">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 958" width="475" height="958" role="img" aria-labelledby="title summary">
 <title id="title">Justin Gallegos | Data science and analytics engineering</title>
-<desc id="summary">ASCII portrait of Justin Gallegos in glasses and a jacket. justin@github. Name · Justin Gallegos. Focus · Data science &amp; analytics engineering. Work · Forecasting, automation, data quality. Email · justin.gallegos.data@gmail.com. Toolkit. Languages · Python, SQL, R, C++, Java. Data · Jupyter, pandas, NumPy, DuckDB. Platforms · Snowflake, Databricks. Modeling · scikit-learn, XGBoost, TensorFlow. Reporting · Power BI, Tableau. Web &amp; formats · HTML, CSS, JSON, LaTeX. Education. M.S. · Data Science · GPA 3.89. Graduate · Stevens Institute of Technology. B.S. · Applied Mathematics. Minor · Computer Science. Undergraduate · University of Northern Colorado. Honor · Student of the Semester. Interests. Theory · Advanced mathematics, physics. Computing · Automata theory, machine learning.</desc>
+<desc id="summary">ASCII portrait of Justin Gallegos in glasses and a jacket. justin@github. Name · Justin Gallegos. Focus · Data science &amp; analytics engineering. Work · Forecasting, automation, AI evaluation. Email · justin.gallegos.data@gmail.com. Toolkit. Languages · Python, SQL, R, C++, Java. Data · Jupyter, pandas, NumPy, DuckDB. Platforms · Snowflake, Databricks, BigQuery. Modeling · scikit-learn, XGBoost, TensorFlow. Engineering · ETL, orchestration, data validation. Reporting · Excel, Power BI, Tableau. Web &amp; formats · HTML, CSS, JSON, LaTeX. Education. M.S. · Data Science · GPA 3.89. Graduate · Stevens Institute of Technology. B.S. · Applied Mathematics. Minor · Computer Science. Undergraduate · University of Northern Colorado. Honor · Student of the Semester. Interests. Research · Applied ML, research to production. Math · Automata theory, advanced mathematics.</desc>
 <style>
 text{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
 .paper{fill:#fff}
@@ -40,23 +40,23 @@ text{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-spa
 <text x="120.80" y="112.92" textLength="219.94" lengthAdjust="spacingAndGlyphs">|@8BB@@8@%x:     .. ::.   .\%@@@@@%@%@@@@@@%@@@@/</text>
 <text x="125.28" y="119.50" textLength="210.97" lengthAdjust="spacingAndGlyphs">@B@@@%#@@o!               .8@+\@@@@@o!!c@@@B@@/</text>
 <text x="125.28" y="126.08" textLength="210.97" lengthAdjust="spacingAndGlyphs">\@@@@@%@#.                 #/   c8##Bx:!@@@@#@|</text>
-<text x="125.28" y="132.67" textLength="215.45" lengthAdjust="spacingAndGlyphs">\\@@%#@@%   .o####o.      | .+####o.@x;.@@@@@#@|</text>
-<text x="129.77" y="139.25" textLength="201.99" lengthAdjust="spacingAndGlyphs">\@#@%@@# o##^'  '-%x       x%'  '^##oB.8@@@@@</text>
-<text x="134.26" y="145.83" textLength="197.50" lengthAdjust="spacingAndGlyphs">@@@@@@x;'  _...._   '   '   _...._  ';c@@@@@</text>
-<text x="129.77" y="152.42" textLength="201.99" lengthAdjust="spacingAndGlyphs">|%%@@@#@@@@@@@@@@@@@@@#===#@@@@@@@@@@@@@@@#@@</text>
-<text x="134.26" y="159.00" textLength="197.50" lengthAdjust="spacingAndGlyphs">\@@@@%@:   ,+##%+.  '@@#@@'  .+%##+,   :@% /</text>
-<text x="138.75" y="165.58" textLength="193.01" lengthAdjust="spacingAndGlyphs">@ \@!@;  / o@% '    @: :@    ' %@@ \  ;@:%|</text>
-<text x="138.75" y="172.17" textLength="193.01" lengthAdjust="spacingAndGlyphs">\c;\:@.    '-'    .@;   ;@.    '-'    .@:8c</text>
-<text x="138.75" y="178.75" textLength="193.01" lengthAdjust="spacingAndGlyphs">;x : %: .        .#;     ;#.        . :%.!c</text>
-<text x="138.75" y="185.33" textLength="193.01" lengthAdjust="spacingAndGlyphs">;; + '-%========%+'  . .  '+%========%-'8 !</text>
-<text x="143.24" y="191.92" textLength="184.03" lengthAdjust="spacingAndGlyphs">;;8 @               .     :      ::.o8occ</text>
-<text x="143.24" y="198.50" textLength="184.03" lengthAdjust="spacingAndGlyphs">o x;B:             .'     ;.     ::.8#:./</text>
-<text x="147.73" y="205.08" textLength="175.06" lengthAdjust="spacingAndGlyphs">c :#o            ; .    . :.    .: #+ o</text>
-<text x="147.73" y="211.67" textLength="170.57" lengthAdjust="spacingAndGlyphs">\: !@            '-%%--%#-';!;  ::.@!o</text>
+<text x="125.28" y="132.67" textLength="215.45" lengthAdjust="spacingAndGlyphs">\\@@%#@@%     ,o####o.      .o####o,    :@@@@#@|</text>
+<text x="129.77" y="139.25" textLength="201.99" lengthAdjust="spacingAndGlyphs">\@#@%@@#   .#%'    '#.    .#'    '%#.  .@@@@@</text>
+<text x="134.26" y="145.83" textLength="197.50" lengthAdjust="spacingAndGlyphs">@@@@@@x + '   _____    ..    _____   'c@@@@@</text>
+<text x="129.77" y="152.42" textLength="201.99" lengthAdjust="spacingAndGlyphs">|%%@@@@##%##########%%#####%%##########%##@@@</text>
+<text x="134.26" y="159.00" textLength="197.50" lengthAdjust="spacingAndGlyphs">\@@@@B%@:    .o##+.  \@#@/  .+##o.    :@%/ /</text>
+<text x="138.75" y="165.58" textLength="193.01" lengthAdjust="spacingAndGlyphs">@ \@@:@.   '/o@% '  |@ @|  ' %@o\'   .@:;%|</text>
+<text x="138.75" y="172.17" textLength="193.01" lengthAdjust="spacingAndGlyphs">\c;\@:@:     -'    .@' '@.    '-     :@:.8c</text>
+<text x="138.75" y="178.75" textLength="193.01" lengthAdjust="spacingAndGlyphs">;x :@ @.           %:   :%           .@#.!c</text>
+<text x="138.75" y="185.33" textLength="193.01" lengthAdjust="spacingAndGlyphs">;; +@ '%=--------=+'  .  '+=--------=%'c8 !</text>
+<text x="143.24" y="191.92" textLength="184.03" lengthAdjust="spacingAndGlyphs">;;8 @                .             .o8occ</text>
+<text x="143.24" y="198.50" textLength="184.03" lengthAdjust="spacingAndGlyphs">o x;B:              . .            .8#:./</text>
+<text x="147.73" y="205.08" textLength="175.06" lengthAdjust="spacingAndGlyphs">c :#o            ( . . )          .#+ o</text>
+<text x="147.73" y="211.67" textLength="170.57" lengthAdjust="spacingAndGlyphs">\: !@           . '-=-' .        :.@!o</text>
 <text x="152.22" y="218.25" textLength="161.59" lengthAdjust="spacingAndGlyphs">!+ @\    /ox88#@@@@@@@@@@@@@@\ :.+@/</text>
 <text x="161.19" y="224.83" textLength="148.13" lengthAdjust="spacingAndGlyphs">\@x:   @@@@@%@@@@xo@@@@@@@@@ :!B@</text>
 <text x="165.68" y="231.42" textLength="143.64" lengthAdjust="spacingAndGlyphs">@#x!  @@@%%@%B8ococcoc!:B@B.c##@</text>
-<text x="165.68" y="238.00" textLength="143.64" lengthAdjust="spacingAndGlyphs">\@8Bx x@#   -..____..-:.o@88@B@/</text>
+<text x="165.68" y="238.00" textLength="143.64" lengthAdjust="spacingAndGlyphs">\@8Bx x@#  '-._____.-':.o@88@B@/</text>
 <text x="170.17" y="244.58" textLength="134.66" lengthAdjust="spacingAndGlyphs">@#8%8B@%.   .+8###x;:::%@%%#@@</text>
 <text x="174.66" y="251.17" textLength="125.68" lengthAdjust="spacingAndGlyphs">@%###%@\    ;x%B8;:;.8%@%%@@</text>
 <text x="174.66" y="257.75" textLength="125.68" lengthAdjust="spacingAndGlyphs">\@@#%%@%\: .!++o+c+!#%@%@@@/</text>
@@ -86,24 +86,25 @@ text{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-spa
 <text class="head" x="12" y="432">justin@github</text><path d="M141 427H463" class="rule"/>
 <text x="12" y="453" class="key">Name</text><path class="dots" d="M57 450H319"/><text x="463" y="453" class="val" text-anchor="end">Justin Gallegos</text>
 <text x="12" y="474" class="key">Focus</text><path class="dots" d="M66 471H129"/><text x="463" y="474" class="val" text-anchor="end">Data science &amp; analytics engineering</text>
-<text x="12" y="495" class="key">Work</text><path class="dots" d="M57 492H120"/><text x="463" y="495" class="val" text-anchor="end">Forecasting, automation, data quality</text>
+<text x="12" y="495" class="key">Work</text><path class="dots" d="M57 492H111"/><text x="463" y="495" class="val" text-anchor="end">Forecasting, automation, AI evaluation</text>
 <text x="12" y="516" class="key">Email</text><path class="dots" d="M66 513H183"/><text x="463" y="516" class="val" text-anchor="end">justin.gallegos.data@gmail.com</text>
 <text class="head" x="12" y="553">Toolkit</text><path d="M87 548H463" class="rule"/>
 <text x="12" y="574" class="key">Languages</text><path class="dots" d="M102 571H228"/><text x="463" y="574" class="val" text-anchor="end">Python, SQL, R, C++, Java</text>
 <text x="12" y="595" class="key">Data</text><path class="dots" d="M57 592H183"/><text x="463" y="595" class="val" text-anchor="end">Jupyter, pandas, NumPy, DuckDB</text>
-<text x="12" y="616" class="key">Platforms</text><path class="dots" d="M102 613H264"/><text x="463" y="616" class="val" text-anchor="end">Snowflake, Databricks</text>
+<text x="12" y="616" class="key">Platforms</text><path class="dots" d="M102 613H174"/><text x="463" y="616" class="val" text-anchor="end">Snowflake, Databricks, BigQuery</text>
 <text x="12" y="637" class="key">Modeling</text><path class="dots" d="M93 634H156"/><text x="463" y="637" class="val" text-anchor="end">scikit-learn, XGBoost, TensorFlow</text>
-<text x="12" y="658" class="key">Reporting</text><path class="dots" d="M102 655H300"/><text x="463" y="658" class="val" text-anchor="end">Power BI, Tableau</text>
-<text x="12" y="679" class="key">Web &amp; formats</text><path class="dots" d="M138 676H255"/><text x="463" y="679" class="val" text-anchor="end">HTML, CSS, JSON, LaTeX</text>
-<text class="head" x="12" y="716">Education</text><path d="M105 711H463" class="rule"/>
-<text x="12" y="737" class="key">M.S.</text><path class="dots" d="M57 734H246"/><text x="463" y="737" class="val" text-anchor="end">Data Science · GPA 3.89</text>
-<text x="12" y="758" class="key">Graduate</text><path class="dots" d="M93 755H174"/><text x="463" y="758" class="val" text-anchor="end">Stevens Institute of Technology</text>
-<text x="12" y="779" class="key">B.S.</text><path class="dots" d="M57 776H282"/><text x="463" y="779" class="val" text-anchor="end">Applied Mathematics</text>
-<text x="12" y="800" class="key">Minor</text><path class="dots" d="M66 797H309"/><text x="463" y="800" class="val" text-anchor="end">Computer Science</text>
-<text x="12" y="821" class="key">Undergraduate</text><path class="dots" d="M138 818H174"/><text x="463" y="821" class="val" text-anchor="end">University of Northern Colorado</text>
-<text x="12" y="842" class="key">Honor</text><path class="dots" d="M66 839H246"/><text x="463" y="842" class="val" text-anchor="end">Student of the Semester</text>
-<text class="head" x="12" y="879">Interests</text><path d="M105 874H463" class="rule"/>
-<text x="12" y="900" class="key">Theory</text><path class="dots" d="M75 897H192"/><text x="463" y="900" class="val" text-anchor="end">Advanced mathematics, physics</text>
-<text x="12" y="921" class="key">Computing</text><path class="dots" d="M102 918H156"/><text x="463" y="921" class="val" text-anchor="end">Automata theory, machine learning</text>
+<text x="12" y="658" class="key">Engineering</text><path class="dots" d="M120 655H138"/><text x="463" y="658" class="val" text-anchor="end">ETL, orchestration, data validation</text>
+<text x="12" y="679" class="key">Reporting</text><path class="dots" d="M102 676H237"/><text x="463" y="679" class="val" text-anchor="end">Excel, Power BI, Tableau</text>
+<text x="12" y="700" class="key">Web &amp; formats</text><path class="dots" d="M138 697H255"/><text x="463" y="700" class="val" text-anchor="end">HTML, CSS, JSON, LaTeX</text>
+<text class="head" x="12" y="737">Education</text><path d="M105 732H463" class="rule"/>
+<text x="12" y="758" class="key">M.S.</text><path class="dots" d="M57 755H246"/><text x="463" y="758" class="val" text-anchor="end">Data Science · GPA 3.89</text>
+<text x="12" y="779" class="key">Graduate</text><path class="dots" d="M93 776H174"/><text x="463" y="779" class="val" text-anchor="end">Stevens Institute of Technology</text>
+<text x="12" y="800" class="key">B.S.</text><path class="dots" d="M57 797H282"/><text x="463" y="800" class="val" text-anchor="end">Applied Mathematics</text>
+<text x="12" y="821" class="key">Minor</text><path class="dots" d="M66 818H309"/><text x="463" y="821" class="val" text-anchor="end">Computer Science</text>
+<text x="12" y="842" class="key">Undergraduate</text><path class="dots" d="M138 839H174"/><text x="463" y="842" class="val" text-anchor="end">University of Northern Colorado</text>
+<text x="12" y="863" class="key">Honor</text><path class="dots" d="M66 860H246"/><text x="463" y="863" class="val" text-anchor="end">Student of the Semester</text>
+<text class="head" x="12" y="900">Interests</text><path d="M105 895H463" class="rule"/>
+<text x="12" y="921" class="key">Research</text><path class="dots" d="M93 918H147"/><text x="463" y="921" class="val" text-anchor="end">Applied ML, research to production</text>
+<text x="12" y="942" class="key">Math</text><path class="dots" d="M57 939H120"/><text x="463" y="942" class="val" text-anchor="end">Automata theory, advanced mathematics</text>
 </g>
 </svg>

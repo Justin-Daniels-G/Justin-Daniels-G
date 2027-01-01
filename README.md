@@ -5,21 +5,22 @@
 
 **[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
-I’m Justin Gallegos. I build reporting pipelines and automate analysis with Python and SQL. I also train predictive models. Two tests I’ve enjoyed building are a forecast comparison that lets you omit any week and a classifier test that changes just the last sentence of a message.
+I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and built ensemble forecasts. In [Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html#challenge), I adapted a published test for language models to check whether a support agent respects “No callback needed.”.
 
 <details>
-<summary>Skills, education, and interests in plain text</summary>
+<summary>Experience, tools, and education</summary>
 
-I work in data science and analytics engineering. My main tools are Python and SQL.
+I build Python tools that validate inputs, track runs, and flag changes in recurring reports. I’ve worked with finance, sales, and engineering teams to reconcile conflicting results and explain what changed.
 
 - **Languages** · Python, SQL, R, C++, Java
-- **Data and reporting** · Jupyter, pandas, NumPy, DuckDB, Snowflake, Databricks, Power BI, Tableau
-- **Machine learning** · scikit-learn, XGBoost, TensorFlow
+- **Data engineering** · SQL, DuckDB, Snowflake, Databricks, BigQuery, API ingestion, orchestration, regression testing
+- **Analysis and BI** · Jupyter, pandas, NumPy, advanced Excel, Power BI, Tableau, Looker Studio, ThoughtSpot
+- **Machine learning** · scikit-learn, XGBoost, TensorFlow, Hugging Face Transformers, reinforcement learning
 - **Web and document formats** · HTML, CSS, JSON, LaTeX
 
 I earned an M.S. in Data Science at Stevens Institute of Technology with a 3.89 GPA. At the University of Northern Colorado, I earned a B.S. in Applied Mathematics with a minor in Computer Science and was named Student of the Semester during my sophomore year.
 
-My interests include automata theory, advanced mathematics, physics, and machine learning.
+I’m interested in moving applied research into production, especially how to evaluate a model before and after release. I also enjoy automata theory and advanced mathematics.
 
 </details>
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 580" width="1032" height="580" role="img" aria-labelledby="title summary">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 603" width="1032" height="603" role="img" aria-labelledby="title summary">
 <title id="title">Justin Gallegos | Data science and analytics engineering</title>
-<desc id="summary">ASCII portrait of Justin Gallegos in glasses and a jacket. justin@github. Name · Justin Gallegos. Focus · Data science &amp; analytics engineering. Work · Forecasting, automation, data quality. Email · justin.gallegos.data@gmail.com. Toolkit. Languages · Python, SQL, R, C++, Java. Data · Jupyter, pandas, NumPy, DuckDB. Platforms · Snowflake, Databricks. Modeling · scikit-learn, XGBoost, TensorFlow. Reporting · Power BI, Tableau. Web &amp; formats · HTML, CSS, JSON, LaTeX. Education. M.S. · Data Science · GPA 3.89. Graduate · Stevens Institute of Technology. B.S. · Applied Mathematics. Minor · Computer Science. Undergraduate · University of Northern Colorado. Honor · Student of the Semester. Interests. Theory · Advanced mathematics, physics. Computing · Automata theory, machine learning.</desc>
+<desc id="summary">ASCII portrait of Justin Gallegos in glasses and a jacket. justin@github. Name · Justin Gallegos. Focus · Data science &amp; analytics engineering. Work · Forecasting, automation, AI evaluation. Email · justin.gallegos.data@gmail.com. Toolkit. Languages · Python, SQL, R, C++, Java. Data · Jupyter, pandas, NumPy, DuckDB. Platforms · Snowflake, Databricks, BigQuery. Modeling · scikit-learn, XGBoost, TensorFlow. Engineering · ETL, orchestration, data validation. Reporting · Excel, Power BI, Tableau. Web &amp; formats · HTML, CSS, JSON, LaTeX. Education. M.S. · Data Science · GPA 3.89. Graduate · Stevens Institute of Technology. B.S. · Applied Mathematics. Minor · Computer Science. Undergraduate · University of Northern Colorado. Honor · Student of the Semester. Interests. Research · Applied ML, research to production. Math · Automata theory, advanced mathematics.</desc>
 <style>
 text{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
 .paper{fill:#fff}
@@ -22,88 +22,89 @@ text{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-spa
 </style>
 <rect class="paper" width="100%" height="100%"/>
 <g class="portrait" xml:space="preserve" font-size="8.78" font-weight="700">
-<text x="150.13" y="66.47" textLength="59.88" lengthAdjust="spacingAndGlyphs">/@\  ;    B</text>
-<text x="144.68" y="74.45" textLength="97.98" lengthAdjust="spacingAndGlyphs">;\@@@%c@\  @   ;+!</text>
-<text x="161.01" y="82.43" textLength="87.09" lengthAdjust="spacingAndGlyphs">@@%%@@o@@B@%@\ .</text>
-<text x="128.35" y="90.42" textLength="136.08" lengthAdjust="spacingAndGlyphs">:c@@\ @@@%@@##8#%@@@@%%B\</text>
-<text x="144.68" y="98.40" textLength="130.64" lengthAdjust="spacingAndGlyphs">@@@B@#Bx8#B#%@%#8#@@@@\\</text>
-<text x="101.14" y="106.38" textLength="206.84" lengthAdjust="spacingAndGlyphs">c o  /%@@@8#8%@@@@@@@@@@@#8###@\     o</text>
-<text x="101.14" y="114.37" textLength="206.84" lengthAdjust="spacingAndGlyphs">@:8 @@@@BxB#@%###%%@@@@@@@%B#%%%@@@@@|</text>
-<text x="101.14" y="122.35" textLength="217.73" lengthAdjust="spacingAndGlyphs">#@@@@@x8###BBB%@@@@%#B#@#@@@@BB%@@@@@  @</text>
-<text x="95.69" y="130.33" textLength="223.17" lengthAdjust="spacingAndGlyphs">/BB@@@@@@#%#@##@@@@@@@@%B#B%@@@@%B#%@%@@@</text>
-<text x="84.81" y="138.32" textLength="234.06" lengthAdjust="spacingAndGlyphs">@ @@%#%%%%@@#@B@@B##BB#%%@@%@%#@@@%%%@@@@@|</text>
-<text x="68.48" y="146.30" textLength="261.27" lengthAdjust="spacingAndGlyphs">;  |@#88##@@@@@@#@%@@%@@@@@@@@@@@@@@@@@@@%%@@@@@</text>
-<text x="73.92" y="154.28" textLength="266.72" lengthAdjust="spacingAndGlyphs">@@#x8#%B@@@//.+8##@@@@@@@@@@##@@@@B#%@@@@@@@#@ +:</text>
-<text x="79.36" y="162.27" textLength="250.39" lengthAdjust="spacingAndGlyphs">@#@@@%#@@/;. +!+#%#@#@@@@#B##B%@@@@##%%%@@@@#\</text>
-<text x="79.36" y="170.25" textLength="250.39" lengthAdjust="spacingAndGlyphs">@@@%@8#@/;:  ; ++o@8%%##@@@@#BB@%%@@%8@@@@@@@@</text>
-<text x="73.92" y="178.23" textLength="261.27" lengthAdjust="spacingAndGlyphs">@@##B@x#@;!    ; .+!xc!;:;#@@@@##@@##Bc#@@@@@@@\</text>
-<text x="68.48" y="186.22" textLength="266.72" lengthAdjust="spacingAndGlyphs">|@8BB@@8@%x:     .. ::.   .\%@@@@@%@%@@@@@@%@@@@/</text>
-<text x="73.92" y="194.20" textLength="255.83" lengthAdjust="spacingAndGlyphs">@B@@@%#@@o!               .8@+\@@@@@o!!c@@@B@@/</text>
-<text x="73.92" y="202.18" textLength="255.83" lengthAdjust="spacingAndGlyphs">\@@@@@%@#.                 #/   c8##Bx:!@@@@#@|</text>
-<text x="73.92" y="210.17" textLength="261.27" lengthAdjust="spacingAndGlyphs">\\@@%#@@%   .o####o.      | .+####o.@x;.@@@@@#@|</text>
-<text x="79.36" y="218.15" textLength="244.94" lengthAdjust="spacingAndGlyphs">\@#@%@@# o##^'  '-%x       x%'  '^##oB.8@@@@@</text>
-<text x="84.81" y="226.13" textLength="239.50" lengthAdjust="spacingAndGlyphs">@@@@@@x;'  _...._   '   '   _...._  ';c@@@@@</text>
-<text x="79.36" y="234.12" textLength="244.94" lengthAdjust="spacingAndGlyphs">|%%@@@#@@@@@@@@@@@@@@@#===#@@@@@@@@@@@@@@@#@@</text>
-<text x="84.81" y="242.10" textLength="239.50" lengthAdjust="spacingAndGlyphs">\@@@@%@:   ,+##%+.  '@@#@@'  .+%##+,   :@% /</text>
-<text x="90.25" y="250.08" textLength="234.06" lengthAdjust="spacingAndGlyphs">@ \@!@;  / o@% '    @: :@    ' %@@ \  ;@:%|</text>
-<text x="90.25" y="258.07" textLength="234.06" lengthAdjust="spacingAndGlyphs">\c;\:@.    '-'    .@;   ;@.    '-'    .@:8c</text>
-<text x="90.25" y="266.05" textLength="234.06" lengthAdjust="spacingAndGlyphs">;x : %: .        .#;     ;#.        . :%.!c</text>
-<text x="90.25" y="274.03" textLength="234.06" lengthAdjust="spacingAndGlyphs">;; + '-%========%+'  . .  '+%========%-'8 !</text>
-<text x="95.69" y="282.02" textLength="223.17" lengthAdjust="spacingAndGlyphs">;;8 @               .     :      ::.o8occ</text>
-<text x="95.69" y="290.00" textLength="223.17" lengthAdjust="spacingAndGlyphs">o x;B:             .'     ;.     ::.8#:./</text>
-<text x="101.14" y="297.98" textLength="212.28" lengthAdjust="spacingAndGlyphs">c :#o            ; .    . :.    .: #+ o</text>
-<text x="101.14" y="305.97" textLength="206.84" lengthAdjust="spacingAndGlyphs">\: !@            '-%%--%#-';!;  ::.@!o</text>
-<text x="106.58" y="313.95" textLength="195.95" lengthAdjust="spacingAndGlyphs">!+ @\    /ox88#@@@@@@@@@@@@@@\ :.+@/</text>
-<text x="117.47" y="321.93" textLength="179.63" lengthAdjust="spacingAndGlyphs">\@x:   @@@@@%@@@@xo@@@@@@@@@ :!B@</text>
-<text x="122.91" y="329.92" textLength="174.18" lengthAdjust="spacingAndGlyphs">@#x!  @@@%%@%B8ococcoc!:B@B.c##@</text>
-<text x="122.91" y="337.90" textLength="174.18" lengthAdjust="spacingAndGlyphs">\@8Bx x@#   -..____..-:.o@88@B@/</text>
-<text x="128.35" y="345.88" textLength="163.30" lengthAdjust="spacingAndGlyphs">@#8%8B@%.   .+8###x;:::%@%%#@@</text>
-<text x="133.80" y="353.87" textLength="152.41" lengthAdjust="spacingAndGlyphs">@%###%@\    ;x%B8;:;.8%@%%@@</text>
-<text x="133.80" y="361.85" textLength="152.41" lengthAdjust="spacingAndGlyphs">\@@#%%@%\: .!++o+c+!#%@%@@@/</text>
-<text x="133.80" y="369.83" textLength="152.41" lengthAdjust="spacingAndGlyphs">x \@@@@%%8Bxoc+oco8#B@@@@@//</text>
-<text x="122.91" y="377.82" textLength="163.30" lengthAdjust="spacingAndGlyphs">/@+  \@@@@%#BBxxo8xBB#%#@@@;;;</text>
-<text x="117.47" y="385.80" textLength="168.74" lengthAdjust="spacingAndGlyphs">/@ x    \@@@%%#B#B%#%#@@@@/:!:o</text>
-<text x="112.02" y="393.78" textLength="179.63" lengthAdjust="spacingAndGlyphs">/@@ x     \\@@@@@@@@@@@@@B!;+.!c\</text>
-<text x="106.58" y="401.77" textLength="190.51" lengthAdjust="spacingAndGlyphs">/@#@  !     ;:+x8##B8x8oc;;!+:.o 8\</text>
-<text x="101.14" y="409.75" textLength="201.40" lengthAdjust="spacingAndGlyphs">@%##@   !     !;:;;;;;;;;;!!!::.x: @\</text>
-<text x="90.25" y="417.73" textLength="217.73" lengthAdjust="spacingAndGlyphs">/@####@\   o     :! .:!!!!+!!!;.: %; \@\</text>
-<text x="79.36" y="425.72" textLength="239.50" lengthAdjust="spacingAndGlyphs">/@@######@    B      ;    .. ;!!.:.:@;  @@@\</text>
-<text x="63.03" y="433.70" textLength="272.16" lengthAdjust="spacingAndGlyphs">/@@#B@######@@    x+           :+!;:::!@   @@@@@\\</text>
-<text x="46.70" y="441.68" textLength="299.38" lengthAdjust="spacingAndGlyphs">/@@%###@%#######@\    \#.       .;!;!: :+;@   @@@@%@@@\</text>
-<text x="35.82" y="449.67" textLength="326.59" lengthAdjust="spacingAndGlyphs">/@@####%@@B#######@@      8o      .!;!: .!!!B   |@@@@%@##@@\</text>
-<text x="19.49" y="457.65" textLength="364.69" lengthAdjust="spacingAndGlyphs">/@@%#####@@@@########@@@      \#;      ;.  ;+!c/   |@@@@@%@@#B%@@\\</text>
-<text x="8.60" y="465.63" textLength="391.91" lengthAdjust="spacingAndGlyphs">/@%######%@@@@#######%@@%@\       xx;.       +!;%    |@@@@@@%@@@###%@@\\</text>
-<text x="-7.73" y="473.62" textLength="424.57" lengthAdjust="spacingAndGlyphs">/@@%######%@@@@@@%#B###@@@@@@@     .c  8!;     :+;8  /c!!@%@@@@%@@@@%%###%@@\\</text>
-<text x="-7.73" y="481.60" textLength="435.45" lengthAdjust="spacingAndGlyphs">%#####%@@@@@@@@@@@@@@@%%@@@@@@\   !c!   x!!.   ;!B/ /x. /@@%%%@@@@@@@@@@@%###%@@</text>
-<text x="-7.73" y="489.58" textLength="435.45" lengthAdjust="spacingAndGlyphs">##%@@@@@@@@@@@@@@@@@@%@@@@@@@%@\ .c .!! ++!:   x/   ox /@@@@@%@@@@@@@@@@@@@@@%%#</text>
-<text x="-7.73" y="497.57" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@%#%@@@@@@@@@@@ o     ! co   x    8 ! @%@@@@@@%%%@@@@@@@@@@@@@@</text>
-<text x="-7.73" y="505.55" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@#%@@@@@@@@@@@@@\         .c x  .!o   o@%%@@@@@@@@%@@@@@@@@@@@@@</text>
-<text x="-7.73" y="513.53" textLength="435.45" lengthAdjust="spacingAndGlyphs">%@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@           % :c.     |@%@@@@@@@@@%@@@@@@@@@@@@@</text>
-<text x="-7.73" y="521.52" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@%@\           !        .@%@@@@@@@@@%@@@@@@@@@@@@@</text>
-<text x="-7.73" y="529.50" textLength="435.45" lengthAdjust="spacingAndGlyphs">%@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@         .          :@%%%@@@@@@@@@@@@@@@@@@@@@</text>
+<text x="150.13" y="77.97" textLength="59.88" lengthAdjust="spacingAndGlyphs">/@\  ;    B</text>
+<text x="144.68" y="85.95" textLength="97.98" lengthAdjust="spacingAndGlyphs">;\@@@%c@\  @   ;+!</text>
+<text x="161.01" y="93.93" textLength="87.09" lengthAdjust="spacingAndGlyphs">@@%%@@o@@B@%@\ .</text>
+<text x="128.35" y="101.92" textLength="136.08" lengthAdjust="spacingAndGlyphs">:c@@\ @@@%@@##8#%@@@@%%B\</text>
+<text x="144.68" y="109.90" textLength="130.64" lengthAdjust="spacingAndGlyphs">@@@B@#Bx8#B#%@%#8#@@@@\\</text>
+<text x="101.14" y="117.88" textLength="206.84" lengthAdjust="spacingAndGlyphs">c o  /%@@@8#8%@@@@@@@@@@@#8###@\     o</text>
+<text x="101.14" y="125.87" textLength="206.84" lengthAdjust="spacingAndGlyphs">@:8 @@@@BxB#@%###%%@@@@@@@%B#%%%@@@@@|</text>
+<text x="101.14" y="133.85" textLength="217.73" lengthAdjust="spacingAndGlyphs">#@@@@@x8###BBB%@@@@%#B#@#@@@@BB%@@@@@  @</text>
+<text x="95.69" y="141.83" textLength="223.17" lengthAdjust="spacingAndGlyphs">/BB@@@@@@#%#@##@@@@@@@@%B#B%@@@@%B#%@%@@@</text>
+<text x="84.81" y="149.82" textLength="234.06" lengthAdjust="spacingAndGlyphs">@ @@%#%%%%@@#@B@@B##BB#%%@@%@%#@@@%%%@@@@@|</text>
+<text x="68.48" y="157.80" textLength="261.27" lengthAdjust="spacingAndGlyphs">;  |@#88##@@@@@@#@%@@%@@@@@@@@@@@@@@@@@@@%%@@@@@</text>
+<text x="73.92" y="165.78" textLength="266.72" lengthAdjust="spacingAndGlyphs">@@#x8#%B@@@//.+8##@@@@@@@@@@##@@@@B#%@@@@@@@#@ +:</text>
+<text x="79.36" y="173.77" textLength="250.39" lengthAdjust="spacingAndGlyphs">@#@@@%#@@/;. +!+#%#@#@@@@#B##B%@@@@##%%%@@@@#\</text>
+<text x="79.36" y="181.75" textLength="250.39" lengthAdjust="spacingAndGlyphs">@@@%@8#@/;:  ; ++o@8%%##@@@@#BB@%%@@%8@@@@@@@@</text>
+<text x="73.92" y="189.73" textLength="261.27" lengthAdjust="spacingAndGlyphs">@@##B@x#@;!    ; .+!xc!;:;#@@@@##@@##Bc#@@@@@@@\</text>
+<text x="68.48" y="197.72" textLength="266.72" lengthAdjust="spacingAndGlyphs">|@8BB@@8@%x:     .. ::.   .\%@@@@@%@%@@@@@@%@@@@/</text>
+<text x="73.92" y="205.70" textLength="255.83" lengthAdjust="spacingAndGlyphs">@B@@@%#@@o!               .8@+\@@@@@o!!c@@@B@@/</text>
+<text x="73.92" y="213.68" textLength="255.83" lengthAdjust="spacingAndGlyphs">\@@@@@%@#.                 #/   c8##Bx:!@@@@#@|</text>
+<text x="73.92" y="221.67" textLength="261.27" lengthAdjust="spacingAndGlyphs">\\@@%#@@%     ,o####o.      .o####o,    :@@@@#@|</text>
+<text x="79.36" y="229.65" textLength="244.94" lengthAdjust="spacingAndGlyphs">\@#@%@@#   .#%'    '#.    .#'    '%#.  .@@@@@</text>
+<text x="84.81" y="237.63" textLength="239.50" lengthAdjust="spacingAndGlyphs">@@@@@@x + '   _____    ..    _____   'c@@@@@</text>
+<text x="79.36" y="245.62" textLength="244.94" lengthAdjust="spacingAndGlyphs">|%%@@@@##%##########%%#####%%##########%##@@@</text>
+<text x="84.81" y="253.60" textLength="239.50" lengthAdjust="spacingAndGlyphs">\@@@@B%@:    .o##+.  \@#@/  .+##o.    :@%/ /</text>
+<text x="90.25" y="261.58" textLength="234.06" lengthAdjust="spacingAndGlyphs">@ \@@:@.   '/o@% '  |@ @|  ' %@o\'   .@:;%|</text>
+<text x="90.25" y="269.57" textLength="234.06" lengthAdjust="spacingAndGlyphs">\c;\@:@:     -'    .@' '@.    '-     :@:.8c</text>
+<text x="90.25" y="277.55" textLength="234.06" lengthAdjust="spacingAndGlyphs">;x :@ @.           %:   :%           .@#.!c</text>
+<text x="90.25" y="285.53" textLength="234.06" lengthAdjust="spacingAndGlyphs">;; +@ '%=--------=+'  .  '+=--------=%'c8 !</text>
+<text x="95.69" y="293.52" textLength="223.17" lengthAdjust="spacingAndGlyphs">;;8 @                .             .o8occ</text>
+<text x="95.69" y="301.50" textLength="223.17" lengthAdjust="spacingAndGlyphs">o x;B:              . .            .8#:./</text>
+<text x="101.14" y="309.48" textLength="212.28" lengthAdjust="spacingAndGlyphs">c :#o            ( . . )          .#+ o</text>
+<text x="101.14" y="317.47" textLength="206.84" lengthAdjust="spacingAndGlyphs">\: !@           . '-=-' .        :.@!o</text>
+<text x="106.58" y="325.45" textLength="195.95" lengthAdjust="spacingAndGlyphs">!+ @\    /ox88#@@@@@@@@@@@@@@\ :.+@/</text>
+<text x="117.47" y="333.43" textLength="179.63" lengthAdjust="spacingAndGlyphs">\@x:   @@@@@%@@@@xo@@@@@@@@@ :!B@</text>
+<text x="122.91" y="341.42" textLength="174.18" lengthAdjust="spacingAndGlyphs">@#x!  @@@%%@%B8ococcoc!:B@B.c##@</text>
+<text x="122.91" y="349.40" textLength="174.18" lengthAdjust="spacingAndGlyphs">\@8Bx x@#  '-._____.-':.o@88@B@/</text>
+<text x="128.35" y="357.38" textLength="163.30" lengthAdjust="spacingAndGlyphs">@#8%8B@%.   .+8###x;:::%@%%#@@</text>
+<text x="133.80" y="365.37" textLength="152.41" lengthAdjust="spacingAndGlyphs">@%###%@\    ;x%B8;:;.8%@%%@@</text>
+<text x="133.80" y="373.35" textLength="152.41" lengthAdjust="spacingAndGlyphs">\@@#%%@%\: .!++o+c+!#%@%@@@/</text>
+<text x="133.80" y="381.33" textLength="152.41" lengthAdjust="spacingAndGlyphs">x \@@@@%%8Bxoc+oco8#B@@@@@//</text>
+<text x="122.91" y="389.32" textLength="163.30" lengthAdjust="spacingAndGlyphs">/@+  \@@@@%#BBxxo8xBB#%#@@@;;;</text>
+<text x="117.47" y="397.30" textLength="168.74" lengthAdjust="spacingAndGlyphs">/@ x    \@@@%%#B#B%#%#@@@@/:!:o</text>
+<text x="112.02" y="405.28" textLength="179.63" lengthAdjust="spacingAndGlyphs">/@@ x     \\@@@@@@@@@@@@@B!;+.!c\</text>
+<text x="106.58" y="413.27" textLength="190.51" lengthAdjust="spacingAndGlyphs">/@#@  !     ;:+x8##B8x8oc;;!+:.o 8\</text>
+<text x="101.14" y="421.25" textLength="201.40" lengthAdjust="spacingAndGlyphs">@%##@   !     !;:;;;;;;;;;!!!::.x: @\</text>
+<text x="90.25" y="429.23" textLength="217.73" lengthAdjust="spacingAndGlyphs">/@####@\   o     :! .:!!!!+!!!;.: %; \@\</text>
+<text x="79.36" y="437.22" textLength="239.50" lengthAdjust="spacingAndGlyphs">/@@######@    B      ;    .. ;!!.:.:@;  @@@\</text>
+<text x="63.03" y="445.20" textLength="272.16" lengthAdjust="spacingAndGlyphs">/@@#B@######@@    x+           :+!;:::!@   @@@@@\\</text>
+<text x="46.70" y="453.18" textLength="299.38" lengthAdjust="spacingAndGlyphs">/@@%###@%#######@\    \#.       .;!;!: :+;@   @@@@%@@@\</text>
+<text x="35.82" y="461.17" textLength="326.59" lengthAdjust="spacingAndGlyphs">/@@####%@@B#######@@      8o      .!;!: .!!!B   |@@@@%@##@@\</text>
+<text x="19.49" y="469.15" textLength="364.69" lengthAdjust="spacingAndGlyphs">/@@%#####@@@@########@@@      \#;      ;.  ;+!c/   |@@@@@%@@#B%@@\\</text>
+<text x="8.60" y="477.13" textLength="391.91" lengthAdjust="spacingAndGlyphs">/@%######%@@@@#######%@@%@\       xx;.       +!;%    |@@@@@@%@@@###%@@\\</text>
+<text x="-7.73" y="485.12" textLength="424.57" lengthAdjust="spacingAndGlyphs">/@@%######%@@@@@@%#B###@@@@@@@     .c  8!;     :+;8  /c!!@%@@@@%@@@@%%###%@@\\</text>
+<text x="-7.73" y="493.10" textLength="435.45" lengthAdjust="spacingAndGlyphs">%#####%@@@@@@@@@@@@@@@%%@@@@@@\   !c!   x!!.   ;!B/ /x. /@@%%%@@@@@@@@@@@%###%@@</text>
+<text x="-7.73" y="501.08" textLength="435.45" lengthAdjust="spacingAndGlyphs">##%@@@@@@@@@@@@@@@@@@%@@@@@@@%@\ .c .!! ++!:   x/   ox /@@@@@%@@@@@@@@@@@@@@@%%#</text>
+<text x="-7.73" y="509.07" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@%#%@@@@@@@@@@@ o     ! co   x    8 ! @%@@@@@@%%%@@@@@@@@@@@@@@</text>
+<text x="-7.73" y="517.05" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@#%@@@@@@@@@@@@@\         .c x  .!o   o@%%@@@@@@@@%@@@@@@@@@@@@@</text>
+<text x="-7.73" y="525.03" textLength="435.45" lengthAdjust="spacingAndGlyphs">%@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@           % :c.     |@%@@@@@@@@@%@@@@@@@@@@@@@</text>
+<text x="-7.73" y="533.02" textLength="435.45" lengthAdjust="spacingAndGlyphs">@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@%@\           !        .@%@@@@@@@@@%@@@@@@@@@@@@@</text>
+<text x="-7.73" y="541.00" textLength="435.45" lengthAdjust="spacingAndGlyphs">%@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@         .          :@%%%@@@@@@@@@@@@@@@@@@@@@</text>
 </g>
 <g font-size="17.4">
 <text class="head" x="446" y="25">justin@github</text><path d="M596 20H1020" class="rule"/>
 <text x="446" y="48" class="key">Name</text><path class="dots" d="M498 45H852"/><text x="1020" y="48" class="val" text-anchor="end">Justin Gallegos</text>
 <text x="446" y="71" class="key">Focus</text><path class="dots" d="M509 68H632"/><text x="1020" y="71" class="val" text-anchor="end">Data science &amp; analytics engineering</text>
-<text x="446" y="94" class="key">Work</text><path class="dots" d="M498 91H622"/><text x="1020" y="94" class="val" text-anchor="end">Forecasting, automation, data quality</text>
+<text x="446" y="94" class="key">Work</text><path class="dots" d="M498 91H611"/><text x="1020" y="94" class="val" text-anchor="end">Forecasting, automation, AI evaluation</text>
 <text x="446" y="117" class="key">Email</text><path class="dots" d="M509 114H695"/><text x="1020" y="117" class="val" text-anchor="end">justin.gallegos.data@gmail.com</text>
 <text class="head" x="446" y="158">Toolkit</text><path d="M533 153H1020" class="rule"/>
 <text x="446" y="181" class="key">Languages</text><path class="dots" d="M551 178H748"/><text x="1020" y="181" class="val" text-anchor="end">Python, SQL, R, C++, Java</text>
 <text x="446" y="204" class="key">Data</text><path class="dots" d="M498 201H695"/><text x="1020" y="204" class="val" text-anchor="end">Jupyter, pandas, NumPy, DuckDB</text>
-<text x="446" y="227" class="key">Platforms</text><path class="dots" d="M551 224H790"/><text x="1020" y="227" class="val" text-anchor="end">Snowflake, Databricks</text>
+<text x="446" y="227" class="key">Platforms</text><path class="dots" d="M551 224H685"/><text x="1020" y="227" class="val" text-anchor="end">Snowflake, Databricks, BigQuery</text>
 <text x="446" y="250" class="key">Modeling</text><path class="dots" d="M540 247H664"/><text x="1020" y="250" class="val" text-anchor="end">scikit-learn, XGBoost, TensorFlow</text>
-<text x="446" y="273" class="key">Reporting</text><path class="dots" d="M551 270H831"/><text x="1020" y="273" class="val" text-anchor="end">Power BI, Tableau</text>
-<text x="446" y="296" class="key">Web &amp; formats</text><path class="dots" d="M593 293H779"/><text x="1020" y="296" class="val" text-anchor="end">HTML, CSS, JSON, LaTeX</text>
-<text class="head" x="446" y="337">Education</text><path d="M554 332H1020" class="rule"/>
-<text x="446" y="360" class="key">M.S.</text><path class="dots" d="M498 357H769"/><text x="1020" y="360" class="val" text-anchor="end">Data Science · GPA 3.89</text>
-<text x="446" y="383" class="key">Graduate</text><path class="dots" d="M540 380H685"/><text x="1020" y="383" class="val" text-anchor="end">Stevens Institute of Technology</text>
-<text x="446" y="406" class="key">B.S.</text><path class="dots" d="M498 403H811"/><text x="1020" y="406" class="val" text-anchor="end">Applied Mathematics</text>
-<text x="446" y="429" class="key">Minor</text><path class="dots" d="M509 426H842"/><text x="1020" y="429" class="val" text-anchor="end">Computer Science</text>
-<text x="446" y="452" class="key">Undergraduate</text><path class="dots" d="M593 449H685"/><text x="1020" y="452" class="val" text-anchor="end">University of Northern Colorado</text>
-<text x="446" y="475" class="key">Honor</text><path class="dots" d="M509 472H769"/><text x="1020" y="475" class="val" text-anchor="end">Student of the Semester</text>
-<text class="head" x="446" y="516">Interests</text><path d="M554 511H1020" class="rule"/>
-<text x="446" y="539" class="key">Theory</text><path class="dots" d="M519 536H706"/><text x="1020" y="539" class="val" text-anchor="end">Advanced mathematics, physics</text>
-<text x="446" y="562" class="key">Computing</text><path class="dots" d="M551 559H664"/><text x="1020" y="562" class="val" text-anchor="end">Automata theory, machine learning</text>
+<text x="446" y="273" class="key">Engineering</text><path class="dots" d="M572 270H643"/><text x="1020" y="273" class="val" text-anchor="end">ETL, orchestration, data validation</text>
+<text x="446" y="296" class="key">Reporting</text><path class="dots" d="M551 293H758"/><text x="1020" y="296" class="val" text-anchor="end">Excel, Power BI, Tableau</text>
+<text x="446" y="319" class="key">Web &amp; formats</text><path class="dots" d="M593 316H779"/><text x="1020" y="319" class="val" text-anchor="end">HTML, CSS, JSON, LaTeX</text>
+<text class="head" x="446" y="360">Education</text><path d="M554 355H1020" class="rule"/>
+<text x="446" y="383" class="key">M.S.</text><path class="dots" d="M498 380H769"/><text x="1020" y="383" class="val" text-anchor="end">Data Science · GPA 3.89</text>
+<text x="446" y="406" class="key">Graduate</text><path class="dots" d="M540 403H685"/><text x="1020" y="406" class="val" text-anchor="end">Stevens Institute of Technology</text>
+<text x="446" y="429" class="key">B.S.</text><path class="dots" d="M498 426H811"/><text x="1020" y="429" class="val" text-anchor="end">Applied Mathematics</text>
+<text x="446" y="452" class="key">Minor</text><path class="dots" d="M509 449H842"/><text x="1020" y="452" class="val" text-anchor="end">Computer Science</text>
+<text x="446" y="475" class="key">Undergraduate</text><path class="dots" d="M593 472H685"/><text x="1020" y="475" class="val" text-anchor="end">University of Northern Colorado</text>
+<text x="446" y="498" class="key">Honor</text><path class="dots" d="M509 495H769"/><text x="1020" y="498" class="val" text-anchor="end">Student of the Semester</text>
+<text class="head" x="446" y="539">Interests</text><path d="M554 534H1020" class="rule"/>
+<text x="446" y="562" class="key">Research</text><path class="dots" d="M540 559H653"/><text x="1020" y="562" class="val" text-anchor="end">Applied ML, research to production</text>
+<text x="446" y="585" class="key">Math</text><path class="dots" d="M498 582H622"/><text x="1020" y="585" class="val" text-anchor="end">Automata theory, advanced mathematics</text>
 </g>
 </svg>
