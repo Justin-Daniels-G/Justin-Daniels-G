@@ -1,15 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240">
-<rect width="440" height="240" fill="#211d31"/>
-<defs>
- <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#534961"/></pattern>
- <g id="wave" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M0 0v1m10-9v17m10-27v37m10-46v55m10-69v81m10-67v52m10-43v33m10-25v17m10-27v37m10-49v62m10-52v42m10-30v18m10-11v4"/></g>
-</defs>
-<path d="M0 0h440v240H0Z" fill="url(#dots)"/>
-<use href="#wave" transform="translate(-26 88)" color="#c0adff"/>
-<use href="#wave" transform="translate(346 161)" color="#ff9177"/>
-<path d="M110 43h148a23 23 0 0 1 23 23v46a23 23 0 0 1-23 23h-98l-36 27v-27h-14a23 23 0 0 1-23-23V66a23 23 0 0 1 23-23Z" fill="#bfacff" stroke="#211d31" stroke-width="7"/>
-<path d="M127 85h18l12-14 13 30 13-19 9 8h43" stroke="#211d31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M211 106h117q24 0 24 24v43q0 22-24 22h-4v23l-32-23h-81q-22 0-22-22v-43q0-24 22-24Z" fill="#ff987f" stroke="#211d31" stroke-width="7"/>
-<g fill="#211d31"><circle cx="242" cy="151" r="7"/><circle cx="270" cy="151" r="7"/><circle cx="298" cy="151" r="7"/></g>
-<path d="M300 73l15-18m-6 34 21-5m-213 98-18 14m39-9-5 22" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="Arial, sans-serif" fill="#fff">
+<rect width="480" height="274" fill="#261846"/>
+<text x="28" y="39" font-size="17" font-weight="bold">Keyword rule</text>
+<text x="450" y="39" font-size="15" text-anchor="end" fill="#fff" >48 test messages</text>
+<circle cx="43.0" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="78.8" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="114.6" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="150.4" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="186.2" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="222.0" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="257.8" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="293.6" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="329.4" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="365.2" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="401.0" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="436.8" cy="85.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="43.0" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="78.8" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="114.6" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="150.4" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="186.2" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="222.0" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="257.8" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="293.6" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="329.4" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="365.2" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="401.0" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="436.8" cy="122.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="43.0" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="78.8" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="114.6" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="150.4" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="186.2" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="222.0" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="257.8" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="293.6" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="329.4" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="365.2" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="401.0" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<circle cx="436.8" cy="159.0" r="11.5" fill="#b1a1ff"/>
+<path d="M34.0 205.0L52.0 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M34.0 187.0L52.0 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M69.8 205.0L87.8 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M69.8 187.0L87.8 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M105.6 205.0L123.6 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M105.6 187.0L123.6 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M141.4 205.0L159.4 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M141.4 187.0L159.4 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M177.2 205.0L195.2 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M177.2 187.0L195.2 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M213.0 205.0L231.0 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M213.0 187.0L231.0 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M248.8 205.0L266.8 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M248.8 187.0L266.8 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M284.6 205.0L302.6 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M284.6 187.0L302.6 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M320.4 205.0L338.4 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M320.4 187.0L338.4 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M356.2 205.0L374.2 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M356.2 187.0L374.2 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M392.0 205.0L410.0 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M392.0 187.0L410.0 205.0" stroke="#ff9769" stroke-width="5" />
+<path d="M427.8 205.0L445.8 187.0" stroke="#ff9769" stroke-width="5" />
+<path d="M427.8 187.0L445.8 205.0" stroke="#ff9769" stroke-width="5" />
+<text x="30" y="246" font-size="16" text-anchor="start" fill="#ccbeff" >36 requests caught</text>
+<text x="450" y="246" font-size="16" text-anchor="end" fill="#ffac89" >12 refusals misread</text>
 </svg>

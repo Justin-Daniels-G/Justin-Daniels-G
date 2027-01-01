@@ -1,6 +1,6 @@
-[![Justin Gallegos · Data science and analytics engineering](https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/docs/art/profile.png)](https://justin-daniels-g.github.io/Justin-Daniels-G/)
+[![Justin Gallegos · Data science and analytics engineering](https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/docs/art/profile.png?v=2)](https://justin-daniels-g.github.io/Justin-Daniels-G/)
 
-I build reporting pipelines, design automation systems, and analyze large datasets with Python and SQL. I train predictive models and look for mistakes that a good average score can hide.
+I build reporting pipelines and automate recurring analysis with Python and SQL. I also train predictive models and test where they break down. In my bike rental study, leaving out a single week changed which model came out ahead.
 
 **[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
@@ -9,7 +9,7 @@ M.S. in Data Science · B.S. in Applied Mathematics with a minor in Computer Sci
 ## Selected projects
 
 **[Urban Mobility Forecasting](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
-Which model would you use to forecast bike rentals? Ridge regression had the lowest average error. [Leave out one December week](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) and boosted trees take the lead.
+I compared four ways to predict the next shift’s demand. [Change the evaluation window](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how each model performs.
 
 **[Fulfillment Intelligence](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html)** · [Notebook](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb) · [Code](https://github.com/Justin-Daniels-G/fulfillment-intelligence)  
 I traced 1.24 million scans through DuckDB to see why orders arrived late. In the simulation, counting late parcels missed the impact of split shipments on customers.

@@ -1,22 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240">
-<defs>
- <pattern id="rule" width="225" height="19" patternUnits="userSpaceOnUse"><path d="M0 .5h225" stroke="#abbad0"/></pattern>
-</defs>
-<rect width="440" height="240" fill="#9db9d6"/>
-<g transform="translate(76 58) rotate(-10)">
- <rect width="244" height="265" fill="#31609a"/>
- <rect x="8" y="7" width="221" height="242" fill="#f9f6e9"/>
- <path d="M8 31h221" stroke="#164984" stroke-width="14"/>
- <rect x="8" y="39" width="221" height="192" fill="url(#rule)"/>
- <path d="M34 40v190m65-190v190m39-190v190m46-190v190" stroke="#93aec7"/>
- <path d="M43 49h39m-39 18h29m-29 19h40m-40 20h35m-35 20h43m-43 21h33M151 49h22m-22 17h13m-13 20h17" stroke="#2a5590" stroke-width="4"/>
- <path d="M87 19V5h14a21 21 0 0 1 42 0h14v14Z" fill="#17365e"/><circle cx="122" cy="1" r="8" fill="#9db9d6"/>
-</g>
-<g transform="translate(198 70) rotate(10)">
- <path fill="#eaf3fb" stroke="#224578" stroke-width="3" d="M0 0h164v183l-14-10-16 10-14-10-16 10-14-10-16 10-14-10-16 10-14-10-16 10-14-10Z"/>
- <path d="M18 24h61m-61 14h34m-34 31h126m-126 66h126m-126 11h126" stroke="#95afcc" stroke-width="5"/>
- <text x="146" y="55" fill="#154282" font-size="35" font-family="monospace" text-anchor="end" font-weight="bold">$24</text>
- <g transform="rotate(-18 84 105)"><rect x="18" y="77" width="133" height="53" fill="#fff6e9" stroke="#b53722" stroke-width="4"/>
- <text x="85" y="117" fill="#b53722" font-family="monospace" font-size="42" text-anchor="middle" font-weight="bold">$72</text></g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="Arial, sans-serif" fill="#461b11">
+<rect width="480" height="274" fill="#ffdfba"/>
+<text x="28" y="39" font-size="17" font-weight="bold">March billings</text><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(32)"><rect width="4" height="9" fill="#d94915"/></pattern></defs>
+<text x="29" y="85" font-size="17" text-anchor="start" fill="#461b11" >Faulty join</text>
+<text x="450" y="85" font-size="19" text-anchor="end" fill="#461b11" font-weight="bold">$14,548</text>
+<rect x="29.0" y="97.0" width="422.0" height="36.0" fill="#efc69b"/>
+<rect x="29.0" y="97.0" width="330.1" height="36.0" fill="#81301c"/>
+<rect x="359.1" y="97.0" width="91.9" height="36.0" fill="url(#hatch)"/>
+<text x="29" y="175" font-size="17" text-anchor="start" fill="#461b11" >Corrected</text>
+<text x="450" y="175" font-size="19" text-anchor="end" fill="#461b11" font-weight="bold">$11,380</text>
+<rect x="29.0" y="187.0" width="422.0" height="36.0" fill="#efc69b"/>
+<rect x="29.0" y="187.0" width="330.1" height="36.0" fill="#81301c"/>
 </svg>

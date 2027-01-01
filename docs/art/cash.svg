@@ -1,19 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240">
-<rect width="440" height="240" fill="#dae0af"/>
-<circle cx="214" cy="126" r="109" fill="#c1cb89"/>
-<g transform="rotate(-11 212 120)">
- <rect x="120" y="47" width="213" height="145" rx="14" fill="#163f3d"/>
- <g transform="rotate(20 248 145)">
-  <rect x="148" y="44" width="182" height="88" fill="#499077" stroke="#163f3d" stroke-width="4"/>
-  <rect x="156" y="53" width="166" height="68" fill="none" stroke="#c6e6b2" stroke-width="4"/>
-  <circle cx="241" cy="87" r="28" fill="#c6e6b2"/>
- </g>
- <path d="M100 63h212a15 15 0 0 1 15 15v120H112q-17 0-17-17V50Z" fill="#c7652c" stroke="#163f3d" stroke-width="5"/>
- <path d="M108 74h205v112H111Z" stroke="#f9ca77" stroke-dasharray="5 5" stroke-width="2" fill="none"/>
- <rect x="254" y="101" width="85" height="50" rx="16" fill="#f0a43b" stroke="#163f3d" stroke-width="5"/>
- <circle cx="281" cy="126" r="8" fill="#153d3a"/>
-</g>
-<g fill="#ffcf55" stroke="#513f1b" stroke-width="3"><circle cx="121" cy="156" r="39"/><circle cx="161" cy="181" r="35"/></g>
-<path d="M121 131v50m12-40q-24-8-24 5t14 11q15 0 12 10t-25 6" stroke="#915320" stroke-width="5" fill="none"/>
-<circle cx="161" cy="181" r="26" stroke="#e59c30" stroke-width="4" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="Arial, sans-serif" fill="#fff">
+<rect width="480" height="274" fill="#133742"/>
+<text x="28" y="39" font-size="17" font-weight="bold">Change in monthly cash flow</text>
+<text x="451" y="39" font-size="15" text-anchor="end" fill="#fff" >Feb → Mar</text>
+<text x="28" y="79" font-size="16" text-anchor="start" fill="#fff" >Income</text>
+<rect x="310.0" y="63.0" width="70.0" height="22.0" fill="#6aebc8"/>
+<text x="451" y="79" font-size="17" text-anchor="end" fill="#6aebc8" >+$100</text>
+<text x="28" y="118" font-size="16" text-anchor="start" fill="#fff" >Housing</text>
+<rect x="310.0" y="102.0" width="0.0" height="22.0" fill="#fff"/>
+<text x="451" y="118" font-size="17" text-anchor="end" fill="#fff" >$0</text>
+<text x="28" y="157" font-size="16" text-anchor="start" fill="#fff" >Food</text>
+<rect x="289.0" y="141.0" width="21.0" height="22.0" fill="#ff9a7a"/>
+<text x="451" y="157" font-size="17" text-anchor="end" fill="#ff9a7a" >−$30</text>
+<text x="28" y="196" font-size="16" text-anchor="start" fill="#fff" >Transit</text>
+<rect x="310.0" y="180.0" width="7.0" height="22.0" fill="#6aebc8"/>
+<text x="451" y="196" font-size="17" text-anchor="end" fill="#6aebc8" >+$10</text>
+<text x="28" y="235" font-size="16" text-anchor="start" fill="#fff" >Other</text>
+<rect x="128.0" y="219.0" width="182.0" height="22.0" fill="#ff9a7a"/>
+<text x="451" y="235" font-size="17" text-anchor="end" fill="#ff9a7a" >−$260</text>
+<path d="M310.0 57.0L310.0 250.0" stroke="#fff" stroke-width="1" />
 </svg>

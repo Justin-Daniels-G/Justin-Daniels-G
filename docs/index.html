@@ -3,181 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Justin Gallegos · Data science and analytics engineering</title>
-<meta name="description" content="Explore Justin Gallegos’s Python and SQL work through interactive forecasts, an order simulation, a Colorado county atlas and tests for unreliable data and model decisions.">
-<meta property="og:title" content="Justin Gallegos · Data science and analytics engineering">
-<meta property="og:image" content="https://justin-daniels-g.github.io/Justin-Daniels-G/art/profile.png">
-<link rel="icon" href="art/justin-gallegos.jpg">
-<style>
-:root{--ink:#192f30;--evergreen:#12534d;--paper:#fffcf4;--pale:#f6f0df;--rust:#934320;--muted:#485856;--rule:#c4cabe;--mono:Consolas,"Liberation Mono",monospace;--title:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
-h1,h2,h3,p{margin:0}
-.wrap{width:min(1190px,91%);margin-inline:auto}
-a{color:var(--evergreen);text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{color:var(--rust)}
-a:focus-visible,summary:focus-visible{outline:3px solid #9e511e;outline-offset:5px}
-header{background:var(--pale);border-bottom:4px solid #143f3b}
-.top,.nav,.foot,.heading,article nav,.wordmark{display:flex;align-items:center}
-.top,.heading,.foot{justify-content:space-between}
-.top{border-bottom:1px solid #a7b4a4;padding-block:15px}
-.wordmark{gap:8px;font:bold 24px/1 var(--title);letter-spacing:-.08em}
-.wordmark svg{width:42px;height:33px}
-.nav{gap:26px;font-size:15px}
-.nav a{font-weight:600;color:var(--ink);text-decoration:none}
-.nav a:hover{text-decoration:underline}
-.nav svg{width:14px;height:14px;vertical-align:-1px;margin-left:3px}
-.hero{display:grid;grid-template-columns:55% 45%;align-items:center;position:relative}
-.introduction{padding:44px 0 46px;position:relative;z-index:1}
-.label,.method{font:bold 12px/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--rust)}
-h1,h2,h3{font-family:var(--title);line-height:1.06}
-h1{font-size:clamp(55px,6.75vw,94px);letter-spacing:-.066em;margin:11px 0 17px}
-.bio{max-width:52ch;font-size:clamp(17px,1.4vw,20px);line-height:1.45;text-wrap:pretty}
-.education{font-size:15px;color:var(--muted);margin-top:18px}
-.education span{display:block}
-.portrait{position:absolute;right:-1.4%;bottom:0;width:54%;aspect-ratio:700/360;background:url(art/foothills.svg) no-repeat bottom/contain}
-.portrait img{display:block;position:absolute;border-radius:50%;width:42%;height:auto;bottom:9.5%;right:27.2%;border:5px solid var(--pale);box-shadow:0 0 0 1px #1a3e3b}
-main{padding:36px 0 40px}
-.heading{gap:20px;flex-wrap:wrap;padding-bottom:20px}
-h2{font-size:clamp(32px,3.3vw,43px);letter-spacing:-.047em}
-.heading a,.foot{font-size:14px}
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px}
-article{display:flex;flex-direction:column;min-width:0}
-.preview{overflow:hidden;display:block;background:var(--pale);margin-bottom:17px}
-.preview img{display:block;width:100%;height:auto;aspect-ratio:11/6;object-fit:cover;transition:transform .2s}
-.preview:hover img{transform:scale(1.035)}
-.method{font-size:12px;letter-spacing:.04em}
-h3{font-size:clamp(25px,2.23vw,32px);letter-spacing:-.045em;margin:6px 0 10px}
-h3 a{color:inherit;text-decoration:none}
-h3 a:hover{text-decoration:underline}
-article p{color:#394b49;font-size:16px;text-wrap:pretty}
-article nav{flex-wrap:wrap;gap:9px 16px;padding:15px 0 10px;border-bottom:1px solid var(--rule);font-size:14px;margin-top:auto}
-article nav a{text-decoration:none}
-article nav a:hover{text-decoration:underline}
-a.button{font-weight:bold;margin-right:auto}
-a.button:after{content:" →"}
-details{margin:32px 0 0;max-width:700px;font-size:15px}
-summary{cursor:pointer;font-weight:bold;color:var(--evergreen)}
-table{border-collapse:collapse;margin:12px 0;width:100%}
-caption{color:var(--muted);text-align:left}
-th,td{border-bottom:1px solid var(--rule);padding:6px 0;text-align:right}
-th:first-child,td:first-child{text-align:left}
-.foot{border-top:2px solid var(--ink);padding:20px 0 34px;gap:12px 24px;flex-wrap:wrap}
-.foot strong{margin-right:auto}
-@media(max-width:1040px){
- .introduction{padding:32px 0}
- .work{grid-template-columns:repeat(2,minmax(0,1fr))}
- .education{font-size:14px}
- .label{letter-spacing:.04em}
- .portrait{width:49%;right:-1%}
- .bio,.education{max-width:95%}
- h3{font-size:29px}
-}
-@media(max-width:800px){
- .hero{display:block}
- .introduction{padding:22px 0 18px}
- h1{font-size:clamp(44px,8.4vw,68px);margin:9px 0 14px}
- .portrait{width:43%;bottom:0}
- .bio,.education{max-width:61%}
- .work{gap:30px 21px}
- h3{font-size:25px}
- .method{font-size:11px}
- .portrait img{border-width:3px}
-}
-@media(max-width:670px){
- .top{padding-block:11px}
- .nav{font-size:14px;gap:20px}
- .wrap{width:90%}
- .hero{display:flex;flex-direction:column;align-items:stretch}
- .introduction{padding:22px 0 0}
- .intro,.bio,.education{max-width:none}
- h1{font-size:clamp(42px,11.3vw,66px);margin:8px 0 12px}
- .label{font-size:clamp(10px,2.7vw,12px);letter-spacing:.01em}
- .education{font-size:14px;margin-top:13px;text-wrap:pretty}
- .portrait{position:relative;inset:auto;width:100%;max-width:440px;margin:6px auto 0}
- main{padding:24px 0}
- .heading{gap:6px 12px;align-items:baseline}
- .heading a{font-size:13px}
- .work{grid-template-columns:1fr}
- .preview{margin-bottom:13px}
- h3{font-size:29px}
- .method{font-size:12px}
- .foot strong{width:100%}
-}
-@media(prefers-reduced-motion:reduce){.preview img{transition:none}.preview:hover img{transform:none}}
-</style>
+<title>Selected work · Justin Gallegos</title>
+<meta name="description" content="Explore Justin Gallegos’s data science and analytics engineering projects. Inspect the predictions, change the assumptions and follow the analysis into Python and SQL.">
+<meta property="og:title" content="Selected work · Justin Gallegos">
+<meta property="og:image" content="https://justin-daniels-g.github.io/Justin-Daniels-G/art/overview.png">
+<link rel="icon" href="art/mark.svg">
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
 <header id="top">
-<div class="wrap top">
-<div class="wordmark" aria-label="JG"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 26 14 5l5 9 7-11 16 27H1l9-15" fill="#155048"/><path d="m15 24 10-16 7 12-6-3-4 6-1-4Z" fill="#fff9e4"/><circle cx="37" cy="6" r="4.7" fill="#da7d32"/></svg>JG</div>
-<nav class="nav" aria-label="Primary">
+<div class="wrap">
+<nav class="top" aria-label="Primary">
+<a class="brand" href="#top" aria-label="Justin Gallegos"><img width="40" height="40" alt="" src="art/mark.svg">Justin Gallegos</a>
 <a href="#projects">Projects</a>
-<a href="https://github.com/Justin-Daniels-G">GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+<a class="out" href="https://github.com/Justin-Daniels-G">GitHub</a>
 </nav>
+<div class="hero">
+<div class="intro">
+<h1>Data science<br><span>&amp; analytics <br>engineering.</span></h1>
+<p>I build pipelines in Python and SQL, automate reporting, and test forecasts against real outcomes.</p>
+<div class="actions"><a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+<a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip">Download demos</a></div>
 </div>
-<div class="wrap hero">
-<div class="introduction">
-<p class="label">Data science &amp; analytics engineering</p>
-<h1>Justin Gallegos</h1>
-<p class="bio">I build reporting pipelines and automate recurring analysis with Python and SQL. I train forecasting models and test how well they predict what happens next.</p>
-<p class="education"><span>M.S. in Data Science</span>B.S. in Applied Mathematics with a minor in Computer Science</p>
+<figure aria-labelledby="chartTitle">
+<div class="figtop"><h2 id="chartTitle">Bike rentals by hour</h2><a class="out" href="mobility.html">View study</a></div>
+<svg id="surface" viewBox="0 0 720 410" role="img" aria-label="Mean hourly bike rentals for each month of 2012. Each month peaks at 5 PM, with the highest average in September."></svg>
+<noscript>Across all twelve months of 2012, bike rentals peaked at 5 PM. September had the highest average at 751 rentals during that hour.</noscript>
+<div class="scrub" hidden>
+<div class="readout"><label for="month" id="period">September 2012</label><output for="month" id="peak"></output></div>
+<input type="range" id="month" min="1" max="12" value="9" step="1" aria-label="Explore bike rentals by month">
 </div>
-<div class="portrait"><img src="art/justin-gallegos.jpg" width="1254" height="1254" alt="Illustrated portrait of Justin Gallegos"></div>
+</figure>
+</div>
+<div class="education" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>minor in Computer Science</span></div>
 </div>
 </header>
 <main class="wrap" id="projects">
-<div class="heading"><h2>Selected projects</h2><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip" download>Download demos</a></div>
+<div class="heading"><h2>Selected work</h2><div class="views" hidden>
+<button aria-pressed="true" id="grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Gallery</button>
+<button aria-pressed="false" id="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>List</button></div></div>
 <div class="work">
 <article>
-<a href="mobility.html" class="preview" aria-label="Open Urban Mobility Forecasting"><img src="art/ride.svg" width="440" height="240" alt=""></a>
+<a href="mobility.html" class="preview" aria-label="Open Urban Mobility Forecasting. October 2012 evening rentals and ridge predictions. October 29 has no observed count."><img src="art/ride.svg" width="480" height="274" alt=""></a>
 <div class="method">Forecasting · Python + Jupyter</div>
 <h3><a href="mobility.html">Urban Mobility Forecasting</a></h3>
-<p>I compared four models on bike rental data. Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. Omitting one week put boosted trees ahead.</p>
+<p>Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. Leave one December week out of scoring and boosted trees take the lead.</p>
 <nav aria-label="Urban Mobility Forecasting"><a class="button" href="mobility.html">Explore forecasts</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code</a></nav>
 </article>
 <article>
-<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence"><img src="art/dock.svg" width="440" height="240" alt=""></a>
+<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence. One hour earlier recovered 2,179 orders and two hours recovered 4,018."><img src="art/dock.svg" width="480" height="274" alt=""></a>
 <div class="method">Operations · DuckDB + SQL</div>
 <h3><a href="fulfillment.html">Fulfillment Intelligence</a></h3>
-<p>I traced 1.24 million scans to 200,000 simulated orders. At one warehouse, the average wait for pickup grew by 146 minutes. How many orders could an earlier truck get back on time?</p>
+<p>I traced 1.24 million scans to 200,000 synthetic orders. Simulating a two-hour head start for pickups at Cedar put 4,018 orders back on time.</p>
 <nav aria-label="Fulfillment Intelligence"><a class="button" href="fulfillment.html">Test a pickup</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code</a></nav>
 </article>
 <article>
-<a href="broadband.html" class="preview" aria-label="Open Public Data Lab"><img src="art/range.svg" width="440" height="240" alt=""></a>
+<a href="broadband.html" class="preview" aria-label="Open Public Data Lab. Fremont moves from first by share to eleventh by count. Denver moves from ninth to first."><img src="art/range.svg" width="480" height="274" alt=""></a>
 <div class="method">Geography · Python + SQLite</div>
 <h3><a href="broadband.html">Public Data Lab</a></h3>
-<p>I mapped Census Bureau estimates for 16 Colorado counties. Denver ranked first in households without a broadband subscription and tied for ninth by share.</p>
+<p>Of 16 Colorado counties, Denver had the most households without a broadband subscription. By percentage, Fremont ranked first and Denver tied for ninth.</p>
 <nav aria-label="Public Data Lab"><a class="button" href="broadband.html">Compare counties</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py">Tests</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code</a></nav>
 </article>
 <article>
-<a href="relay.html" class="preview" aria-label="Open Relay"><img src="art/relay.svg" width="440" height="240" alt=""></a>
+<a href="relay.html" class="preview" aria-label="Open Relay. The keyword rule flagged all 36 requests and all 12 refusals."><img src="art/relay.svg" width="480" height="274" alt=""></a>
 <div class="method">Model evaluation · scikit-learn</div>
 <h3><a href="relay.html">Relay</a></h3>
 <p>I tested a keyword rule on simulated support chats. It caught all 36 requests for a person and also flagged all 12 messages that said “No callback needed.”</p>
 <nav aria-label="Relay"><a class="button" href="relay.html">Inspect the miss</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py">Paired tests</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code</a></nav>
 </article>
 <article>
-<a href="controls.html" class="preview" aria-label="Open Analytics Control Room"><img src="art/ledger.svg" width="440" height="240" alt=""></a>
+<a href="controls.html" class="preview" aria-label="Open Analytics Control Room. The join increased March billings from $11,380 to $14,548."><img src="art/ledger.svg" width="480" height="274" alt=""></a>
 <div class="method">Data quality · SQL + SQLite</div>
 <h3><a href="controls.html">Analytics Control Room</a></h3>
 <p>A SQL join turned a $24 bill into $72 in a fictional ledger. Checking for duplicate accounts missed the error. Reconciling each bill exposed a $3,168 overstatement.</p>
 <nav aria-label="Analytics Control Room"><a class="button" href="controls.html">Trace the join</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql">SQL</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code</a></nav>
 </article>
 <article>
-<a href="cash-flow.html" class="preview" aria-label="Open Cash Flow"><img src="art/cash.svg" width="440" height="240" alt=""></a>
+<a href="cash-flow.html" class="preview" aria-label="Open Cash Flow. Other spending rose by $260 between February and March."><img src="art/cash.svg" width="480" height="274" alt=""></a>
 <div class="method">Earlier work · Python + pandas</div>
 <h3><a href="cash-flow.html">Cash Flow</a></h3>
 <p>In a sample budget, income rose by $100 and the monthly balance fell by $180. I traced most of the change to one purchase and a partial refund.</p>
 <nav aria-label="Cash Flow"><a class="button" href="cash-flow.html">Check the ledger</a><a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard/blob/main/Interactive-Dashboard.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/Python-Financial-Dashboard">Code</a></nav>
 </article>
 </div>
-<details><summary>Compare the four bike rental models</summary>
-<table><caption>Mean absolute error across 271 five-hour windows, October–December 2012</caption>
-<thead><tr><th>Method</th><th>Rentals per window</th></tr></thead>
-<tbody><tr><td>Last week</td><td>442.1</td></tr><tr><td>Four-week median</td><td>392.9</td></tr><tr><td>Boosted trees</td><td>328.2</td></tr><tr><td>Ridge regression</td><td>321.6</td></tr></tbody></table>
-<p><a href="mobility.html#stability">See how the ranking changes when you omit a week</a></p>
-</details>
 </main>
-<footer class="wrap foot"><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G/deck_of_cards">Earlier work in C++</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></footer>
-</body></html>
+<footer class="wrap">
+<div><strong>Justin Gallegos</strong><a href="https://github.com/Justin-Daniels-G/deck_of_cards">Earlier work in C++</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></div>
+<p>Hourly chart adapted from Hadi Fanaee-T, <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> (2013), UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are monthly means for each observed hour in 2012. Missing hours are excluded. Lines between observations are interpolated.</p>
+</footer>
+<script src="portfolio.js"></script>
+</body>
+</html>

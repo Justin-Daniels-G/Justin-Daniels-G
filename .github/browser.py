@@ -24,6 +24,16 @@ def run():
                     assert sorted(links) == sorted(demos), links
                     assert page.locator('article .preview img').count() == len(demos)
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
+                    assert '751 rentals at 5 pm' in page.locator('#peak').inner_text()
+                    page.locator('#month').press('Home')
+                    assert 'January 2012' in page.locator('#period').inner_text()
+                    assert '311 rentals at 5 pm' in page.locator('#peak').inner_text()
+                    page.locator('#list').click()
+                    assert page.locator('.preview').first.is_hidden()
+                    assert page.locator('a.button:visible').count() == len(demos)
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.locator('#grid').click()
+                    assert page.locator('.preview').first.is_visible()
                 if filename == 'mobility':
                     assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
                     page.locator('#rival').select_option('median_4w')
