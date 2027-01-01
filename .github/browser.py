@@ -74,6 +74,14 @@ def run():
                     page.get_by_role('button', name='Other', exact=True).click()
                     assert '$260.00' in page.locator('#body').inner_text()
                 if filename == 'broadband':
+                    assert page.locator('#sample path').count() == 16
+                    assert page.locator('#counties path').count() == 48
+                    assert page.evaluate('''() => [...document.querySelectorAll('#symbols circle[data-id]')].every(c => {
+                        const shape = document.querySelector('#sample [data-id="' + c.dataset.id + '"]');
+                        return shape.isPointInFill(new DOMPoint(c.cx.baseVal.value, c.cy.baseVal.value));
+                    })''')
+                    page.locator('#symbols [data-id="08045"]').click()
+                    assert 'Garfield' in page.locator('#bars [aria-pressed=true]').inner_text()
                     page.locator('#est').click()
                     assert '23,815' in page.locator('#detail').inner_text()
                     page.locator('#swap').click()
