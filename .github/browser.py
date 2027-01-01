@@ -50,6 +50,10 @@ def run():
                     page.locator('#slider').press('Home')
                     assert page.locator('#saved').inner_text() == '0'
                 if filename == 'controls':
+                    assert page.locator('#account option').count() == 89
+                    assert page.locator('#trace .total td').all_inner_texts() == ['$24', '+$48', '$72']
+                    page.locator('#account').select_option('M0037')
+                    assert page.locator('#trace .total td').all_inner_texts() == ['$63', '$0', '$63']
                     page.locator('#fix').click()
                     assert '$1,037' in page.locator('#content').inner_text()
                 if filename == 'relay':
