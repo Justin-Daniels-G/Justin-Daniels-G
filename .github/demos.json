@@ -1,4 +1,9 @@
 {
+  "headwaters.html": {
+    "repo": "public-data-lab",
+    "revision": "727c6575ddb64439b5b336cb6b9c11b3f8662e1f",
+    "path": "headwaters/index.html"
+  },
   "controls.html": {
     "repo": "analytics-control-room",
     "revision": "216581b882845fe14307dddff5a30512c27bd8c7"
@@ -13,7 +18,8 @@
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
-    "revision": "205dfca8a9fdc58b567a97079bcf5ab99274d1d3"
+    "revision": "205dfca8a9fdc58b567a97079bcf5ab99274d1d3",
+    "legacy": true
   },
   "mobility.html": {
     "repo": "urban-mobility-forecasting",

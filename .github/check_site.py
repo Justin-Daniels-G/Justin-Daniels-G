@@ -41,14 +41,17 @@ def check(local):
     for filename, version in manifest.items():
         repo, revision = version["repo"], version["revision"]
         source = f"https://github.com/{OWNER}/{repo}"
-        if source not in links.hrefs or source not in profile or filename not in links.hrefs:
+        path = version.get("path", "index.html")
+        if "/" in path:
+            source += "/tree/main/" + path.rsplit("/", 1)[0]
+        if not version.get("legacy") and (source not in links.hrefs or source not in profile or filename not in links.hrefs):
             raise ValueError(f"Missing link for {repo}")
-        if f"]({SITE}{filename})" not in profile:
+        if not version.get("legacy") and f"]({SITE}{filename})" not in profile:
             raise ValueError(f"Missing live demo link for {repo}")
         if local:
-            expected = (local / repo / "index.html").read_bytes()
+            expected = (local / repo / path).read_bytes()
         else:
-            url = f"https://raw.githubusercontent.com/{OWNER}/{repo}/{revision}/index.html"
+            url = f"https://raw.githubusercontent.com/{OWNER}/{repo}/{revision}/{path}"
             with urlopen(url, timeout=30) as response:
                 expected = response.read()
         if expected != (DOCS / filename).read_bytes():

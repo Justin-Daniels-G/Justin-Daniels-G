@@ -9,6 +9,7 @@ DOCS = Path(__file__).resolve().parents[1] / 'docs'
 
 def run():
     demos = json.loads(Path(__file__).with_name('demos.json').read_text(encoding='utf-8'))
+    featured = [name for name, item in demos.items() if not item.get('legacy')]
     with sync_playwright() as runner:
         executable = shutil.which('google-chrome') or shutil.which('chromium')
         browser = runner.chromium.launch(executable_path=executable, headless=True)
@@ -21,8 +22,8 @@ def run():
                 page.locator('h1').wait_for()
                 if filename == 'index':
                     links = [a.get_attribute('href') for a in page.locator('a.button').all()]
-                    assert sorted(links) == sorted(demos), links
-                    assert page.locator('article .preview img').count() == len(demos)
+                    assert sorted(links) == sorted(featured), links
+                    assert page.locator('article .preview img').count() == len(featured)
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
                     assert '751 rentals at 5 pm' in page.locator('#peak').inner_text()
                     page.locator('#month').press('Home')
@@ -30,10 +31,20 @@ def run():
                     assert '311 rentals at 5 pm' in page.locator('#peak').inner_text()
                     page.locator('#list').click()
                     assert page.locator('.preview').first.is_hidden()
-                    assert page.locator('a.button:visible').count() == len(demos)
+                    assert page.locator('a.button:visible').count() == len(featured)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
+                if filename == 'headwaters':
+                    assert page.locator('#days button').count() == 7
+                    page.select_option('#model', 'Ridge')
+                    page.locator('#days button').last.click()
+                    assert '23.3' in page.inner_text('.number')
+                    for tab, title in [('snow', 'Water stored'), ('models', 'Which model'),
+                                       ('record', 'Track record'), ('system', 'From station')]:
+                        page.locator(f'.tabs a[href="#{tab}"]').click()
+                        page.locator('h2', has_text=title).wait_for()
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                 if filename == 'gridshift':
                     page.locator('#scenario').select_option('shift')
                     page.locator('#example').select_option('2')

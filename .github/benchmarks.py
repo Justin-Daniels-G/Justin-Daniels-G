@@ -26,6 +26,14 @@ def build(local=None):
         rows.append(f'| [{name}]({link}) | ')
         return json.loads(text) if filename.endswith('.json') else list(csv.DictReader(text.splitlines()))
 
+    river = read('headwaters', 'headwaters/benchmark.json', 'Headwaters')
+    models = river["models"]
+    rows[-1] += (f"{river['origins']} overlapping seven-day windows in 2024–25 | "
+                 f"Mean absolute error in ft³/s — persistence {models['Persistence']['mae']:.2f}, "
+                 f"ridge {models['Ridge']['mae']:.2f}, Transformer {models['Transformer']['mae']:.2f} | "
+                 f"Historical test. The Transformer’s 80% intervals covered "
+                 f"{models['Transformer']['coverage']:.1%} of outcomes. |")
+
     result = read('gridshift','reports/02.json','Gridshift')
     trial, stress = result['test'], result['shift']
     rows[-1] += (f"{trial['days']} typical days per policy | Planner ${trial['planner']:.2f} → "
@@ -63,14 +71,7 @@ def build(local=None):
                  f"${(error['proposed']-error['control'])/100:,.0f} | "
                  f"{error['errors']} mismatches with the faulty join, {clean['errors']} after correction. |")
 
-    ledger = read('cash-flow','transactions.csv','Cash Flow')
-    def net(month):
-        return sum(int(t['amount_cents']) for t in ledger if t['date'].startswith(month))/100
-    rows[-1] += (f"{len(ledger)} transactions | February ${net('2025-02'):,.0f} → "
-                 f"March ${net('2025-03'):,.0f} | The ledger includes a refund. "
-                 "Two months do not establish a trend. |")
-
-    if len(versions) != len(rows):
+    if sum(not v.get("legacy") for v in versions.values()) != len(rows):
         raise ValueError('Add evidence for each published project')
     return """# Portfolio benchmarks
 
@@ -82,7 +83,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The other rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
+[Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The [Headwaters record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) scores issued forecasts as observations arrive. The remaining rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
 
 For a new revision, preserve the previous result, verify the evaluation population and record a downside measure alongside the primary score. Use new evaluation data for a fresh generalization claim after selecting changes against published results. A data pipeline can improve by catching a new error while preserving every correct row.
 

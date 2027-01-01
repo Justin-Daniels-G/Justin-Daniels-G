@@ -26,6 +26,9 @@ I’m interested in moving applied research into production, especially how to e
 
 ## Selected projects
 
+**[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Model comparison](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#models) · [Track record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)  
+I forecast river flow in Fort Collins using USGS and NRCS observations. A PyTorch Transformer led in validation, but ridge regression had 16% lower error over the following two years. A daily pipeline records predictions before the observations arrive.
+
 **[Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html)** · [Benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) · [Excel audit](https://github.com/Justin-Daniels-G/gridshift/blob/main/reports/Gridshift.xlsx) · [Code](https://github.com/Justin-Daniels-G/gridshift)  
 I trained a battery controller on 1,500 synthetic days. It beat the planner by $13.11 per day on average, yet finished below zero on 21 of 240 days when the price peak moved earlier. [Try running a shift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#challenge).
 
@@ -44,6 +47,6 @@ I mapped Census Bureau estimates for 16 Colorado counties. Denver had the most h
 **[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)  
 A join inflated monthly billings by $3,168 in a fictional ledger. I traced the error to individual bills and fixed the query by aggregating each input before joining.
 
-The bike and county studies use public data. I used synthetic records for the other demos. [See the benchmarks and their limitations](https://github.com/Justin-Daniels-G/Justin-Daniels-G/blob/main/BENCHMARKS.md).
+The river, bike and county studies use public data. I used synthetic records for the other demos. [See the benchmarks and their limitations](https://github.com/Justin-Daniels-G/Justin-Daniels-G/blob/main/BENCHMARKS.md).
 
-**Earlier work** · [Cash Flow](https://justin-daniels-g.github.io/Justin-Daniels-G/cash-flow.html) ([Python](https://github.com/Justin-Daniels-G/Python-Financial-Dashboard)) · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)
+**Earlier work** · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)
