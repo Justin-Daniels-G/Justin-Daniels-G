@@ -42,6 +42,12 @@ def run():
                     assert 'Loveland Basin' in page.inner_text('.callout')
                     page.locator('[data-select="poudre"]').click()
                     assert 'Joe Wright' in page.inner_text('.callout')
+                    page.locator('a[href="#seasons"]').first.click()
+                    page.locator('#siteChoice').select_option('clear')
+                    page.locator('#yearChoice').select_option('2024')
+                    assert '706 matched issues' in page.inner_text('.summaryBox').lower()
+                    assert page.locator('.compare').count() == 4
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('.tabs a[href="#river"]').click()
                     page.locator('#days').wait_for()
                     assert page.locator('#days button').count() == 7
