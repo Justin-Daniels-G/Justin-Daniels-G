@@ -4,14 +4,16 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 | Evidence | Evaluation set | Result | Limitation or check |
 |---|---|---|---|
-| [Headwaters · four gauges](https://github.com/Justin-Daniels-G/public-data-lab/blob/c3ac72cc1c198b943d74de94d96f167d13a26dbb/headwaters/pooled.json) | Overlapping five-day windows | Trees had lower MAE at 4 of 4 gauges across 2,809 windows in 2024–25. Trees had lower MAE at 2 of 4 gauges across 1,359 windows in 2026. | Shared Transformer versus local trees. No forecast weather. |
-| [Poudre · seven days](https://github.com/Justin-Daniels-G/public-data-lab/blob/c3ac72cc1c198b943d74de94d96f167d13a26dbb/headwaters/benchmark.json) | 725 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 53.93, ridge 44.43, Transformer 52.97 | Historical test. The Transformer’s 80% intervals covered 77.0% of outcomes. |
+| [Headwaters · four gauges](https://github.com/Justin-Daniels-G/public-data-lab/blob/1457e9e21dbd70cfece291bf108ca2eb504022eb/headwaters/pooled.json) | Overlapping five-day windows | Trees had lower MAE at 4 of 4 gauges across 2,809 windows in 2024–25. Trees had lower MAE at 2 of 4 gauges across 1,359 windows in 2026. | Shared Transformer versus local trees. No forecast weather. |
+| [Poudre · seven days](https://github.com/Justin-Daniels-G/public-data-lab/blob/1457e9e21dbd70cfece291bf108ca2eb504022eb/studies/calendar.json) | 723 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 54.079, ridge 44.552, Transformer 53.105 | Two-day reporting lag at both split boundaries. The Transformer’s 80% intervals covered 77.0% of outcomes. |
 | [Gridshift](https://github.com/Justin-Daniels-G/gridshift/blob/acef0e3319c6c4104a3e3466373790fa2101df7a/reports/02.json) | 240 typical days per policy | Planner $251.68 → learned $264.79 per day | Earlier peak produced 21 negative days out of 240. |
 | [Next Shift](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/2953e38146621f8965752b401875d285adfa6690/output/metrics.json) | 271 of 276 five-hour windows | Mean absolute error fell from 442.1 to 321.6 rentals | The 80% bands covered 74.5% of outcomes. Recheck calibration. |
 | [Fulfillment](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/633c70665c6cdf07fd96a3449a334cef6f9ea34b/results/summary.json) | 1,240,177 scans for 200,000 orders | 200,000 order rows after removing 24,317 repeated scans | Reducing waits by up to two hours at Cedar brought 4,018 simulated orders back on time assuming transit times stayed fixed. |
 | [Public Data Lab](https://github.com/Justin-Daniels-G/public-data-lab/blob/7f068f9ec532a1b3a6150233a2c0db0e92fa7709/reports/audit.json) | 16 Colorado counties | Swapping two rates changed the estimate by 23,809 households | Source checks flagged the swap. Duplicate rejection preserved the prior snapshot. |
 | [Relay](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/68f28927eaef1ed2d1d29149ba76a30f4aef7719/reports/metrics.json) | 36 requests at a development cutoff of 40% | Missed transfers 8 → 1, unnecessary transfers 3 → 5 | Hold release while any required transfer is missed. |
 | [Analytics Control Room](https://github.com/Justin-Daniels-G/analytics-control-room/blob/216581b882845fe14307dddff5a30512c27bd8c7/reports/audit.json) | March billing reconciliation | Incorrect join overstated the total by $3,168 | 89 mismatches with the faulty join, 0 after correction. |
+
+[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison above uses the original paired point forecasts from v1.5.
 
 ## Tracking changes
 

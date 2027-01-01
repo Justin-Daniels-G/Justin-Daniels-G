@@ -35,12 +35,12 @@ def build(local=None):
         return f"Trees had lower MAE at {wins} of {len(runs)} gauges across {sum(r['n'] for r in runs):,} windows"
     rows[-1] += ("Overlapping five-day windows | " + comparison('2024') + " in 2024–25. "
                  + comparison('2026') + " in 2026. | Shared Transformer versus local trees. No forecast weather. |")
-    river = read('headwaters', 'headwaters/benchmark.json', 'Poudre · seven days')
+    river = read('headwaters', 'studies/calendar.json', 'Poudre · seven days')['seven']
     models = river["models"]
     rows[-1] += (f"{river['origins']} overlapping seven-day windows in 2024–25 | "
-                 f"Mean absolute error in ft³/s — persistence {models['Persistence']['mae']:.2f}, "
-                 f"ridge {models['Ridge']['mae']:.2f}, Transformer {models['Transformer']['mae']:.2f} | "
-                 f"Historical test. The Transformer’s 80% intervals covered "
+                 f"Mean absolute error in ft³/s — persistence {models['Persistence']['mae']:.3f}, "
+                 f"ridge {models['Ridge']['mae']:.3f}, Transformer {models['Transformer']['mae']:.3f} | "
+                 f"Two-day reporting lag at both split boundaries. The Transformer’s 80% intervals covered "
                  f"{models['Transformer']['coverage']:.1%} of outcomes. |")
 
     result = read('gridshift','reports/02.json','Gridshift')
@@ -89,6 +89,8 @@ Each project links to the exact report or ledger behind its published demo. The 
 | Evidence | Evaluation set | Result | Limitation or check |
 |---|---|---|---|
 """ + '\n'.join(rows) + """
+
+[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison above uses the original paired point forecasts from v1.5.
 
 ## Tracking changes
 

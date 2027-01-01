@@ -143,6 +143,11 @@ def run():
                                        ('record', 'Track record'), ('system', 'From station')]:
                         page.locator(f'.tabs a[href="#{tab}"]').click()
                         page.locator('h2', has_text=title).wait_for()
+                        if tab == 'models':
+                            assert '723 overlapping' in page.inner_text('main')
+                            page.get_by_text('Why did the sample change?').click()
+                            assert '357 calibration' in page.inner_text('main')
+                            assert page.locator('main a[href$="studies/calendar.md"]').is_visible()
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                 if filename == 'gridshift':
                     page.locator('#scenario').select_option('shift')
