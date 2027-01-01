@@ -17,10 +17,10 @@
   },
   "mobility.html": {
     "repo": "urban-mobility-forecasting",
-    "revision": "7480d6f773e56913d43256d1ed8a149166f55247"
+    "revision": "2953e38146621f8965752b401875d285adfa6690"
   },
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
-    "revision": "f292d9a66466ce0ebf7394fbf5290fc26d0e601e"
+    "revision": "633c70665c6cdf07fd96a3449a334cef6f9ea34b"
   }
 }

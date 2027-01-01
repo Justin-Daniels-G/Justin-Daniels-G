@@ -30,6 +30,7 @@ def run():
                     assert 'Oct 1 – Oct 7' in page.locator('#omitReadout').inner_text()
                     assert '2,948' in page.locator('#detail').inner_text()
                     page.locator('#Morning').click()
+                    assert page.locator('body').get_attribute('data-shift') == 'Morning'
                     assert '66.7%' in page.locator('#metrics').inner_text()
                     page.locator('#worst').click()
                     assert 'Outside' in page.locator('#note').inner_text()
@@ -43,6 +44,7 @@ def run():
                     assert page.locator('#curve [aria-pressed=true]').inner_text() == '8,272'
                     assert page.locator('#saved').inner_text() == '8,272'
                     page.locator('#hubFlint').click()
+                    assert page.locator('#station').text_content() == 'FLINT'
                     assert 'Flint' in page.locator('#scenario').inner_text()
                     page.locator('#service').select_option('Express')
                     page.locator('#pieces').select_option('2')
