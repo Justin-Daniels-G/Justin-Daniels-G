@@ -1,5 +1,6 @@
 """Verify the offline pages and their source links against pinned revisions."""
 from argparse import ArgumentParser
+from benchmarks import build
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -26,6 +27,8 @@ def check(local):
     pages = {p.name for p in DOCS.glob("*.html")} - {"index.html"}
     if not manifest or pages != set(manifest):
         raise ValueError(f"Demo inventory mismatch: {sorted(pages ^ set(manifest))}")
+    if build(local) != (ROOT / "BENCHMARKS.md").read_text(encoding="utf-8"):
+        raise ValueError("Benchmark guide differs from the pinned evidence")
     links = Links()
     homepage = (DOCS / "index.html").read_text(encoding="utf-8")
     links.feed(homepage)

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="Arial,sans-serif" fill="#f9fff5">
+<rect width="480" height="274" fill="#143637"/>
+<text x="26" y="38" font-weight="bold" font-size="18">Average daily value</text>
+<g font-size="15">
+<rect x="282" y="26" width="12" height="12" fill="#ffd568"/>
+<text x="301" y="37">Planner</text>
+<rect x="372" y="26" width="12" height="12" fill="#9ce8c8"/>
+<text x="391" y="37">Learned</text>
+<text x="26" y="77">Typical peak</text>
+<text x="26" y="173">Earlier peak</text>
+</g>
+<path fill="#ffd568" d="M26 88h327.18v20H26zM26 184h142.97v20H26z"/>
+<path fill="#9ce8c8" d="M26 114h344.23v20H26zM26 210h161.89v20H26z"/>
+<g font-size="16" font-weight="bold">
+<text x="363" y="104">$251.68</text><text x="380" y="130">$264.79</text>
+<text x="179" y="200">$109.98</text><text x="198" y="226">$124.53</text></g>
+</svg>

@@ -1,0 +1,21 @@
+# Portfolio benchmarks
+
+Each project links to the exact report or ledger behind its published demo. The forecasting and county studies use public observations. The other examples use synthetic records. Values within a row share a comparison basis. There is no composite score.
+
+| Evidence | Evaluation set | Result | Limitation or check |
+|---|---|---|---|
+| [Gridshift](https://github.com/Justin-Daniels-G/gridshift/blob/acef0e3319c6c4104a3e3466373790fa2101df7a/reports/02.json) | 240 typical days per policy | Planner $251.68 → learned $264.79 per day | Earlier peak produced 21 negative days out of 240. |
+| [Urban Mobility](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/2953e38146621f8965752b401875d285adfa6690/output/metrics.json) | 271 of 276 five-hour windows | Mean absolute error fell from 442.1 to 321.6 rentals | The 80% bands covered 74.5% of outcomes. Recheck calibration. |
+| [Fulfillment](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/633c70665c6cdf07fd96a3449a334cef6f9ea34b/results/summary.json) | 1,240,177 scans for 200,000 orders | 200,000 order rows after removing 24,317 repeated scans | Two hours earlier at Cedar recovered 4,018 orders assuming transit times stayed fixed. |
+| [Public Data Lab](https://github.com/Justin-Daniels-G/public-data-lab/blob/7f068f9ec532a1b3a6150233a2c0db0e92fa7709/reports/audit.json) | 16 Colorado counties | Swapping two rates changed the estimate by 23,809 households | Source checks flagged the swap. Duplicate rejection preserved the prior snapshot. |
+| [Relay](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/68f28927eaef1ed2d1d29149ba76a30f4aef7719/reports/metrics.json) | 36 requests at a development cutoff of 40% | Missed transfers 8 → 1, unnecessary transfers 3 → 5 | Hold release while any required transfer is missed. |
+| [Analytics Control Room](https://github.com/Justin-Daniels-G/analytics-control-room/blob/216581b882845fe14307dddff5a30512c27bd8c7/reports/audit.json) | March billing reconciliation | Incorrect join overstated the total by $3,168 | 89 mismatches with the faulty join, 0 after correction. |
+| [Cash Flow](https://github.com/Justin-Daniels-G/Python-Financial-Dashboard/blob/205dfca8a9fdc58b567a97079bcf5ab99274d1d3/transactions.csv) | 19 transactions | February $1,835 → March $1,655 | The ledger includes a refund. Two months do not establish a trend. |
+
+## Tracking changes
+
+[Gridshift’s benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) compares two actual revisions on fixed days. The other rows establish starting points. Their comparisons describe alternative policies, controls or observations within a study.
+
+For a new revision, preserve the previous result, verify the evaluation population and record a downside measure alongside the primary score. Use new evaluation data for a fresh generalization claim after selecting changes against published results. A data pipeline can improve by catching a new error while preserving every correct row.
+
+The site checks regenerate this table from the [demo revisions](.github/demos.json). Run `python .github/benchmarks.py --write` after updating a pinned project, review the diff and run `python .github/check_site.py`. Pass `--local ..` to both commands to use sibling checkouts.

@@ -34,6 +34,22 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
+                if filename == 'gridshift':
+                    page.locator('#scenario').select_option('shift')
+                    page.locator('#example').select_option('2')
+                    page.locator('#hour').press('End')
+                    assert '-$103.20' in page.locator('#decisions').inner_text()
+                    page.locator('[data-view=benchmarks]').click()
+                    assert '+$14.55' in page.locator('#gain').inner_text()
+                    assert page.locator('#history tr').count() >= 2
+                    page.locator('[data-view=challenge]').click()
+                    assert page.locator('[data-action="-1"]').is_disabled()
+                    page.locator('[data-action="1"]').click()
+                    assert '1/4 slots' in page.locator('#human').inner_text()
+                    page.locator('#undo').click()
+                    for _ in range(24):
+                        page.locator('[data-action="0"]').click()
+                    assert 'You closed at $0.00' in page.locator('#outcome').inner_text()
                 if filename == 'mobility':
                     assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
                     page.locator('#rival').select_option('median_4w')

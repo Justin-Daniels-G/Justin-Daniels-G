@@ -106,3 +106,13 @@ footer p a{text-decoration:underline}
 }
 @media(max-width:395px){.actions{font-size:13px;gap:12px}.primary{padding:12px 11px}.heading h2{font-size:27px}.views svg{display:none}.top{gap:12px;font-size:13px}.brand{font-size:15px}.readout{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.preview img{transition:none}.preview:hover img{transform:none}}
+@media(min-width:681px){
+ .work:not(.list) .featured{display:grid;grid-template-columns:calc((100% - 56px)/3) 1fr;column-gap:32px;grid-column:1/-1;align-content:center}
+ .work:not(.list) .featured .preview{grid-row:1/5;margin:0;align-self:center}
+ .work:not(.list) .featured .method{align-self:end}
+ .work:not(.list) .featured p{max-width:74ch}
+ .work:not(.list) .featured nav{align-self:start;margin:0}
+}
+@media(min-width:681px) and (max-width:1100px){
+ .work:not(.list) .featured{grid-template-columns:calc(50% - 14px) 1fr;column-gap:28px}
+}

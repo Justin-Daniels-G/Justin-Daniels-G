@@ -5,7 +5,7 @@
 
 **[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
-I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and built ensemble forecasts. In [Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html#challenge), I adapted a published test for language models to check whether a support agent respects “No callback needed.”.
+I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and built ensemble forecasts. My current focus is evaluating how models behave when conditions change.
 
 <details>
 <summary>Experience, tools, and education</summary>
@@ -26,6 +26,9 @@ I’m interested in moving applied research into production, especially how to e
 
 ## Selected projects
 
+**[Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html)** · [Benchmark history](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) · [Excel audit](https://github.com/Justin-Daniels-G/gridshift/blob/main/reports/Gridshift.xlsx) · [Code](https://github.com/Justin-Daniels-G/gridshift)  
+I trained a battery controller on 1,500 synthetic days. It beat the planner by $13.11 per day on average, yet finished below zero on 21 of 240 days when the price peak moved earlier. [Try running a shift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#challenge).
+
 **[Urban Mobility Forecasting](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
 Ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. [Leave out December 8–14](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) to see how the ranking changes.
 
@@ -41,6 +44,6 @@ I mapped Census Bureau estimates for 16 Colorado counties. Denver had the most h
 **[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)  
 A join inflated monthly billings by $3,168 in a fictional ledger. I traced the error to individual bills and fixed the query by aggregating each input before joining.
 
-The bike and county studies use public data. I used synthetic records for the other demos.
+The bike and county studies use public data. I used synthetic records for the other demos. [See the benchmarks and their limitations](https://github.com/Justin-Daniels-G/Justin-Daniels-G/blob/main/BENCHMARKS.md).
 
 **Earlier work** · [Cash Flow](https://justin-daniels-g.github.io/Justin-Daniels-G/cash-flow.html) ([Python](https://github.com/Justin-Daniels-G/Python-Financial-Dashboard)) · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)

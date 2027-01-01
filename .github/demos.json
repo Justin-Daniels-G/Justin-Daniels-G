@@ -22,5 +22,9 @@
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
     "revision": "633c70665c6cdf07fd96a3449a334cef6f9ea34b"
+  },
+  "gridshift.html": {
+    "repo": "gridshift",
+    "revision": "acef0e3319c6c4104a3e3466373790fa2101df7a"
   }
 }
