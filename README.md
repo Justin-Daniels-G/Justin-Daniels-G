@@ -3,7 +3,7 @@
   <img src="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile.svg" alt="Justin Gallegos, data science and analytics engineering. ASCII self-portrait and profile. Skills and education are available in text below.">
 </picture>
 
-**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)** ·
+**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
 I’m Justin Gallegos. I build reporting pipelines and automate analysis with Python and SQL. I also train predictive models. Two tests I’ve enjoyed building are a forecast comparison that lets you omit any week and a classifier test that changes just the last sentence of a message.
 
