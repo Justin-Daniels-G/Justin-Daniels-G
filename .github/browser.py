@@ -36,7 +36,14 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
-                    page.locator('g[data-basin="clear"] circle').click()
+                    page.locator('#rmap g[data-basin="eagle"] circle').click()
+                    page.select_option('#methodChoice','Snow-aware')
+                    page.select_option('#meltSeason','Spring')
+                    assert '60.9%' in page.inner_text('.meltCompare')
+                    assert page.locator('[data-lead]').count() == 5
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.locator('.tabs a[href="#watersheds"]').click()
+                    page.locator('#map g[data-basin="clear"] circle').click()
                     assert 'Golden' in page.inner_text('main')
                     page.locator('[data-day="4"]').click()
                     assert 'Loveland Basin' in page.inner_text('.callout')
