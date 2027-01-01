@@ -38,6 +38,15 @@ def run():
                 if filename == 'headwaters':
                     page.locator('.tabs a[href="#research"]').click()
                     page.locator('#gauge16').wait_for()
+                    assert page.locator('[data-flowday]').count() == 5
+                    page.locator('[data-flowday="3"]').click()
+                    assert 'DAY 4' in page.inner_text('#read17').upper()
+                    page.locator('#jump17').click()
+                    assert page.locator('[data-flowday][aria-pressed=true]').get_attribute('data-flowday') == page.locator('#jump17').get_attribute('data-largest')
+                    assert page.locator('.mrow17 span').count() == 20
+                    page.select_option('#matrixPeriod17','2024')
+                    assert page.input_value('#year16') == '2024'
+                    page.select_option('#matrixPeriod17','2026')
                     assert 'TimeXer' in page.inner_text('main')
                     assert 'RiverFormer' in page.inner_text('main')
                     assert page.locator('.sides16 table').first.locator('tbody tr').count() == 5
