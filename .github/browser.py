@@ -27,13 +27,28 @@ def run():
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
                     assert page.locator('a.button:visible').count() == 3
                     assert page.locator('a[href^="mailto:"]').first.is_visible()
+                    assert '987' in page.inner_text('#statusFlow')
+                    page.locator('#motion').click()
+                    page.locator('#date').press('Home')
+                    assert '160' in page.inner_text('#statusFlow')
+                    assert page.locator('[data-flow=shared]').is_disabled()
+                    page.locator('#date').press('End')
+                    assert '928' in page.inner_text('#statusFlow')
+                    page.locator('[data-flow=trees]').click()
+                    assert '185' in page.inner_text('#statusFlow')
+                    page.locator('[data-flow=shared]').click()
+                    assert '411' in page.inner_text('#statusFlow')
+                    page.locator('#play').click()
+                    assert page.locator('#play').get_attribute('aria-label').startswith('Pause')
+                    page.locator('#play').click()
+                    assert page.locator('#play').get_attribute('aria-label').startswith('Resume')
+                    page.locator('.numbers summary').click()
                     assert page.locator('#riverPlot polyline').count() == 3
                     page.locator('#reveal').press('Enter')
                     assert page.locator('#riverPlot polyline').count() == 4
                     assert '987' in page.inner_text('#finding')
                     page.locator('#reveal').press('Space')
                     assert page.locator('#riverPlot polyline').count() == 3
-                    page.locator('.numbers summary').click()
                     assert page.locator('.numbers tbody tr').count() == 5
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('.numbers summary').click()
@@ -213,10 +228,17 @@ def run():
             page.close()
         for width in (320, 360, 768, 1024):
             page = browser.new_page(viewport={'width':width, 'height':850})
+            page.emulate_media(reduced_motion='reduce')
             page.goto((DOCS / 'index.html').as_uri())
+            assert page.locator('#motion').get_attribute('title') == 'Animate river'
+            assert page.locator('#current').bounding_box()['height'] > 100
+            pixels = "Array.from(document.querySelector('#current').getContext('2d').getImageData(0,0,1020,480).data).filter((v,i)=>i%4===3 && v>180).length"
+            high = page.evaluate(pixels)
+            page.locator('[data-flow=trees]').click()
+            assert high > page.evaluate(pixels) > 0
+            page.locator('.numbers summary').click()
             page.locator('#reveal').click()
             page.locator('#more > summary').click()
-            page.locator('.numbers summary').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), width
             page.close()
         browser.close()

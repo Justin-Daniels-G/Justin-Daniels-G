@@ -172,3 +172,114 @@ reveal.addEventListener('click',()=>{
 });
 drawRiver();
 window.addEventListener('resize',drawRiver);
+// scrub the daily observations or toggle between the archived model estimates
+(() => {
+  const byId=id=>document.getElementById(id);
+  const flowData=JSON.parse(byId('june').textContent);
+  const buttons=[...document.querySelectorAll('[data-flow]')];
+  const slider=byId('date'), play=byId('play'), motion=byId('motion');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const draw=headwatersScene(byId('current'),flowData[7]);
+  const names={observed:'Observed',trees:'Local trees',shared:'Shared Transformer'};
+  const mediaIcons={
+    play:'<path d="M5 2v14l11-7Z"/>',
+    pause:'<path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/>'
+  };
+  let mode='observed', target=flowData[7], flow=target;
+  let moving=!reduced.matches, visible=true, raf=0, last=0, clock=0, timer;
+  function animate(time) {
+    raf=0;
+    if(!visible || document.hidden) return;
+    if(time-last>=32 || !last) {
+      const dt=Math.min(.075,(time-last)/1000);
+      if(moving)clock+=dt*(.061+.138*Math.sqrt(flow/1000));
+      flow+= (target-flow)*(1-Math.exp(-dt*7));
+      if(Math.abs(flow-target)<.5 || reduced.matches || !moving)flow=target;
+      draw(flow,clock);
+      last=time;
+    }
+    if(moving || flow!==target) start();
+  }
+  function start(){
+    if(!raf && visible && !document.hidden) raf=requestAnimationFrame(animate);
+  }
+  function icon(btn,running,action){
+    btn.querySelector('svg').innerHTML=running?mediaIcons.pause:mediaIcons.play;
+    btn.title=action;
+    btn.setAttribute('aria-label',action);
+  }
+  function setMotion(on){
+    moving=on;
+    icon(motion,on,on?'Pause river animation':'Animate river');
+    start();
+  }
+  let paused=false;
+  function stop(){
+    clearInterval(timer);
+    timer=null;
+    paused=false;
+    icon(play,false,'Play ten-day replay');
+  }
+  function render(){
+    const day=+slider.value;
+    if(day<6)mode='observed';
+    const date='June '+day;
+    byId('when').textContent=date+', 2024';
+    const values={observed:flowData[day-1],trees:replay.trees.flow[day-6],shared:replay.shared.flow[day-6]};
+    for(const b of buttons){
+      const key=b.dataset.flow;
+      b.disabled=values[key]==null;
+      b.querySelector('b').textContent=values[key]??'—';
+      b.setAttribute('aria-pressed',String(mode===key));
+      b.title=b.disabled?'Forecasts start June 6':'Show '+names[key]+' flow in the river';
+    }
+    target=values[mode];
+    slider.setAttribute('aria-valuetext',date+', 2024. Observed '+values.observed+' cubic feet per second.');
+    byId('statusFlow').textContent=(day<6?'Forecasts begin June 6':names[mode]+' · '+target+' ft³/s')+'  ·  '+(day<6?'Observed '+target+' ft³/s':'Select a value to compare flows');
+    const points=flowData.map((value,i)=>[i*100,70-60*value/1000]);
+    const path=points.map(p=>p.join(',')).join(' ');
+    const [x,y]=points[day-1];
+    byId('spark').innerHTML='<defs><linearGradient id="wet" x2="0" y2="1"><stop stop-color="#59e7dd" stop-opacity=".39"/><stop offset="1" stop-color="#59e7dd" stop-opacity=".015"/></linearGradient></defs>'+
+      '<polygon points="0,80 '+path+' 900,80" fill="url(#wet)"/>'+
+      '<polyline points="'+path+'" stroke="#74e9dc" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M'+x+' 1V80" stroke="#e7fffc" vector-effect="non-scaling-stroke"/>'+
+      points.map(([a,b],i)=>'<path d="M'+a+' '+b+'h.01" stroke="'+(day-1===i?'white':'#7ff4e4')+'" stroke-linecap="round" stroke-width="'+(day-1===i?10:4)+'" vector-effect="non-scaling-stroke"/>').join('');
+    document.querySelectorAll('.scrubDates span').forEach((s,i)=>s.classList.toggle('picked',i===day-1));
+    if(!moving||reduced.matches){flow=target;draw(flow,clock)}
+    start();
+  }
+  play.onclick=()=>{
+    if(timer){
+      stop();
+      paused=true;
+      icon(play,false,'Resume ten-day replay');
+      return;
+    }
+    mode='observed';
+    if(!paused)slider.value=1;
+    paused=false;
+    render();
+    icon(play,true,'Pause ten-day replay');
+    timer=setInterval(()=>{
+      slider.value=+slider.value+1;
+      render();
+      if(+slider.value===10)stop();
+    },1050);
+  };
+  buttons.forEach(b=>b.onclick=()=>{stop();mode=b.dataset.flow;render()});
+  slider.oninput=()=>{stop();render()};
+  motion.onclick=()=>setMotion(!moving);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(visible) start();
+  }).observe(byId('replay'));
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stop();else start();
+  });
+  reduced.addEventListener('change',()=>setMotion(!reduced.matches));
+  document.querySelector('.numbers').addEventListener('toggle',drawRiver);
+  document.querySelector('.transport').hidden=false;
+  motion.hidden=false;
+  setMotion(moving);
+  render();
+})();

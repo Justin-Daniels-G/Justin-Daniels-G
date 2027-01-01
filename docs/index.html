@@ -3,37 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selected work · Justin Gallegos</title>
-<meta name="description" content="Explore Justin Gallegos’s data science and analytics engineering projects. Inspect the predictions, change the assumptions and follow the analysis into Python and SQL.">
-<meta property="og:title" content="Selected work · Justin Gallegos">
+<title>Justin Gallegos · Data science &amp; analytics engineering</title>
+<meta name="description" content="I build reporting pipelines in Python and SQL and test forecasts against real outcomes. Replay Colorado river flows and explore my work in analytics engineering.">
+<meta property="og:title" content="Justin Gallegos · Data science &amp; analytics engineering">
 <meta property="og:image" content="https://justin-daniels-g.github.io/Justin-Daniels-G/art/overview.png">
 <link rel="icon" href="art/mark.svg">
-<link rel="stylesheet" href="portfolio.css?v=5cc3d0281dab">
+<link rel="stylesheet" href="portfolio.css?v=d8f1f95da4d6">
 </head>
 <body>
 <header id="top">
-<div class="wrap">
-<nav class="top" aria-label="Primary">
-<a class="brand" href="#top" aria-label="Justin Gallegos"><img width="40" height="40" alt="" src="art/mark.svg">Justin Gallegos</a>
+<nav class="top wrap" aria-label="Primary">
+<a class="brand" href="#top"><img width="40" height="40" alt="" src="art/mark.svg">Justin Gallegos</a>
 <span class="role">Data science &amp; analytics engineering</span>
 <a href="#projects">Projects</a>
 <a class="out" href="https://github.com/Justin-Daniels-G">GitHub</a>
+<a class="mail" href="mailto:justin.gallegos.data@gmail.com">justin.gallegos.data@gmail.com</a>
 </nav>
-<div class="byline"><p>I build reporting pipelines in Python and SQL and test forecasts against real outcomes.</p><a href="mailto:justin.gallegos.data@gmail.com">justin.gallegos.data@gmail.com</a></div>
-<div class="hero" id="replay">
-<div class="intro">
-<div class="eyebrow">Headwaters &nbsp; / &nbsp; Colorado streamflow</div>
-<h1>A river rise<br><span>both models missed</span></h1>
-<p>On June 5, 2024, the latest reading from the Poudre was two days old. I replayed the forecast to see how much of the coming rise the models could anticipate.</p>
-<div class="actions"><a class="primary" href="headwaters.html">Explore Headwaters <span aria-hidden="true">↗</span></a><a href="headwaters.html#monitor">Live weather scores</a></div>
+<section id="replay" aria-labelledby="headline">
+<div class="panorama">
+<div class="scene" aria-hidden="true">
+  <div class="land">
+    <img src="art/valley.webp?v=10dbc3361c92" alt="" width="2400" height="930" fetchpriority="high">
+    <canvas id="current" width="1020" height="480"></canvas>
+  </div>
+  <div class="dusk"></div>
 </div>
+<div class="intro wrap">
+<div class="eyebrow"><svg aria-hidden="true" width="28" height="20" viewBox="0 0 28 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 15 10 3l6 8 4-5 7 9M5 10l5-1 4 1M1 18q4-2 9 0t9 0t8 0"/></svg> Colorado &nbsp; / &nbsp; River forecasting</div>
+<h1 id="headline">Headwaters</h1>
+<p>In five days, the Poudre rose from 115 to 987 cubic feet per second. Both models missed the surge.</p>
+<p class="prompt">Replay the river’s rise and compare the forecasts.</p>
+<div class="actions"><a class="primary" href="headwaters.html">Explore the map <span aria-hidden="true">↗</span></a><a href="headwaters.html#monitor">Live weather scores <span aria-hidden="true">→</span></a></div>
+</div>
+<button type="button" id="motion" hidden aria-label="Pause river animation" title="Pause river animation"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+</div>
+<div class="console wrap">
+<div class="gauge"><div class="location">Poudre at Fort Collins</div><div id="when">June 8, 2024</div></div>
+<div class="transport" hidden>
+<button type="button" id="play" aria-label="Play ten-day replay" title="Play ten-day replay"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v14l11-7Z"/></svg></button>
+<div class="rail"><svg id="spark" viewBox="0 0 900 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+<input id="date" type="range" min="1" max="10" value="8" step="1" aria-label="Day of historical replay, June 2024">
+<div class="scrubDates" aria-hidden="true"><span>Jun 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+</div>
+</div>
+<div class="measurements" role="group" aria-label="Select which flow drives the illustration. Daily means in cubic feet per second.">
+<button type="button" data-flow="observed" aria-pressed="true"><span>Observed</span><b>987</b></button>
+<button type="button" data-flow="trees" aria-pressed="false"><span>Local trees</span><b>180</b></button>
+<button type="button" data-flow="shared" aria-pressed="false"><span>Transformer</span><b>341</b></button>
+</div>
+</div>
+<div class="subline wrap">
+<div id="statusFlow" role="status">June 8 · Observed daily mean flow of 987 ft³/s</div>
+<details class="numbers"><summary>Forecast chart &amp; method</summary>
+<div class="study">
 <figure class="river" aria-labelledby="replayTitle">
-<div class="figtop"><h2 id="replayTitle">Poudre at Fort Collins</h2><span>Historical replay · June 2024</span></div>
+<div class="figtop"><h2 id="replayTitle">Five-day forecast</h2><span>Historical replay · June 2024</span></div>
 <div class="legend"><span>Observed</span><span>Local trees</span><span>Shared Transformer</span></div>
-<svg id="riverPlot" viewBox="0 0 570 258" role="img" aria-label="Daily mean streamflow in cubic feet per second. Readings end June 3. Predictions cover June 6 through 10."></svg>
+<svg id="riverPlot" viewBox="0 0 570 258" role="img" aria-label="Daily means in cubic feet per second"></svg>
 <div class="reveal"><button id="reveal" type="button" aria-pressed="false" hidden>Reveal readings</button><p id="finding" aria-live="polite">The highest five-day prediction was 411 ft³/s. The historical threshold was 542.3 ft³/s.</p></div>
-<details class="numbers"><summary>Daily values and method</summary>
-<p>Both forecasts use data through June 3. This simulation uses archived readings and excludes the later weather trial. The dashed line marks the 2010–22 90th percentile, a research threshold only.</p>
+</figure>
+<div class="methodNote"><h2>What could the models see?</h2>
+<p>The June 5 simulation uses readings through June 3. The two-day reporting lag hid the rise to 404 ft³/s on June 5. The dashed line marks the local 2010–22 90th percentile, a research threshold only.</p>
+<p>The landscape illustrates flow. Width varies with the square root of discharge and current speeds up as flow increases. Neither represents measured channel geometry or velocity. The <a href="https://github.com/Justin-Daniels-G/public-data-lab/blob/c3ac72cc1c198b943d74de94d96f167d13a26dbb/headwaters/reference/2026.csv">daily readings</a> come from the historical archive. The later weather experiment is separate.</p>
 <table><caption>Daily mean flow in ft³/s · June 2024</caption><thead><tr><th>Day</th><th>Trees</th><th>Shared</th><th>Observed</th></tr></thead><tbody>
 <tr><th scope="row">6</th><td>144</td><td>224</td><td>900</td></tr>
 <tr><th scope="row">7</th><td>170</td><td>290</td><td>864</td></tr>
@@ -41,12 +72,11 @@
 <tr><th scope="row">9</th><td>222</td><td>404</td><td>873</td></tr>
 <tr><th scope="row">10</th><td>185</td><td>411</td><td>928</td></tr>
 </tbody></table>
-<p>Both models missed all 13 five-day windows that started below the threshold and reached it in 2024–25. Those overlapping windows fell into two runs of dates. <a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/studies">Reproduce the comparison ↗</a></p></details>
-<noscript>On June 8 the observed flow reached 987 ft³/s. See the table for each prediction.</noscript>
-</figure>
+<p>Both models missed all 13 five-day windows that started below the threshold and reached it in 2024–25. Those overlapping windows fell into two runs of dates. <a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/studies">Reproduce the comparison ↗</a></p></div>
+</div></details>
 </div>
-<div class="education" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>minor in Computer Science</span></div>
-</div>
+</section>
+<div class="education wrap" id="education"><span>M.S. in Data Science</span><span>B.S. in Applied Mathematics</span><span>minor in Computer Science</span></div>
 </header>
 <main class="wrap" id="projects">
 <div class="heading"><h2>Selected work</h2><div class="views" hidden>
@@ -120,11 +150,13 @@
 </section>
 </details>
 </main>
+<script id="june" type="application/json">[160,150,115,138,404,900,864,987,873,928]</script>
 <script id="example" type="application/json">{"issue":"2024-06-05","cutoff":"2024-06-03","threshold":542.3,"windows":713,"starts_below":702,"crossings":13,"consecutive_runs":2,"history":[181.0,195.0,14.3,125.0,160.0,150.0,115.0],"observed":[900.0,864.0,987.0,873.0,928.0],"trees":{"flow":[144,170,180,222,185],"hits":0,"false_alarms":9},"shared":{"flow":[224,290,341,404,411],"hits":0,"false_alarms":10}}</script>
 <footer class="wrap">
 <div><strong>Justin Gallegos</strong><a href="mailto:justin.gallegos.data@gmail.com">Email Justin</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip">Download demos</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></div>
 <p>Hourly chart adapted from Hadi Fanaee-T, <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> (2013), UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are monthly means for each observed hour in 2012. Missing hours are excluded. Lines between observations are interpolated.</p>
 </footer>
-<script src="portfolio.js?v=302edb56601e"></script>
+<script src="valley.js?v=3accc50daf72"></script>
+<script src="portfolio.js?v=a6bc088b7bf0"></script>
 </body>
 </html>
