@@ -35,7 +35,12 @@ def run():
                     assert 'Outside' in page.locator('#note').inner_text()
                 if filename == 'fulfillment':
                     assert page.locator('#saved').inner_text() == '4,018'
+                    assert '1,839 more orders' in page.locator('#increment').inner_text()
+                    page.locator('#curve button').nth(1).click()
+                    assert page.locator('#slider').input_value() == '1'
+                    assert page.locator('#saved').inner_text() == '2,179'
                     page.locator('#slider').press('End')
+                    assert page.locator('#curve [aria-pressed=true]').inner_text() == '8,272'
                     assert page.locator('#saved').inner_text() == '8,272'
                     page.locator('#hubFlint').click()
                     assert 'Flint' in page.locator('#scenario').inner_text()
