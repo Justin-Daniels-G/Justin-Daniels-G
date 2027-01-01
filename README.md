@@ -1,23 +1,28 @@
-# Justin Gallegos
+[![Justin Gallegos · Data science and analytics engineering](https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/docs/art/profile.png)](https://justin-daniels-g.github.io/Justin-Daniels-G/)
 
-**Data science · Analytics engineering · Automation**
+I build reporting pipelines, design automation systems, and analyze large datasets with Python and SQL. I train predictive models and look for mistakes that a good average score can hide.
 
-I build reporting pipelines, design automation systems, and analyze large, complex datasets. I train predictive models and test how they perform on new data.
+**[Explore the interactive portfolio →](https://justin-daniels-g.github.io/Justin-Daniels-G/)**
 
-**Education** · M.S. in Data Science · B.S. in Applied Mathematics with a minor in Computer Science
-
-[Explore the interactive portfolio](https://justin-daniels-g.github.io/Justin-Daniels-G/) · [Download the demos](https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip)
+M.S. in Data Science · B.S. in Applied Mathematics with a minor in Computer Science
 
 ## Selected projects
 
-Open a demo in your browser or follow the analysis into the code. The forecasting and county studies use public data. The other examples use fictional records.
+**[Urban Mobility Forecasting](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html)** · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) · [Code](https://github.com/Justin-Daniels-G/urban-mobility-forecasting)  
+Which model would you use to forecast bike rentals? Ridge regression had the lowest average error. [Leave out one December week](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) and boosted trees take the lead.
 
-| Project | Finding | Explore |
-|---|---|---|
-| [Urban Mobility Forecasting](https://github.com/Justin-Daniels-G/urban-mobility-forecasting) · Python, SQL and Jupyter | Ridge cut mean absolute error by 27.3% against the prior week. Its lead over boosted trees disappeared when I left December 8–14 out of scoring. | [Inspect forecasts](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html) · [Compare weeks](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#stability) · [Notebook](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb) |
-| [Fulfillment Intelligence](https://github.com/Justin-Daniels-G/fulfillment-intelligence) · DuckDB, SQL and Python | I traced 1.24 million scans to 200,000 synthetic orders. In the last four weeks, 14.04% of parcels arrived late, but 17.43% of orders missed their deadline. | [Test earlier pickups](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html) · [Notebook](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb) |
-| [Relay](https://github.com/Justin-Daniels-G/agent-evaluation-lab) · Python classification | One missed callback led me to test 12 requests with five different endings. A keyword rule caught every explicit request for help but also escalated all 12 refusals. | [Inspect the miss](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html) · [Compare messages](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html#challenge) · [Behavioral tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py) |
-| [Analytics Control Room](https://github.com/Justin-Daniels-G/analytics-control-room) · SQL | A join inflated monthly billings by $3,168 even though each account appeared once. Aggregating the inputs first fixed it. | [Trace the error](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html) · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) |
-| [Public Data Lab](https://github.com/Justin-Daniels-G/public-data-lab) · Python and SQLite | I deliberately swapped two counties’ subscription rates. Row counts and household totals still balanced. Checking each county against its source caught the mistake. | [Try the rate swap](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html) · [Pipeline tests](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py) |
+**[Fulfillment Intelligence](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html)** · [Notebook](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb) · [Code](https://github.com/Justin-Daniels-G/fulfillment-intelligence)  
+I traced 1.24 million scans through DuckDB to see why orders arrived late. In the simulation, counting late parcels missed the impact of split shipments on customers.
 
-**Earlier work** · [Cash Flow](https://github.com/Justin-Daniels-G/Python-Financial-Dashboard) ([demo](https://justin-daniels-g.github.io/Justin-Daniels-G/cash-flow.html)) · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)
+**[Public Data Lab](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html)** · [Tests](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py) · [Code](https://github.com/Justin-Daniels-G/public-data-lab)  
+I mapped Census Bureau estimates for 16 Colorado counties. The map lets you switch between the number and the share of households without broadband subscriptions.
+
+**[Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html)** · [Behavioral tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py) · [Code](https://github.com/Justin-Daniels-G/agent-evaluation-lab)  
+“Please call me back” and “No callback needed” should lead to different actions. I adapted the CheckList paper’s testing methods to see how a support classifier handled both.
+
+**[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)  
+A join inflated monthly billings by $3,168 in a fictional ledger. I traced the error to individual bills and fixed the query by aggregating each input before joining.
+
+The bike and county studies use public data. I used synthetic records for the other demos.
+
+**Earlier work** · [Cash Flow](https://justin-daniels-g.github.io/Justin-Daniels-G/cash-flow.html) ([Python](https://github.com/Justin-Daniels-G/Python-Financial-Dashboard)) · [Sampling with and without replacement in C++](https://github.com/Justin-Daniels-G/deck_of_cards)

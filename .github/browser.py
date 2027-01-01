@@ -22,6 +22,8 @@ def run():
                 if filename == 'index':
                     links = [a.get_attribute('href') for a in page.locator('a.button').all()]
                     assert sorted(links) == sorted(demos), links
+                    assert page.locator('article .preview img').count() == len(demos)
+                    assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
                 if filename == 'mobility':
                     assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
                     page.locator('#rival').select_option('median_4w')
