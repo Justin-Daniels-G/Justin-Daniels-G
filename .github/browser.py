@@ -36,6 +36,15 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    page.locator('.tabs a[href="#monitor"]').click()
+                    page.locator('#watch18').wait_for()
+                    assert page.locator('[data-study]').count() == 4
+                    page.locator('[data-study="eagle"]').click()
+                    assert 'EAGLE RIVER' in page.inner_text('#watch18').upper()
+                    assert page.locator('.strip18 strong').count() == 6
+                    assert page.locator('.split18 tbody tr').count() == 7
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.locator('[data-study="roaring"]').click()
                     page.locator('.tabs a[href="#research"]').click()
                     page.locator('#gauge16').wait_for()
                     assert page.locator('[data-flowday]').count() == 5
