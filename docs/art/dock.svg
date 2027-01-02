@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="Arial, sans-serif" fill="#0c4338">
 <rect width="480" height="274" fill="#cef3e3"/>
-<text x="28" y="39" font-size="17" font-weight="bold">Orders back on time at Cedar</text>
-<rect x="29.0" y="182.7" width="58.0" height="40.3" fill="#00846d"/>
-<text x="58" y="174.6885" font-size="15" text-anchor="middle" fill="#0c4338" >2,179</text>
-<text x="58" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >1h</text>
-<rect x="101.0" y="148.7" width="58.0" height="74.3" fill="#083b33"/>
-<text x="130" y="140.667" font-size="15" text-anchor="middle" fill="#0c4338" >4,018</text>
-<text x="130" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >2h</text>
-<rect x="173.0" y="119.8" width="58.0" height="103.2" fill="#00846d"/>
-<text x="202" y="111.77000000000001" font-size="15" text-anchor="middle" fill="#0c4338" >5,580</text>
-<text x="202" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >3h</text>
-<rect x="245.0" y="98.1" width="58.0" height="124.9" fill="#00846d"/>
-<text x="274" y="90.08800000000001" font-size="15" text-anchor="middle" fill="#0c4338" >6,752</text>
-<text x="274" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >4h</text>
-<rect x="317.0" y="81.0" width="58.0" height="142.0" fill="#00846d"/>
-<text x="346" y="73.031" font-size="15" text-anchor="middle" fill="#0c4338" >7,674</text>
-<text x="346" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >5h</text>
-<rect x="389.0" y="70.0" width="58.0" height="153.0" fill="#00846d"/>
-<text x="418" y="61.96800000000002" font-size="15" text-anchor="middle" fill="#0c4338" >8,272</text>
-<text x="418" y="249" font-size="16" text-anchor="middle" fill="#0c4338" >6h</text>
-<text x="450" y="39" font-size="15" text-anchor="end" fill="#0c4338" >Earlier pickup</text>
+<text x="24" y="34" font-size="17" font-weight="bold">Orders back on time at Cedar</text>
+<text x="455" y="34" font-size="15" text-anchor="end">Fixed departure</text>
+<rect x="29" y="170.10" width="58" height="52.90" fill="#00846d"/>
+<text x="58" y="161.10" font-size="15" text-anchor="middle">2,082</text>
+<text x="58" y="249" font-size="16" text-anchor="middle">1 h</text>
+<rect x="101" y="128.36" width="58" height="94.64" fill="#083b33"/>
+<text x="130" y="119.36" font-size="15" text-anchor="middle">3,725</text>
+<text x="130" y="249" font-size="16" text-anchor="middle">2 h</text>
+<rect x="173" y="97.36" width="58" height="125.64" fill="#00846d"/>
+<text x="202" y="88.36" font-size="15" text-anchor="middle">4,945</text>
+<text x="202" y="249" font-size="16" text-anchor="middle">3 h</text>
+<rect x="245" y="81.30" width="58" height="141.70" fill="#00846d"/>
+<text x="274" y="72.30" font-size="15" text-anchor="middle">5,577</text>
+<text x="274" y="249" font-size="16" text-anchor="middle">4 h</text>
+<rect x="317" y="81.00" width="58" height="142.00" fill="#00846d"/>
+<text x="346" y="72.00" font-size="15" text-anchor="middle">5,589</text>
+<text x="346" y="249" font-size="16" text-anchor="middle">5 h</text>
+<rect x="389" y="99.27" width="58" height="123.73" fill="#00846d"/>
+<text x="418" y="90.27" font-size="15" text-anchor="middle">4,870</text>
+<text x="418" y="249" font-size="16" text-anchor="middle">6 h</text>
 </svg>

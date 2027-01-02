@@ -1,36 +1,36 @@
 {
   "headwaters.html": {
     "repo": "public-data-lab",
-    "revision": "62d459cb3809de245c613eaf118d4bad00fbabe2",
+    "revision": "2acfe57dbac4c3d3c3729ab229b9c76aee1e27ff",
     "path": "headwaters/index.html"
   },
   "controls.html": {
     "repo": "analytics-control-room",
-    "revision": "13af3260614f38efdce6b9315c9f2e6901e24f34"
+    "revision": "02b2eb03d450cc21caf91ab10c7dde38ec8ddb00"
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "e3eb5aacac85466478fed4ac6b271896fa376cc4"
+    "revision": "2acfe57dbac4c3d3c3729ab229b9c76aee1e27ff"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
-    "revision": "dacd96cf65785b0847ad0bd1d08ab5a74d953d5f"
+    "revision": "a99c487afdd16404c40474a72db6ef8078712389"
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
-    "revision": "205dfca8a9fdc58b567a97079bcf5ab99274d1d3",
+    "revision": "ac782b5ed4506ccd8153c8c8a85e78e68aa99a96",
     "legacy": true
   },
   "mobility.html": {
     "repo": "urban-mobility-forecasting",
-    "revision": "9cf5c5b8ba49f8c3c4c2b130d0fb0bb6fc31d6a4"
+    "revision": "20e2c70b982d6d4c797f7194d9042e4fd614985c"
   },
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
-    "revision": "925e9fad0cb9f10c53bfc154a12b43c95637d368"
+    "revision": "ec62a87fb4a5f0e939ce5b5e7ea96ca174ab5e4b"
   },
   "gridshift.html": {
     "repo": "gridshift",
-    "revision": "a4a3b211b2fb3395e19b9e22120dc3063d94c9b7"
+    "revision": "7ecf89caf00e8af068dbd6487aaf221ea9fbbef9"
   }
 }

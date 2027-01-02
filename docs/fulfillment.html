@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fulfillment Intelligence · Late deliveries | Justin Gallegos</title>
+<title>Fulfillment Intelligence · Delivery operations | Justin Gallegos</title>
+<meta name="description" content="Trace delays in 200,000 simulated orders. Test an earlier pickup at Cedar and see how missing scans affect delivery decisions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fulfillment Intelligence · Delivery operations">
+<meta property="og:description" content="Trace delays in 200,000 simulated orders. Test an earlier pickup at Cedar and see how missing scans affect delivery decisions.">
+<meta property="og:url" content="https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html">
+<meta property="og:image" content="https://justin-daniels-g.github.io/Justin-Daniels-G/art/share-fulfillment.png">
+<meta property="og:image:alt" content="Fulfillment Intelligence · Delivery operations by Justin Gallegos">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#15393d;--paper:#fbfaf4;--rule:#c4d3ca;--sub:#455f5c;--rust:#a6380e;--orange:#e95b1f;--tint:#fbeadb;--teal:#10695f}
 *{box-sizing:border-box}
@@ -161,11 +169,37 @@ footer{padding-top:20px;color:var(--sub)}
 #ready strong{color:var(--rust)}
 .scope label{text-transform:none;letter-spacing:normal;font:600 14px Arial,sans-serif}
 @media(max-width:570px){#buckets{grid-template-columns:1fr 1fr}#receipts label{width:100%}}
+/* Keep the site comparison above the scan audit. */
+header{justify-content:flex-start;gap:22px;padding-bottom:10px}
+header .note{margin-left:auto;font-size:14px;color:var(--sub)}
+.home{font-size:14px}
+.brand svg{width:46px;height:27px}.brand{font-size:19px}
+.title{display:grid;grid-template-columns:1fr 250px;gap:28px;padding:14px 0 16px}
+.title .lede{display:block;padding:0}
+.title h1{font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.035em;max-width:none;margin:0 0 8px}
+.title p{max-width:62ch;font-size:16px}
+.scope{margin-top:14px}
+.scope label{display:flex;align-items:center;gap:8px}
+select{padding:7px 8px}
+#metrics{padding-block:14px}
+#metrics b{font-size:clamp(26px,2.6vw,34px)}
+@media(max-width:830px){
+ .title{grid-template-columns:1fr;padding:12px 0}
+ .yard{display:none}
+ .title h1{font-size:27px}
+ .scope label{display:grid}
+ header .note{margin-left:0;width:100%;font-size:13px}
+}
+.policy{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.policy select{font-size:14px;width:auto;max-width:100%}
+@media(max-width:830px){header{gap:7px 15px}.brand{font-size:17px}.brand svg{width:33px}.scope{margin:12px 0 0}.title .lede{min-width:0}.title p{font-size:15px}.title{gap:0}.home{font-size:13px}}
+@media(max-width:390px){.brand svg{display:none}.brand{font-size:15px}}
 </style>
 </head>
 <body>
 <main>
 <header>
+<a class="home" href="https://justin-daniels-g.github.io/Justin-Daniels-G/">← Justin Gallegos</a>
 <div class="brand">
 <svg width="65" height="38" viewBox="0 0 76 42" fill="none" stroke="#15393d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M16 5H48V31H16Z" fill="#e95619" stroke="#e95619"/>
@@ -174,17 +208,11 @@ footer{padding-top:20px;color:var(--sub)}
 <circle cx="27" cy="33" r="6" fill="#fcfbf7"/><circle cx="60" cy="33" r="6" fill="#fcfbf7"/>
 <path d="M27 33h.1M60 33h.1" stroke-width="4"/>
 </svg>Fulfillment Intelligence</div>
-<div class="stamp"><div class="code">200,000 synthetic orders<span class="sep"> · </span><br>3 sites · 8 weeks</div>
-<svg viewBox="0 0 102 32" aria-hidden="true" fill="none" stroke="currentColor">
-<path stroke-width="4" d="M2 0v32M13 0v32M34 0v32M42 0v32M59 0v32M70 0v32M83 0v32M100 0v32"/>
-<path stroke-width="2" d="M7 0v32M22 0v32M27 0v32M47 0v32M56 0v32M76 0v32M88 0v32M94 0v32"/>
-<path d="M17 0v32M19 0v32M30 0v32M38 0v32M52 0v32M64 0v32M67 0v32M79 0v32M91 0v32"/>
-</svg></div>
+<span class="note">200,000 synthetic orders · 3 sites · 8 weeks</span>
 </header>
 <div class="title">
 <div class="lede">
-<span class="code">Delivery performance · All sites</span>
-<h1>Where deliveries fell behind</h1>
+<h1>Cedar leads the rise in late deliveries</h1>
 <p id="finding"></p>
 <div class="scope">
 <label>Delivery service<select id="service"><option value="">All services</option><option>Standard</option><option>Express</option></select></label>
@@ -337,18 +365,6 @@ footer{padding-top:20px;color:var(--sub)}
 </svg>
 </div>
 <section id="metrics" aria-label="Late orders across all sites" aria-live="polite"></section>
-<section id="receipts" aria-labelledby="receiptTitle">
-<div class="line"><div><span class="code">All sites · Weeks 5–8 · Carrier feed</span>
-<h2 id="receiptTitle">How many orders can we score?</h2></div>
-<label>Scans received by<select id="cutoff"><option>Week 8 close</option><option>12 hours later</option><option>24 hours later</option><option>48 hours later</option><option>96 hours later</option></select></label></div>
-<p>The full-history rates above use every delivery. Move the cutoff to see what the team could verify at the time.</p>
-<div id="strip" aria-hidden="true"></div><div id="buckets"></div>
-<p id="bounds" aria-live="polite"></p><p class="sub" id="triage"></p>
-<details><summary>How to read an incomplete delivery feed</summary>
-<p class="sub">One late parcel proves an order missed its promise. An on-time result needs every parcel. An overdue order without proof stays unconfirmed. The range treats all unresolved orders as on time at one end and late at the other.</p>
-<p class="sub">Delivery scans take 0–60 minutes to arrive. A simulated 12% face another 6–24 hours and 2% are independently withheld. The order manifest is available immediately. The pilot below uses complete histories.</p>
-<a id="snapshotCSV" download="service-snapshots.csv">Download all 60 segment snapshots (CSV)</a>
-</details></section>
 <div class="workspace">
 <div>
 <section>
@@ -367,15 +383,29 @@ footer{padding-top:20px;color:var(--sub)}
 </div>
 <section class="scenario">
 <span class="code" id="scope"></span>
-<div class="line"><h2 id="pickup">Shorten the pickup wait</h2><output id="hours" for="slider"></output></div>
+<div class="line"><h2 id="pickup">Move pickup earlier</h2><output id="hours" for="slider"></output></div>
+<label class="policy">Pickup rule
+<select id="policy"><option value="fixed">Fixed departure · 15 min to load</option><option value="flex">Flexible pickup</option></select></label>
 <div class="result" aria-live="polite"><b id="saved"></b><span id="scenario"></span></div>
 <div id="curve" role="group" aria-label="Orders back on time by hours saved. Choose a pickup reduction."></div>
 <input id="slider" type="range" min="0" max="6" step="1" value="2" aria-labelledby="pickup">
 <div class="ticks" aria-hidden="true"><span>0 h</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span><span>5 h</span><span>6 h</span></div>
 <p id="increment"></p>
-<p id="ready" aria-live="polite"></p><p class="sub" id="assumption">The bars show a flexible pickup. Each parcel saves up to its actual wait. The simulation recalculates when the last parcel arrives, assuming an earlier pickup is available and transit time stays the same. It excludes implementation costs.</p>
+<p id="ready" aria-live="polite"></p><p class="sub" id="assumption">Both scenarios use the last parcel to determine the order’s arrival. They assume unchanged transit times and enough truck capacity. Neither includes implementation costs.</p>
 </section>
 </div>
+<section id="receipts" aria-labelledby="receiptTitle">
+<div class="line"><div><span class="code">All sites · Weeks 5–8 · Carrier feed</span>
+<h2 id="receiptTitle">How many orders can we score?</h2></div>
+<label>Scans received by<select id="cutoff"><option>Week 8 close</option><option>12 hours later</option><option>24 hours later</option><option>48 hours later</option><option>96 hours later</option></select></label></div>
+<p>The full-history rates above use every delivery. Move the cutoff to see what the team could verify at the time.</p>
+<div id="strip" aria-hidden="true"></div><div id="buckets"></div>
+<p id="bounds" aria-live="polite"></p><p class="sub" id="triage"></p>
+<details><summary>How to read an incomplete delivery feed</summary>
+<p class="sub">One late parcel proves an order missed its promise. An on-time result needs every parcel. An overdue order without proof stays unconfirmed. The range treats all unresolved orders as on time at one end and late at the other.</p>
+<p class="sub">Delivery scans take 0–60 minutes to arrive. A simulated 12% face another 6–24 hours and 2% are independently withheld. The order manifest is available immediately. The pickup replay above uses complete histories.</p>
+<a id="snapshotCSV" download="service-snapshots.csv">Download all 60 segment snapshots (CSV)</a>
+</details></section>
 <aside class="memo"><strong class="code">Full network · Pilot</strong><p><b>Test an earlier pickup at Cedar.</b> Compare similar shifts and track late orders, overtime and carrier fees before changing the schedule.</p></aside>
 <details><summary>How the numbers reconcile</summary><div class="method">
 <div><h3>Order deadline</h3><p>Express orders have 24 hours and Standard orders have 48. An order is late if any parcel arrives after its deadline. Arrival at the deadline counts as on time.</p></div>
@@ -409,17 +439,18 @@ const bars=Array.from({length:7},(_,hour)=>{
  $('curve').append(button);
  return button;
 });
-let recovered=[];
+let recovered=[],fixed=[],flexible=[];
 function replay(){
  const hours=Number($('slider').value),s=stats(active),n=recovered[hours];
- const strict=filter(series,active).reduce((s,r)=>s+r.strict[hours],0);
- $('ready').innerHTML='<strong>'+fmt(strict)+' with a fixed departure</strong> · '+fmt(n-strict)+' fewer than the flexible pickup. Parcels must be packed 15 minutes before the earlier truck leaves or wait for the original pickup.';
+ const gap=flexible[hours]-fixed[hours];
+ $('ready').innerHTML='<strong>'+fmt(fixed[hours])+' with a fixed departure</strong> · '+fmt(flexible[hours])+' with flexible pickup. '+(gap?fmt(gap)+' orders depend on the pickup rule. ':'')+'A fixed truck takes parcels packed at least 15 minutes before departure. Others wait for the original truck. Flexible pickup can save up to each parcel’s full wait.';
  $('hours').textContent=hours+' h';
  $('slider').setAttribute('aria-valuetext',hours+' hours earlier');
  $('saved').textContent=fmt(n);
  $('scenario').textContent='of '+fmt(s.late)+' late '+active+' orders would arrive on time. The late rate would be '+pct((s.late-n)/s.n)+'.';
+ const gain=n-recovered[hours-1];
  $('increment').textContent=hours===0?'At zero hours, the original delivery times stay in place.':
-   'Moving from '+(hours-1)+' h to '+hours+' h brings '+fmt(n-recovered[hours-1])+' more orders back on time.';
+   'Moving from '+(hours-1)+' h to '+hours+' h '+(gain===0?'leaves the total unchanged.':gain>0?'brings '+fmt(gain)+' more orders back on time.':'recovers '+fmt(-gain)+' fewer orders as more parcels miss the earlier truck.');
  bars.forEach((button,i)=>button.setAttribute('aria-pressed',i===hours));
 }
 function select(h){
@@ -440,8 +471,11 @@ function select(h){
   return '<div class="stage"><span>'+label+'</span><div class="axis"><i style="left:'+start+'%;width:'+Math.abs(z)*75/scale+'%;background:'+color+'"></i></div><b>'+(minutes>0?'+':'')+minutes.toFixed(1)+' min</b></div>';
  }).join('');
  const scenarios=filter(data.scenarios,h);
- recovered=bars.map((_,i)=>sum(scenarios.filter(d=>d.hours===i),'recovered'));
- const peak=Math.max(1,...recovered);
+ flexible=bars.map((_,i)=>sum(scenarios.filter(d=>d.hours===i),'recovered'));
+ const groups=filter(series,h);
+ fixed=bars.map((_,i)=>groups.reduce((s,r)=>s+r.strict[i],0));
+ recovered=$('policy').value==='fixed'?fixed:flexible;
+ const peak=Math.max(1,...flexible);
  bars.forEach((button,i)=>{
   button.innerHTML=fmt(recovered[i])+'<i style="height:'+78*recovered[i]/peak+'%"></i>';
   button.setAttribute('aria-label',i+' h earlier, '+fmt(recovered[i])+' orders back on time');
@@ -464,7 +498,7 @@ function draw(){
  receipts();
  const s=stats(),metric=(name,val,note)=>'<div><small>'+name+'</small><b>'+val+'</b><p>'+note+'</p></div>';
  const delta=100*(s.actual-s.prior);
- $('finding').textContent='The late order rate '+(delta<0?'fell':'rose')+' by '+Math.abs(delta).toFixed(2)+' percentage points from weeks 1–4 to weeks 5–8. Try an earlier pickup to see how many late orders it could save.';
+ $('finding').textContent='The late rate '+(delta<0?'fell':'rose')+' by '+Math.abs(delta).toFixed(2)+' percentage points between weeks 1–4 and weeks 5–8. Select a site to test an earlier pickup.';
  const points=n=>signed(n*100)+'<span> pp</span>';
  $('metrics').innerHTML=metric('Earlier late rate',pct(s.prior),'Weeks 1–4')+
    metric('Current late rate',pct(s.actual),fmt(s.late)+' of '+fmt(s.n)+' orders')+
@@ -479,5 +513,5 @@ function draw(){
  select(active);
 }
 $('audit').textContent='DuckDB removed '+fmt(data.counts.replays)+' repeated scans from '+fmt(data.counts.scans)+' records. All '+fmt(data.counts.parcels)+' parcels reconciled to orders. Only complete synthetic delivery histories are included.';
-$('service').onchange=draw;$('pieces').onchange=draw;$('slider').oninput=replay;draw();
+$('policy').onchange=()=>select(active);$('service').onchange=draw;$('pieces').onchange=draw;$('slider').oninput=replay;draw();
 </script></body></html>

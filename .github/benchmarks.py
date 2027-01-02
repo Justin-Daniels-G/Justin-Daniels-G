@@ -70,7 +70,7 @@ def build(local=None):
     c = ops['counts']
     rows[-1] += (f"{c['scans']:,} scans for {c['orders']:,} orders | "
                  f"{c['order_facts']:,} order rows after removing {c['replays']:,} repeated scans | "
-                 f"Reducing waits by up to two hours at Cedar brought {ops['comparison']['Cedar']['recovered']:,} simulated orders back on time "
+                 f"Flexible pickup up to two hours earlier at Cedar brought {ops['comparison']['Cedar']['recovered']:,} simulated orders back on time "
                  "assuming transit times stayed fixed. |")
 
     a = read('broadband','reports/audit.json','Public Data Lab')

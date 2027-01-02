@@ -11,12 +11,20 @@ def verify(browser, docs, revision):
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     deadline = monotonic() + 160
     pending = {path.name: path for path in docs.glob('*.html')}
+    pending.update({f'art/{path.name}': path for path in (docs / 'art').glob('share-*.png')})
     attempt = 0
     while pending and monotonic() < deadline:
         attempt += 1
         for name, path in list(pending.items()):
             try:
-                response = page.goto(SITE + name + f'?v={revision[:12]}-{attempt}',
+                url = SITE + name + f'?v={revision[:12]}-{attempt}'
+                if name.startswith('art/'):
+                    preview = page.request.get(url, timeout=12000)
+                    if preview.status == 200 and preview.body() == path.read_bytes():
+                        print('Hosted copy verified', name)
+                        del pending[name]
+                    continue
+                response = page.goto(url,
                                      wait_until='domcontentloaded', timeout=12000)
                 if response.status != 200 or response.body() != path.read_bytes():
                     continue
@@ -33,12 +41,15 @@ def verify(browser, docs, revision):
             if name == 'fulfillment.html':
                 page.locator('#cutoff').select_option(index=4)
                 assert '2,386' in page.locator('#buckets').inner_text()
-                assert '3,725' in page.locator('#ready').inner_text()
+                assert page.inner_text('#saved') == '3,725'
+                page.select_option('#policy','flex')
+                assert page.inner_text('#saved') == '4,018'
             if name == 'relay.html':
                 assert '2 of 12' in page.locator('#releaseDecision').inner_text()
             if name == 'mobility.html':
                 page.locator('#Morning').click()
                 assert '174.8' in page.locator('#monthNote').inner_text()
+                assert '508.1' in page.locator('#monthNote').inner_text()
             if name == 'broadband.html':
                 page.locator('#est').click()
                 page.locator('#variation').select_option('200')

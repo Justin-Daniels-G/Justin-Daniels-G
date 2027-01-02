@@ -25,7 +25,8 @@ def run():
                     assert sorted(links) == sorted(featured), links
                     assert page.locator('article .preview img').count() == len(featured)
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
-                    assert page.locator('a.button:visible').count() == 3
+                    assert page.locator('a.button:visible').count() == len(featured)
+                    assert links[:3] == ['headwaters.html','controls.html','fulfillment.html']
                     assert page.locator('a[href^="mailto:"]').first.is_visible()
                     assert page.inner_text('#when') == 'June 1, 2024'
                     assert '160' in page.inner_text('#statusFlow')
@@ -62,6 +63,8 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('.numbers summary').click()
                     page.locator('#more > summary').click()
+                    assert page.locator('a.button:visible').count() == 3
+                    page.locator('#more > summary').press('Enter')
                     assert '751 rentals at 5 pm' in page.locator('#peak').inner_text()
                     page.locator('#month').press('Home')
                     assert 'January 2012' in page.locator('#period').inner_text()
@@ -197,6 +200,9 @@ def run():
                         page.locator('[data-action="0"]').click()
                     assert 'You closed at $0.00' in page.locator('#outcome').inner_text()
                 if filename == 'mobility':
+                    assert '806.5' in page.locator('#monthNote').inner_text()
+                    assert page.locator('#chart').bounding_box()['y'] < (760 if width < 500 else 625)
+                    assert page.locator('#context').is_visible()
                     assert '305.5' in page.locator('#monthNote').inner_text()
                     assert page.locator('#monthRows .month').count() == 9
                     assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
@@ -212,6 +218,14 @@ def run():
                     page.locator('#worst').click()
                     assert 'Outside' in page.locator('#note').inner_text()
                 if filename == 'fulfillment':
+                    assert page.locator('#saved').inner_text() == '3,725'
+                    assert '1,643 more orders' in page.locator('#increment').inner_text()
+                    assert page.locator('#sites').bounding_box()['y'] < (810 if width < 500 else 620)
+                    page.locator('#slider').press('End')
+                    assert page.locator('#saved').inner_text() == '4,870'
+                    assert '719 fewer' in page.locator('#increment').inner_text()
+                    page.locator('#curve button').nth(2).click()
+                    page.select_option('#policy','flex')
                     assert '3,725' in page.locator('#ready').inner_text()
                     assert '2,535' in page.locator('#buckets').inner_text()
                     assert '16.17% to 23.43%' in page.locator('#bounds').inner_text()

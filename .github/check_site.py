@@ -18,9 +18,15 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.hrefs = []
+        self.metadata = {}
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a":
+        if tag == "meta":
+            fields = dict(attrs)
+            key = fields.get('property') or fields.get('name')
+            if key:
+                self.metadata[key] = fields.get('content')
+        if tag == "a" and "href" in dict(attrs):
             self.hrefs.append(dict(attrs)["href"])
 
 
@@ -100,6 +106,17 @@ def check(local):
                 expected = response.read()
         if expected != (DOCS / filename).read_bytes():
             raise ValueError(f"{filename} differs from {repo} at {revision}")
+        demo = Links()
+        demo.feed(expected.decode("utf-8"))
+        image = f"art/share-{Path(filename).stem}.png"
+        m = demo.metadata
+        if SITE not in demo.hrefs or not m.get("description") or not m.get("og:title"):
+            raise ValueError(f"Missing return link or project details in {filename}")
+        if m.get("og:url") != SITE + filename or m.get("og:image") != SITE + image:
+            raise ValueError(f"Incorrect preview links in {filename}")
+        png = (DOCS / image).read_bytes()
+        if png[:4] != b"\x89PNG" or int.from_bytes(png[16:20]) != 1200 or int.from_bytes(png[20:24]) != 630:
+            raise ValueError(f"Incorrect preview dimensions in {image}")
         print(filename, "OK")
 
 
