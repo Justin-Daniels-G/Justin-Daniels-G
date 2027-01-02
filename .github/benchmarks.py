@@ -28,15 +28,18 @@ def build(local=None):
         rows.append(f'| [{name}]({link}) | ')
         return json.loads(text) if filename.endswith('.json') else list(csv.DictReader(text.splitlines()))
 
-    history = read('headwaters', 'headwaters/pooled.json', 'Headwaters · four gauges')
-    def comparison(period):
-        runs = [v[period] for v in history.values()]
-        wins = sum(r['trees']['mae'] < r['shared']['mae'] for r in runs)
-        return f"Trees had lower MAE at {wins} of {len(runs)} gauges across {sum(r['n'] for r in runs):,} windows"
-    rows[-1] += ("Overlapping five-day windows | " + comparison('2024') + " in 2024–25. "
-                 + comparison('2026') + " in 2026. | Shared Transformer versus local trees. No forecast weather. |")
+    history = read('headwaters', 'studies/paired.json', 'Headwaters · four gauges')
+    runs = [v['2024'] for v in history['sites'].values()]
+    gains = [100*(1-r['models']['trees']['mae']/r['models']['persistence']['mae']) for r in runs]
+    ranges = [r['models']['shared']['ci']['30'] for r in runs]
+    uncertain = sum(lo <= 0 <= hi for lo, hi in ranges)
+    rows[-1] += (f"{sum(r['n'] for r in runs):,} overlapping five-day windows in 2024–25 | "
+                 f"Trees reduced mean absolute error by {min(gains):.0f}–{max(gains):.0f}% versus repeating the last reading. "
+                 f"| The 95% ranges for the error difference between the single Transformer and trees include zero at {uncertain} of {len(runs)} gauges. |")
     rise = read('headwaters', 'studies/evidence.json', 'Poudre · reporting delay')
     page = ((local/'public-data-lab'/'headwaters'/'index.html') if local else ROOT/'docs'/'headwaters.html').read_text()
+    if json.loads(page.split('id="pairedData">')[1].split('</script>')[0]) != history:
+        raise ValueError('The four-gauge results differ from their source')
     if json.loads(page.split('id="riseData">')[1].split('</script>')[0]) != rise:
         raise ValueError('The rapid-rise display differs from its source')
     base, fresh = (rise['comparison']['models'][k] for k in ('current', 'yesterday'))
@@ -103,7 +106,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 |---|---|---|---|
 """ + '\n'.join(rows) + """
 
-[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison above uses the original paired point forecasts from v1.5.
+[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison uses the revised dates. The original v1.5 study and the June replay retain their launch calendars.
 
 ## Follow-up checks
 
@@ -117,7 +120,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Live weather scores](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) compare the three five-day forecasts on new dates. The monitor weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
+[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) tracks the weather and fresh-flow trials separately. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
 
 [Headwaters’ earlier regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
 

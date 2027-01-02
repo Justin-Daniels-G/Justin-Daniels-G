@@ -73,6 +73,18 @@ def run():
                     page.locator('#grid').click()
                     assert page.locator('.preview').first.is_visible()
                 if filename == 'headwaters':
+                    assert page.locator('.tabs a').count() == 5
+                    page.locator('.tabs a[href="#results"]').click()
+                    assert '711' in page.inner_text('#results19')
+                    assert page.locator('.maeRow').count() == 7
+                    assert '46.15' in page.inner_text('.tree19')
+                    page.locator('[data-result="eagle"]').click()
+                    assert '683' in page.inner_text('#results19')
+                    page.select_option('#year19', '2026')
+                    page.select_option('#lead19', '4')
+                    assert 'No threshold crossings' in page.inner_text('#results19')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                    page.locator('[data-result="poudre"]').click()
                     page.locator('.tabs a[href="#rises"]').click()
                     assert page.inner_text('#rFlow') == '610'
                     page.locator('#rSlider').press('Home')
@@ -89,7 +101,10 @@ def run():
                     page.locator('[data-study="eagle"]').click()
                     assert 'EAGLE RIVER' in page.inner_text('#watch18').upper()
                     assert page.locator('.strip18 strong').count() == 6
-                    assert page.locator('.split18 tbody tr').count() == 7
+                    assert page.locator('.split18').count() == 0
+                    assert '20 daily targets awaiting' in page.inner_text('.pending19')
+                    assert page.locator('#watch18 table tbody tr').count() == 5
+                    assert 'v1.7' in page.inner_text('#trial19').lower()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('[data-study="roaring"]').click()
                     page.locator('.tabs a[href="#research"]').click()
@@ -130,7 +145,8 @@ def run():
                     assert '60.9%' in page.inner_text('.meltCompare')
                     assert page.locator('[data-lead]').count() == 5
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                    page.locator('.tabs a[href="#watersheds"]').click()
+                    page.locator('.tabs a[href="#research"]').click()
+                    page.select_option('#topic19','watersheds')
                     page.locator('#map g[data-basin="clear"] circle').click()
                     assert 'Golden' in page.inner_text('main')
                     page.locator('[data-day="4"]').click()
@@ -143,7 +159,7 @@ def run():
                     assert '706 matched issues' in page.inner_text('.summaryBox').lower()
                     assert page.locator('.compare').count() == 4
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                    page.locator('.tabs a[href="#river"]').click()
+                    page.select_option('#topic19','river')
                     page.locator('#days').wait_for()
                     assert page.locator('#days button').count() == 7
                     page.select_option('#model', 'Ridge')
@@ -151,7 +167,7 @@ def run():
                     assert '23.3' in page.inner_text('.number')
                     for tab, title in [('snow', 'Water stored'), ('models', 'Which model'),
                                        ('record', 'Track record'), ('system', 'From station')]:
-                        page.locator(f'.tabs a[href="#{tab}"]').click()
+                        page.select_option('#topic19',tab)
                         page.locator('h2', has_text=title).wait_for()
                         if tab == 'models':
                             assert '723 overlapping' in page.inner_text('main')

@@ -4,9 +4,9 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 | Evidence | Evaluation set | Result | Limitation or check |
 |---|---|---|---|
-| [Headwaters · four gauges](https://github.com/Justin-Daniels-G/public-data-lab/blob/832d3b54cd52fdee08a12cf97779bf4ee1f2fdf5/headwaters/pooled.json) | Overlapping five-day windows | Trees had lower MAE at 4 of 4 gauges across 2,809 windows in 2024–25. Trees had lower MAE at 2 of 4 gauges across 1,359 windows in 2026. | Shared Transformer versus local trees. No forecast weather. |
-| [Poudre · reporting delay](https://github.com/Justin-Daniels-G/public-data-lab/blob/832d3b54cd52fdee08a12cf97779bf4ee1f2fdf5/studies/evidence.json) | 3,480 five-day windows in water years 2017–26 | Mean absolute error fell from 65.30 to 59.70 ft³/s with a one-day fresher input. Detected 26 of 109 crossings versus 17. | Historical what-if using revised observations. First release times are unverified. |
-| [Poudre · seven days](https://github.com/Justin-Daniels-G/public-data-lab/blob/832d3b54cd52fdee08a12cf97779bf4ee1f2fdf5/studies/calendar.json) | 723 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 54.079, ridge 44.552, Transformer 53.105 | Two-day reporting lag at both split boundaries. The Transformer’s 80% intervals covered 77.0% of outcomes. |
+| [Headwaters · four gauges](https://github.com/Justin-Daniels-G/public-data-lab/blob/62d459cb3809de245c613eaf118d4bad00fbabe2/studies/paired.json) | 2,801 overlapping five-day windows in 2024–25 | Trees reduced mean absolute error by 11–37% versus repeating the last reading. | The 95% ranges for the error difference between the single Transformer and trees include zero at 4 of 4 gauges. |
+| [Poudre · reporting delay](https://github.com/Justin-Daniels-G/public-data-lab/blob/62d459cb3809de245c613eaf118d4bad00fbabe2/studies/evidence.json) | 3,480 five-day windows in water years 2017–26 | Mean absolute error fell from 65.30 to 59.70 ft³/s with a one-day fresher input. Detected 26 of 109 crossings versus 17. | Historical what-if using revised observations. First release times are unverified. |
+| [Poudre · seven days](https://github.com/Justin-Daniels-G/public-data-lab/blob/62d459cb3809de245c613eaf118d4bad00fbabe2/studies/calendar.json) | 723 overlapping seven-day windows in 2024–25 | Mean absolute error in ft³/s — persistence 54.079, ridge 44.552, Transformer 53.105 | Two-day reporting lag at both split boundaries. The Transformer’s 80% intervals covered 77.0% of outcomes. |
 | [Gridshift](https://github.com/Justin-Daniels-G/gridshift/blob/a4a3b211b2fb3395e19b9e22120dc3063d94c9b7/reports/02.json) | 240 typical days per policy | Planner $251.68 → learned $264.79 per day | Earlier peak produced 21 negative days out of 240. |
 | [Next Shift](https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/9cf5c5b8ba49f8c3c4c2b130d0fb0bb6fc31d6a4/output/metrics.json) | 271 of 276 five-hour windows | Mean absolute error fell from 442.1 to 321.6 rentals | The 80% bands covered 74.5% of outcomes. Recheck calibration. |
 | [Fulfillment](https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/925e9fad0cb9f10c53bfc154a12b43c95637d368/results/summary.json) | 1,240,177 scans for 200,000 orders | 200,000 order rows after removing 24,317 repeated scans | Reducing waits by up to two hours at Cedar brought 4,018 simulated orders back on time assuming transit times stayed fixed. |
@@ -14,7 +14,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 | [Relay](https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/dacd96cf65785b0847ad0bd1d08ab5a74d953d5f/reports/metrics.json) | 36 requests at a development cutoff of 40% | Missed transfers 8 → 1, unnecessary transfers 3 → 5 | Hold release while any required transfer is missed. |
 | [Analytics Control Room](https://github.com/Justin-Daniels-G/analytics-control-room/blob/13af3260614f38efdce6b9315c9f2e6901e24f34/reports/audit.json) | March billing reconciliation | Incorrect join overstated the total by $3,168 | 89 mismatches with the faulty join, 0 after correction. Two offsetting $20 plan errors also blocked approval. |
 
-[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison above uses the original paired point forecasts from v1.5.
+[How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison uses the revised dates. The original v1.5 study and the June replay retain their launch calendars.
 
 ## Follow-up checks
 
@@ -28,7 +28,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Live weather scores](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) compare the three five-day forecasts on new dates. The monitor weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
+[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) tracks the weather and fresh-flow trials separately. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
 
 [Headwaters’ earlier regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
 

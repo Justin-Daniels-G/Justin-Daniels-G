@@ -24,6 +24,12 @@ def verify(browser, docs, revision):
                 print(name, str(exc)[:100])
                 continue
             page.locator('h1').first.wait_for(state='attached')
+            if name == 'headwaters.html':
+                page.locator('.tabs a[href="#results"]').click()
+                assert '711' in page.locator('#results19').inner_text()
+                assert page.locator('.maeRow').count() == 7
+                page.locator('.tabs a[href="#monitor"]').click()
+                assert 'v1.7' in page.locator('#trial19').inner_text().lower()
             if name == 'fulfillment.html':
                 page.locator('#cutoff').select_option(index=4)
                 assert '2,386' in page.locator('#buckets').inner_text()
