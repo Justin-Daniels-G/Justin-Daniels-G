@@ -1,4 +1,4 @@
-**[Interactive portfolio](https://justin-daniels-g.github.io/Justin-Daniels-G/)**  ·  [River forecast replay](https://justin-daniels-g.github.io/Justin-Daniels-G/#replay)  ·  [Trace a SQL error](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)  ·  [justin.gallegos.data@gmail.com](mailto:justin.gallegos.data@gmail.com)
+**[Interactive portfolio](https://justin-daniels-g.github.io/Justin-Daniels-G/)**  ·  [River forecast results](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#results)  ·  [Trace a SQL error](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)  ·  [justin.gallegos.data@gmail.com](mailto:justin.gallegos.data@gmail.com)
 
 <picture>
   <source media="(max-width: 940px)" srcset="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile-mobile.svg">
@@ -26,7 +26,7 @@ I’m interested in moving applied research into production, especially how to e
 
 ## Selected projects
 
-**[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Replay a missed rise](https://justin-daniels-g.github.io/Justin-Daniels-G/#replay) · [Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)<br>
+**[Headwaters](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html)** · [Examine the missed rise](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#rises) · [Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) · [Code](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters)<br>
 In a [2024–25 replay](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#results), boosted trees cut five-day mean absolute error by **28–37%** at three Colorado gauges compared with repeating the last reading. The estimated 10.9% gain on the Poudre was less certain. In a [ten-year replay](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/morning.md), morning readings reduced error by a median **10%** versus using yesterday’s mean. The daily forecast uses morning trees and compares eight alternatives on the same dates. [Research notes](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#experiment-history) · [Poudre seven-day record](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#record)
 
 **[Analytics Control Room](https://justin-daniels-g.github.io/Justin-Daniels-G/controls.html)** · [Corrected SQL](https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql) · [Code](https://github.com/Justin-Daniels-G/analytics-control-room)<br>
