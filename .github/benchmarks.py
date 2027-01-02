@@ -30,11 +30,17 @@ def build(local=None):
 
     history = read('headwaters', 'studies/paired.json', 'Headwaters · four gauges')
     runs = [v['2024'] for v in history['sites'].values()]
-    gains = [100*(1-r['models']['trees']['mae']/r['models']['persistence']['mae']) for r in runs]
+    def gain(r):
+        return 100*(1-r['models']['trees']['mae']/r['models']['persistence']['mae'])
+    gains = [gain(r) for r in runs if r['models']['persistence']['ci']['30'][0] > 0]
+    poudre = history['sites']['poudre']['2024']
+    lo, hi = poudre['models']['persistence']['ci']['30']
+    if len(gains) != 3 or not lo <= 0 <= hi:
+        raise ValueError('Review the headline against the revised persistence intervals')
     ranges = [r['models']['shared']['ci']['30'] for r in runs]
     uncertain = sum(lo <= 0 <= hi for lo, hi in ranges)
     rows[-1] += (f"{sum(r['n'] for r in runs):,} overlapping five-day windows in 2024–25 | "
-                 f"Trees reduced mean absolute error by {min(gains):.0f}–{max(gains):.0f}% versus repeating the last reading. "
+                 f"Trees reduced mean absolute error by {min(gains):.0f}–{max(gains):.0f}% at three gauges versus repeating the last reading. The Poudre estimate of {gain(poudre):.1f}% was less certain. "
                  f"| The 95% ranges for the error difference between the single Transformer and trees include zero at {uncertain} of {len(runs)} gauges. |")
     rise = read('headwaters', 'studies/evidence.json', 'Poudre · reporting delay')
     page = ((local/'public-data-lab'/'headwaters'/'index.html') if local else ROOT/'docs'/'headwaters.html').read_text()

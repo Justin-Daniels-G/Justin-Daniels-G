@@ -1,7 +1,7 @@
 {
   "headwaters.html": {
     "repo": "public-data-lab",
-    "revision": "2acfe57dbac4c3d3c3729ab229b9c76aee1e27ff",
+    "revision": "3042a69801cc82bcb4aeb67317b3110f9f5a8921",
     "path": "headwaters/index.html"
   },
   "controls.html": {
@@ -10,11 +10,11 @@
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "2acfe57dbac4c3d3c3729ab229b9c76aee1e27ff"
+    "revision": "3042a69801cc82bcb4aeb67317b3110f9f5a8921"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
-    "revision": "a99c487afdd16404c40474a72db6ef8078712389"
+    "revision": "f137071d819c43c28abfcec435cc252c19dc88cc"
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
@@ -27,7 +27,7 @@
   },
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
-    "revision": "ec62a87fb4a5f0e939ce5b5e7ea96ca174ab5e4b"
+    "revision": "1c1e6461beb7b638ee32b180e77368475212e378"
   },
   "gridshift.html": {
     "repo": "gridshift",

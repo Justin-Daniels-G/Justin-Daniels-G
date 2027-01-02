@@ -79,6 +79,7 @@ def run():
                     assert page.locator('.tabs a').count() == 5
                     page.locator('.tabs a[href="#results"]').click()
                     assert '711' in page.inner_text('#results19')
+                    assert 'estimated gain is uncertain' in page.inner_text('#results19')
                     assert page.locator('.maeRow').count() == 7
                     assert '46.15' in page.inner_text('.tree19')
                     page.locator('[data-result="eagle"]').click()
@@ -218,6 +219,7 @@ def run():
                     page.locator('#worst').click()
                     assert 'Outside' in page.locator('#note').inner_text()
                 if filename == 'fulfillment':
+                    assert 'Cedar simulation' in page.inner_text('#finding')
                     assert page.locator('#saved').inner_text() == '3,725'
                     assert '1,643 more orders' in page.locator('#increment').inner_text()
                     assert page.locator('#sites').bounding_box()['y'] < (810 if width < 500 else 620)
@@ -260,6 +262,7 @@ def run():
                     assert page.inner_text('#badge') == 'BLOCKED'
                     assert page.locator('#buttons').is_hidden()
                 if filename == 'relay':
+                    assert 'Would I ship this support bot? Not yet.' == page.inner_text('#verdict')
                     assert '2 of 12' in page.locator('#releaseDecision').inner_text()
                     assert '4 came from low scores' in page.locator('#abstention').inner_text()
                     assert page.locator('#matrix button').count() == 36

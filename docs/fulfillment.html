@@ -498,7 +498,7 @@ function draw(){
  receipts();
  const s=stats(),metric=(name,val,note)=>'<div><small>'+name+'</small><b>'+val+'</b><p>'+note+'</p></div>';
  const delta=100*(s.actual-s.prior);
- $('finding').textContent='The late rate '+(delta<0?'fell':'rose')+' by '+Math.abs(delta).toFixed(2)+' percentage points between weeks 1–4 and weeks 5–8. Select a site to test an earlier pickup.';
+ $('finding').textContent='The late rate '+(delta<0?'fell':'rose')+' by '+Math.abs(delta).toFixed(2)+' percentage points between weeks 1–4 and weeks 5–8. I built a longer pickup wait into the Cedar simulation. Select a site to test an earlier pickup.';
  const points=n=>signed(n*100)+'<span> pp</span>';
  $('metrics').innerHTML=metric('Earlier late rate',pct(s.prior),'Weeks 1–4')+
    metric('Current late rate',pct(s.actual),fmt(s.late)+' of '+fmt(s.n)+' orders')+
