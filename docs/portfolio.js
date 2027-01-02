@@ -179,20 +179,21 @@ window.addEventListener('resize',drawRiver);
   const buttons=[...document.querySelectorAll('[data-flow]')];
   const slider=byId('date'), play=byId('play'), motion=byId('motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const draw=headwatersScene(byId('current'),flowData[0]);
+  const initialFlow=flowData[Number(slider.defaultValue)-1];
+  const draw=headwatersScene(byId('current'),initialFlow);
   const names={observed:'Observed',trees:'Local trees',shared:'Shared Transformer'};
   const mediaIcons={
     play:'<path d="M5 2v14l11-7Z"/>',
     pause:'<path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/>'
   };
-  let mode='observed', target=flowData[0], flow=target;
+  let mode='observed', target=initialFlow, flow=target;
   let moving=!reduced.matches, visible=true, raf=0, last=0, clock=0, timer;
   function animate(time) {
     raf=0;
     if(!visible || document.hidden) return;
     if(time-last>=32 || !last) {
       const dt=Math.min(.075,(time-last)/1000);
-      if(moving)clock+=dt*(.061+.138*Math.sqrt(flow/1000));
+      if(moving)clock+=dt*(.015+.017*Math.sqrt(flow/1000));
       flow+= (target-flow)*(1-Math.exp(-dt*7));
       if(Math.abs(flow-target)<.5 || reduced.matches || !moving)flow=target;
       draw(flow,clock);
@@ -235,7 +236,7 @@ window.addEventListener('resize',drawRiver);
     }
     target=values[mode];
     slider.setAttribute('aria-valuetext',date+', 2024. Observed '+values.observed+' cubic feet per second.');
-    byId('statusFlow').textContent=(day<6?'Forecasts begin June 6':names[mode]+' · '+target+' ft³/s')+'  ·  '+(day<6?'Observed '+target+' ft³/s':'Select a value to compare flows');
+    byId('statusFlow').textContent=(day<6?'Forecasts begin June 6':names[mode]+' · '+target+' ft³/s')+'  ·  '+(day<6?'Observed '+target+' ft³/s':'Pick a flow to compare');
     const points=flowData.map((value,i)=>[i*100,70-60*value/1000]);
     const path=points.map(p=>p.join(',')).join(' ');
     const [x,y]=points[day-1];
@@ -283,7 +284,7 @@ window.addEventListener('resize',drawRiver);
   document.querySelector('.numbers').addEventListener('toggle',drawRiver);
   document.querySelector('.transport').hidden=false;
   motion.hidden=false;
-  slider.value=slider.min;
+  slider.value=slider.defaultValue;
   setMotion(moving);
   render();
 })();

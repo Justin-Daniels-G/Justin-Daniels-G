@@ -8,7 +8,7 @@
 <meta property="og:title" content="Justin Gallegos · Data science &amp; analytics engineering">
 <meta property="og:image" content="https://justin-daniels-g.github.io/Justin-Daniels-G/art/overview.png">
 <link rel="icon" href="art/mark.svg">
-<link rel="stylesheet" href="portfolio.css?v=d8f1f95da4d6">
+<link rel="stylesheet" href="portfolio.css?v=eb002e149987">
 </head>
 <body>
 <header id="top">
@@ -17,7 +17,7 @@
 <span class="role">Data science &amp; analytics engineering</span>
 <a href="#projects">Projects</a>
 <a class="out" href="https://github.com/Justin-Daniels-G">GitHub</a>
-<a class="mail" href="mailto:justin.gallegos.data@gmail.com">justin.gallegos.data@gmail.com</a>
+<a class="mail" href="mailto:justin.gallegos.data@gmail.com"><span class="long">justin.gallegos.data@gmail.com</span><span class="short">Email</span></a>
 </nav>
 <section id="replay" aria-labelledby="headline">
 <div class="panorama">
@@ -31,29 +31,29 @@
 <div class="intro wrap">
 <div class="eyebrow"><svg aria-hidden="true" width="28" height="20" viewBox="0 0 28 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 15 10 3l6 8 4-5 7 9M5 10l5-1 4 1M1 18q4-2 9 0t9 0t8 0"/></svg> Colorado &nbsp; / &nbsp; River forecasting</div>
 <h1 id="headline">Headwaters</h1>
-<p>In a 2024–25 replay, boosted trees cut five-day forecast error by 28–37% at three Colorado gauges versus repeating the last reading. The Poudre gain was smaller and less certain.</p>
-<p class="prompt">The original trees and the Transformer both missed a Poudre surge from 115 to 987 ft³/s.</p>
-<div class="actions"><a class="primary" href="headwaters.html#results">Compare results <span aria-hidden="true">→</span></a><a href="headwaters.html#rises">Replay the missed surge <span aria-hidden="true">→</span></a></div>
+<p>In a 2024–25 replay, boosted trees cut five-day forecast error by 28–37% at three Colorado gauges compared with repeating the last reading. The Poudre gain was smaller and less certain.</p>
+<p class="prompt"><a href="headwaters.html#rises">Why did the trees and the Transformer both miss the Poudre surge? →</a></p>
+<div class="actions"><a class="primary" href="headwaters.html#results">Compare results <span aria-hidden="true">→</span></a><a href="#projects">Browse projects <span aria-hidden="true">↓</span></a></div>
 </div>
 <button type="button" id="motion" hidden aria-label="Pause river animation" title="Pause river animation"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12M13 3v12" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
 </div>
 <div class="console wrap">
-<div class="gauge"><div class="location">Poudre at Fort Collins</div><div id="when">June 1, 2024</div></div>
+<div class="gauge"><div class="location">Poudre at Fort Collins</div><div id="when">June 6, 2024</div></div>
 <div class="transport" hidden>
 <button type="button" id="play" aria-label="Play ten-day replay" title="Play ten-day replay"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v14l11-7Z"/></svg></button>
 <div class="rail"><svg id="spark" viewBox="0 0 900 80" preserveAspectRatio="none" aria-hidden="true"></svg>
-<input id="date" type="range" min="1" max="10" value="1" step="1" aria-label="Day of historical replay, June 2024">
+<input id="date" type="range" min="1" max="10" value="6" step="1" aria-label="Day of historical replay, June 2024">
 <div class="scrubDates" aria-hidden="true"><span>Jun 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
 </div>
 </div>
 <div class="measurements" role="group" aria-label="Select which flow drives the illustration. Daily means in cubic feet per second.">
-<button type="button" data-flow="observed" aria-pressed="true"><span>Observed</span><b>160</b></button>
-<button type="button" data-flow="trees" aria-pressed="false" disabled><span>Local trees</span><b>—</b></button>
-<button type="button" data-flow="shared" aria-pressed="false" disabled><span>Transformer</span><b>—</b></button>
+<button type="button" data-flow="observed" aria-pressed="true"><span>Observed</span><b>900</b></button>
+<button type="button" data-flow="trees" aria-pressed="false" disabled><span>Local trees</span><b>144</b></button>
+<button type="button" data-flow="shared" aria-pressed="false" disabled><span>Transformer</span><b>224</b></button>
 </div>
 </div>
 <div class="subline wrap">
-<div id="statusFlow" role="status">June 1 · Observed daily mean flow of 160 ft³/s</div>
+<div id="statusFlow" role="status">June 6 · Observed daily mean flow of 900 ft³/s</div>
 <details class="numbers"><summary>Forecast chart &amp; method</summary>
 <div class="study">
 <figure class="river" aria-labelledby="replayTitle">
@@ -84,55 +84,55 @@
 <button aria-pressed="false" id="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>List</button></div></div>
 <div class="work">
 <article>
-<a href="headwaters.html" class="preview" aria-label="Open Headwaters, forecast ranges for four Colorado rivers."><img src="art/headwaters.svg" width="480" height="274" alt=""></a>
-<div class="method">River forecasting · PyTorch + GitHub Actions</div>
-<h3><a href="headwaters.html">Headwaters</a></h3>
-<p>Morning readings cut five-day forecast error by a median 10% versus using yesterday’s mean across four gauges and ten historical water years. The daily forecast uses morning trees and tracks eight alternatives on the same dates.</p>
-<nav aria-label="Headwaters"><a class="button" href="headwaters.html">Explore the map</a><a href="headwaters.html#results">Ten-year replay</a><a href="headwaters.html#research">Weather test</a><a href="headwaters.html#monitor">Forecast log</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters">Code</a></nav>
-</article>
-<article>
-<a href="controls.html" class="preview" aria-label="Open Analytics Control Room, a simulation. The join increased March billings from $11,380 to $14,548."><img src="art/ledger.svg" width="480" height="274" alt=""></a>
 <div class="method">Data quality · SQL + SQLite</div>
 <h3><a href="controls.html">Analytics Control Room</a></h3>
+<a href="controls.html" class="preview" aria-label="Open Analytics Control Room, a simulation. The join increased March billings from $11,380 to $14,548."><img src="art/ledger.svg" width="480" height="274" alt=""></a>
 <p>A SQL join turned a $24 bill into $72 in a fictional ledger. Checking for duplicate accounts missed the error. Reconciling each bill exposed a $3,168 overstatement.</p>
 <nav aria-label="Analytics Control Room"><a class="button" href="controls.html">Trace the $24 bill</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room/blob/main/sql/report.sql">SQL</a><a href="https://github.com/Justin-Daniels-G/analytics-control-room">Code</a></nav>
 </article>
 <article>
-<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence. Simulated fixed departures at Cedar recover 3,725 orders at two hours and peak at 5,589 at five hours."><img src="art/dock.svg" width="480" height="274" alt=""></a>
 <div class="method">Operations · DuckDB + SQL</div>
 <h3><a href="fulfillment.html">Fulfillment Intelligence</a></h3>
+<a href="fulfillment.html" class="preview" aria-label="Open Fulfillment Intelligence. Simulated fixed departures at Cedar recover 3,725 orders at two hours and peak at 5,589 at five hours."><img src="art/dock.svg" width="480" height="274" alt=""></a>
 <p>Moving Cedar’s pickup two hours earlier brings 3,725 orders back on time in this simulation. Move it too early and parcels miss the truck. Check what the team knew at week close.</p>
 <nav aria-label="Fulfillment Intelligence"><a class="button" href="fulfillment.html">Test a pickup</a><a href="fulfillment.html#receipts">Delayed scans</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence/blob/main/Fulfillment.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/fulfillment-intelligence">Code</a></nav>
+</article>
+<article>
+<div class="method">Forecasting · PyTorch + Actions</div>
+<h3><a href="headwaters.html">Headwaters</a></h3>
+<a href="headwaters.html" class="preview" aria-label="Open Headwaters, forecast ranges for four Colorado rivers."><img src="art/headwaters.svg" width="480" height="274" alt=""></a>
+<p>Morning readings cut five-day forecast error by a median 10% versus using yesterday’s mean across four gauges and ten historical water years. The daily forecast uses morning trees and tracks eight alternatives on the same dates.</p>
+<nav aria-label="Headwaters"><a class="button" href="headwaters.html">Explore the map</a><a href="headwaters.html#results">Ten-year replay</a><a href="headwaters.html#research">Weather test</a><a href="headwaters.html#monitor">Forecast log</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters">Code</a></nav>
 </article>
 </div>
 <details id="more" open>
 <summary>More studies <span>AI evaluation, energy, mobility and broadband</span></summary>
 <div class="work extras">
 <article>
-<a href="relay.html" class="preview" aria-label="Open Relay, a simulated support test. The keyword rule flagged all 36 requests and all 12 refusals."><img src="art/relay.svg" width="480" height="274" alt=""></a>
 <div class="method">Model evaluation · scikit-learn</div>
 <h3><a href="relay.html">Relay</a></h3>
+<a href="relay.html" class="preview" aria-label="Open Relay, a simulated support test. The keyword rule flagged all 36 requests and all 12 refusals."><img src="art/relay.svg" width="480" height="274" alt=""></a>
 <p>I tested a keyword rule on simulated support chats. It caught all 36 requests for a person and also flagged all 12 messages that said “No callback needed.”</p>
 <nav aria-label="Relay"><a class="button" href="relay.html">Inspect the miss</a><a href="relay.html#release">Release check</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/src/behavior.py">Paired tests</a><a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Code</a></nav>
 </article>
 <article>
-<a href="gridshift.html" class="preview" aria-label="Open Gridshift. Learned dispatch averaged $264.79 versus $251.68 per simulated day under typical conditions."><img src="art/gridshift.svg" width="480" height="274" alt=""></a>
 <div class="method">Reinforcement learning · Python + SQL</div>
 <h3><a href="gridshift.html">Gridshift</a></h3>
+<a href="gridshift.html" class="preview" aria-label="Open Gridshift. Learned dispatch averaged $264.79 versus $251.68 per simulated day under typical conditions."><img src="art/gridshift.svg" width="480" height="274" alt=""></a>
 <p>Can you beat a battery controller without seeing the next price? My learned policy gained $13.11 per simulated day over the planner. When the price peak shifted earlier, it lost money on 21 of 240 simulated days.</p>
 <nav aria-label="Gridshift"><a class="button" href="gridshift.html">Replay a day</a><a href="gridshift.html#benchmarks">Benchmarks</a><a href="gridshift.html#challenge">Run a shift</a><a href="https://github.com/Justin-Daniels-G/gridshift">Code</a></nav>
 </article>
 <article>
-<a href="mobility.html" class="preview" aria-label="Open Next Shift · Bike rentals. October 2012 evening rentals and ridge predictions. October 29 has no observed count."><img src="art/ride.svg" width="480" height="274" alt=""></a>
 <div class="method">Forecasting · Python + Jupyter</div>
 <h3><a href="mobility.html">Next Shift · Bike rentals</a></h3>
+<a href="mobility.html" class="preview" aria-label="Open Next Shift · Bike rentals. October 2012 evening rentals and ridge predictions. October 29 has no observed count."><img src="art/ride.svg" width="480" height="274" alt=""></a>
 <p>In late 2012, ridge regression cut mean absolute error by 27.3% compared with using last week’s rentals. Leave one December week out of scoring and boosted trees take the lead.</p>
 <nav aria-label="Next Shift · Bike rentals"><a class="button" href="mobility.html">Explore forecasts</a><a href="mobility.html#months">Monthly errors</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting/blob/main/Next-Shift.ipynb">Notebook</a><a href="https://github.com/Justin-Daniels-G/urban-mobility-forecasting">Code</a></nav>
 </article>
 <article>
-<a href="broadband.html" class="preview" aria-label="Open Colorado broadband. Fremont moves from first by share to eleventh by count. Denver moves from ninth to first."><img src="art/range.svg" width="480" height="274" alt=""></a>
 <div class="method">Geography · Python + SQLite</div>
 <h3><a href="broadband.html">Colorado broadband</a></h3>
+<a href="broadband.html" class="preview" aria-label="Open Colorado broadband. Fremont moves from first by share to eleventh by count. Denver moves from ninth to first."><img src="art/range.svg" width="480" height="274" alt=""></a>
 <p>Among 16 selected Colorado counties in 2020–24, Denver had the highest estimated count of households without a broadband subscription. By percentage, Fremont ranked first and Denver tied for ninth.</p>
 <nav aria-label="Colorado broadband"><a class="button" href="broadband.html">Compare counties</a><a href="broadband.html#profile">Rank sensitivity</a><a href="https://github.com/Justin-Daniels-G/public-data-lab/blob/main/tests/test_lab.py">Tests</a><a href="https://github.com/Justin-Daniels-G/public-data-lab">Code</a></nav>
 </article>
@@ -156,7 +156,7 @@
 <div><strong>Justin Gallegos</strong><a href="mailto:justin.gallegos.data@gmail.com">Email Justin</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G/archive/refs/heads/main.zip">Download demos</a><a href="https://github.com/Justin-Daniels-G/Justin-Daniels-G">Site code</a><a href="#top">Back to top ↑</a></div>
 <p>Hourly chart adapted from Hadi Fanaee-T, <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> (2013), UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are monthly means for each observed hour in 2012. Missing hours are excluded. Lines between observations are interpolated.</p>
 </footer>
-<script src="valley.js?v=3accc50daf72"></script>
-<script src="portfolio.js?v=bd71e5e8b522"></script>
+<script src="valley.js?v=5d82a5c48418"></script>
+<script src="portfolio.js?v=3af77b4a26c9"></script>
 </body>
 </html>

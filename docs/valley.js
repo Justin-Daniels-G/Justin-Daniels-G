@@ -56,22 +56,23 @@ function headwatersScene(canvas, initialFlow) {
     }
     return p;
   }
-  const flecks=Array.from({length:345},()=>({
+  const flecks=Array.from({length:205},()=>({
     pos:random(), offset:random()*1.94-.97, speed:.75+.55*random(),
-    alpha:.3+random()*.65,length:1+random()**2*8
+    alpha:.2+random()*.4,length:1+random()**2*6
   }));
+  const widthFor=flow=>.5*sqrt(flow/1000);
   function riverbed(flow){
-    const size=sqrt(flow/1000);
+    const size=widthFor(flow);
     const strip=paint(ctx.createLinearGradient(0,horizon,0,H),[[0,'#fff5ad'],[.09,'#ffbf96'],[.2,'#83e6df'],[.42,'#13bec7'],[.82,'#0995a9'],[1,'#06597d']]);
     shape(banks(size*1.15),'#0c4858');
-    ctx.shadowBlur=16;ctx.shadowColor='#3bf8ffae';shape(banks(size),strip);ctx.shadowBlur=0;
+    ctx.shadowBlur=7;ctx.shadowColor='#3bf8ffae';shape(banks(size),strip);ctx.shadowBlur=0;
     for(let k=-12;k<=12;k++){
       const off=k/12;
       line(rows.map((r,i)=>stream(i,off+noise(i/19,k)*.042,size)),abs(k)===12?'#adfffaaa':k%3?'#b1fffd35':'#06446955',k%3?1:1.8);
     }
   }
   function highlights(flow,clock){
-    const size=sqrt(flow/1000);
+    const size=widthFor(flow);
     ctx.lineCap='round';
     for (const f of flecks) {
       const phase=(f.pos+clock*f.speed)%1;

@@ -26,10 +26,15 @@ def run():
                     assert page.locator('article .preview img').count() == len(featured)
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
                     assert page.locator('a.button:visible').count() == len(featured)
-                    assert links[:3] == ['headwaters.html','controls.html','fulfillment.html']
+                    assert links[:3] == ['controls.html','fulfillment.html','headwaters.html']
                     assert page.locator('a[href^="mailto:"]').first.is_visible()
-                    assert page.inner_text('#when') == 'June 1, 2024'
-                    assert '160' in page.inner_text('#statusFlow')
+                    assert page.locator('.role').is_visible()
+                    assert page.locator('.actions a[href="#projects"]').is_visible()
+                    assert page.inner_text('#when') == 'June 6, 2024'
+                    assert page.locator('#date').input_value() == '6'
+                    assert '900' in page.inner_text('#statusFlow')
+                    assert page.locator('.measurements b').all_text_contents() == ['900', '144', '224']
+                    assert page.locator('.measurements button:enabled').count() == 3
                     page.locator('#motion').click()
                     page.locator('#date').press('Home')
                     assert '160' in page.inner_text('#statusFlow')
@@ -323,7 +328,10 @@ def run():
             assert page.locator('#motion').get_attribute('title') == 'Animate river'
             assert page.locator('#current').bounding_box()['height'] > 100
             pixels = "Array.from(document.querySelector('#current').getContext('2d').getImageData(0,0,1020,480).data).filter((v,i)=>i%4===3 && v>180).length"
+            initial = page.evaluate(pixels)
+            page.locator('#date').press('Home')
             low = page.evaluate(pixels)
+            assert initial > low > 0
             page.locator('#date').press('End')
             high = page.evaluate(pixels)
             assert high > low > 0
