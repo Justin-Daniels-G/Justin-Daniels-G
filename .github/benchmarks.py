@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 import csv
 import json
 from pathlib import Path
+from statistics import median
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,34 @@ def build(local=None):
                  f"Mean absolute error fell from {base['mae']:.2f} to {fresh['mae']:.2f} ft³/s with a one-day fresher input. "
                  f"Detected {fresh['hits']} of {rise['risk']['crossings']} crossings versus {base['hits']}. | "
                  "Historical what-if using revised observations. First release times are unverified. |")
+    annual = read('headwaters', 'studies/morning-years.csv', 'Morning flow · ten years')
+    expected = [{k:(v if k=='site' else float(v)) for k,v in row.items()} for row in annual]
+    if json.loads(page.split('id="rollingData">')[1].split('</script>')[0]) != expected:
+        raise ValueError('The ten-year chart differs from its source')
+    changes = [100*(1-r['morning']/r['fresh']) for r in expected]
+    wins = sum(x>0 for x in changes)
+    if len(changes) != 40 or wins != 40 or round(median(changes), 1) != 10:
+        raise ValueError('Review the morning headline')
+    rows[-1] += (f"{sum(int(r['windows']) for r in annual):,} overlapping forecasts, four gauges in water years 2017–26 | "
+                 f"Morning trees reduced MAE versus trees with yesterday’s flow in {wins} of {len(changes)} gauge-years. "
+                 f"Median reduction {median(changes):.1f}%. | "
+                 "Annual refits. Revised observations may have arrived too late for real forecasts. |")
+    morning = read('headwaters', 'studies/morning.json', 'Morning flow · fixed fits')
+    if json.loads(page.split('id="morningData">')[1].split('</script>')[0]) != morning:
+        raise ValueError('The morning study differs from its source')
+    early = morning['pooled']['2024']
+    rows[-1] += (f"{early['crossings']} crossing windows, {early['distinct']} gauge and date combinations in 2024–25 | "
+                 f"Morning trees caught {early['models']['morning']['hits']} windows with "
+                 f"{early['models']['morning']['false_alarms']} false alarms. | "
+                 f"Only {early['models']['morning']['early_within_one_dates']} dates had the crossing timed within a day "
+                 "at least three calendar days ahead. |")
+    climate = read('headwaters', 'studies/climate.csv', 'Climate and local trends')
+    mei = [100*(float(r['mei'])/float(r['morning'])-1) for r in climate]
+    trend = [100*(float(r['local30'])/float(r['morning'])-1) for r in climate]
+    rows[-1] += (f"{len(mei)} gauge-years versus the morning model | "
+                 f"El Niño and La Niña index reduced error in {sum(x<0 for x in mei)}. "
+                 f"Median change {median(mei):+.2f}%. Local 30-day trends gave {median(trend):+.2f}%. | "
+                 "Few independent climate cycles. Both additions remain offline. |")
     river = read('headwaters', 'studies/calendar.json', 'Poudre · seven days')['seven']
     models = river["models"]
     rows[-1] += (f"{river['origins']} overlapping seven-day windows in 2024–25 | "
@@ -126,7 +155,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) tracks the weather and fresh-flow trials separately. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
+[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) tracks the weather, prior-day and morning trials separately. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
 
 [Headwaters’ earlier regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
 

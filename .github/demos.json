@@ -1,7 +1,7 @@
 {
   "headwaters.html": {
     "repo": "public-data-lab",
-    "revision": "3042a69801cc82bcb4aeb67317b3110f9f5a8921",
+    "revision": "936e22387aa2d9a228b0f889c6e34c09f930209b",
     "path": "headwaters/index.html"
   },
   "controls.html": {
@@ -10,7 +10,7 @@
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "3042a69801cc82bcb4aeb67317b3110f9f5a8921"
+    "revision": "936e22387aa2d9a228b0f889c6e34c09f930209b"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",

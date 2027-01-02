@@ -82,11 +82,19 @@ def run():
                     assert 'estimated gain is uncertain' in page.inner_text('#results19')
                     assert page.locator('.maeRow').count() == 7
                     assert '46.15' in page.inner_text('.tree19')
+                    assert '40.22' in page.inner_text('#morningResults')
+                    assert '5.2% less error' in page.inner_text('[data-result="poudre"]')
+                    assert page.locator('.yearBars .yr').count() == 10
+                    page.locator('#morningResults summary').click()
+                    assert '324 / 359' in page.inner_text('#morningResults')
+                    page.locator('#climateNote summary').click()
+                    assert '17 of 40' in page.inner_text('#climateNote')
                     page.locator('[data-result="eagle"]').click()
                     assert '683' in page.inner_text('#results19')
                     page.select_option('#year19', '2026')
                     page.select_option('#lead19', '4')
                     assert 'No threshold crossings' in page.inner_text('#results19')
+                    assert '36.25' in page.inner_text('#morningResults')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('[data-result="poudre"]').click()
                     page.locator('.tabs a[href="#rises"]').click()
@@ -109,6 +117,7 @@ def run():
                     assert '20 daily targets awaiting' in page.inner_text('.pending19')
                     assert page.locator('#watch18 table tbody tr').count() == 5
                     assert 'v1.7' in page.inner_text('#trial19').lower()
+                    assert 'separate morning trial' in page.inner_text('#morningLive')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('[data-study="roaring"]').click()
                     page.locator('.tabs a[href="#research"]').click()
