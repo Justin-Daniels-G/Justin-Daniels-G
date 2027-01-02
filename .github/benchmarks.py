@@ -105,6 +105,16 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 [How the calendar changed](https://github.com/Justin-Daniels-G/public-data-lab/blob/main/studies/calendar.md) explains the revised seven-day test and five-day ranges. The four-gauge comparison above uses the original paired point forecasts from v1.5.
 
+## Follow-up checks
+
+| Study | What the additional check showed |
+|---|---|
+| [Fulfillment](https://justin-daniels-g.github.io/Justin-Daniels-G/fulfillment.html#receipts) | At week close, 2,535 overdue orders lacked confirmation. Requiring 15 minutes for loading reduced Cedar’s two-hour estimate to 3,725. |
+| [Relay](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html#release) | The fixed policy missed two of 12 required transfers in 24 new synthetic cases. Hold release. |
+| [Gridshift](https://justin-daniels-g.github.io/Justin-Daniels-G/gridshift.html#benchmarks) | Moving the peak three hours on the same 240 days produced 20 learned-policy losses averaging $31.14. The original 21 losses above use independent days. |
+| [Next Shift](https://justin-daniels-g.github.io/Justin-Daniels-G/mobility.html#months) | December evening forecasts averaged 305.5 rentals too high. A partial year cannot establish recurring seasonality. |
+| [Broadband](https://justin-daniels-g.github.io/Justin-Daniels-G/broadband.html#profile) | Denver stays first by count under rounding alone. With independent ±2 percentage point changes, it could rank first through third. This is an assumed range. |
+
 ## Tracking changes
 
 [Live weather scores](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) compare the three five-day forecasts on new dates. The monitor weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.

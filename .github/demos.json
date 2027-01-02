@@ -10,11 +10,11 @@
   },
   "broadband.html": {
     "repo": "public-data-lab",
-    "revision": "7f068f9ec532a1b3a6150233a2c0db0e92fa7709"
+    "revision": "e3eb5aacac85466478fed4ac6b271896fa376cc4"
   },
   "relay.html": {
     "repo": "agent-evaluation-lab",
-    "revision": "68f28927eaef1ed2d1d29149ba76a30f4aef7719"
+    "revision": "dacd96cf65785b0847ad0bd1d08ab5a74d953d5f"
   },
   "cash-flow.html": {
     "repo": "Python-Financial-Dashboard",
@@ -23,14 +23,14 @@
   },
   "mobility.html": {
     "repo": "urban-mobility-forecasting",
-    "revision": "2953e38146621f8965752b401875d285adfa6690"
+    "revision": "9cf5c5b8ba49f8c3c4c2b130d0fb0bb6fc31d6a4"
   },
   "fulfillment.html": {
     "repo": "fulfillment-intelligence",
-    "revision": "633c70665c6cdf07fd96a3449a334cef6f9ea34b"
+    "revision": "925e9fad0cb9f10c53bfc154a12b43c95637d368"
   },
   "gridshift.html": {
     "repo": "gridshift",
-    "revision": "acef0e3319c6c4104a3e3466373790fa2101df7a"
+    "revision": "a4a3b211b2fb3395e19b9e22120dc3063d94c9b7"
   }
 }

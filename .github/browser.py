@@ -166,6 +166,11 @@ def run():
                     assert '-$103.20' in page.locator('#decisions').inner_text()
                     page.locator('[data-view=benchmarks]').click()
                     assert '+$14.55' in page.locator('#gain').inner_text()
+                    assert '$31.14' in page.locator('#matched').inner_text()
+                    page.locator('#advance').select_option('0')
+                    assert '0 of 240 pairs' in page.locator('#risk').inner_text()
+                    page.locator('#advance').select_option('2')
+                    assert '$25.64' in page.locator('#matched').inner_text()
                     assert page.locator('#history tr').count() >= 2
                     page.locator('[data-view=challenge]').click()
                     assert page.locator('[data-action="-1"]').is_disabled()
@@ -176,6 +181,8 @@ def run():
                         page.locator('[data-action="0"]').click()
                     assert 'You closed at $0.00' in page.locator('#outcome').inner_text()
                 if filename == 'mobility':
+                    assert '305.5' in page.locator('#monthNote').inner_text()
+                    assert page.locator('#monthRows .month').count() == 9
                     assert 'Boosted trees by 2.1' in page.locator('#omitReadout').inner_text()
                     page.locator('#rival').select_option('median_4w')
                     assert '86 of 86' in page.locator('#pairNote').inner_text()
@@ -184,10 +191,16 @@ def run():
                     assert '2,948' in page.locator('#detail').inner_text()
                     page.locator('#Morning').click()
                     assert page.locator('body').get_attribute('data-shift') == 'Morning'
+                    assert '174.8' in page.locator('#monthNote').inner_text()
                     assert '66.7%' in page.locator('#metrics').inner_text()
                     page.locator('#worst').click()
                     assert 'Outside' in page.locator('#note').inner_text()
                 if filename == 'fulfillment':
+                    assert '3,725' in page.locator('#ready').inner_text()
+                    assert '2,535' in page.locator('#buckets').inner_text()
+                    assert '16.17% to 23.43%' in page.locator('#bounds').inner_text()
+                    page.locator('#cutoff').select_option(index=4)
+                    assert '2,386' in page.locator('#buckets').inner_text()
                     assert page.locator('#saved').inner_text() == '4,018'
                     assert '1,839 more orders' in page.locator('#increment').inner_text()
                     page.locator('#curve button').nth(1).click()
@@ -217,6 +230,8 @@ def run():
                     assert page.inner_text('#badge') == 'BLOCKED'
                     assert page.locator('#buttons').is_hidden()
                 if filename == 'relay':
+                    assert '2 of 12' in page.locator('#releaseDecision').inner_text()
+                    assert '4 came from low scores' in page.locator('#abstention').inner_text()
                     assert page.locator('#matrix button').count() == 36
                     page.locator('#matrix button').nth(8).click()
                     assert 'T09' in page.locator('#trace').inner_text()
@@ -244,6 +259,9 @@ def run():
                     assert 'Garfield' in page.locator('#bars [aria-pressed=true]').inner_text()
                     page.locator('#est').click()
                     assert '23,815' in page.locator('#detail').inner_text()
+                    assert '23,648–23,983' in page.locator('#envelope').inner_text()
+                    page.locator('#variation').select_option('200')
+                    assert 'ranges from 1 to 3' in page.locator('#envelope').inner_text()
                     page.locator('#swap').click()
                     assert '23,809' in page.locator('#mismatch').inner_text()
                     page.locator('#swap').click()
@@ -273,6 +291,10 @@ def run():
             page.locator('#more > summary').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), width
             page.close()
+        import os
+        if os.getenv('GITHUB_EVENT_NAME') == 'push' and os.getenv('GITHUB_REF') == 'refs/heads/main':
+            from published import verify
+            verify(browser, DOCS, os.environ['GITHUB_SHA'])
         browser.close()
 
 

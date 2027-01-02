@@ -133,6 +133,14 @@ select{font-size:14px}.switch{width:100%}.metrics section+section{margin-top:26p
 <section><h3>Learned minus planner</h3><div class="big" id="gain"></div><p id="interval"></p>
 <svg id="dist" viewBox="0 0 480 100" preserveAspectRatio="none" role="img" aria-label="Daily change in value, ordered from worst to best"></svg>
 <p class="legend" id="counts"></p></section></div>
+<hr>
+<h3>What if only the peak moves?</h3>
+<p class="hint">Matched experiment · Replay the same 240 typical days. Hold hourly noise, solar output and the daily price level fixed. This control is separate from the two original samples above.</p>
+<label for="advance">Peak arrives earlier by </label>
+<select id="advance"><option value="0">0 hours</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3" selected>3 hours</option></select>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Mean net</th><th>Mean change</th><th>Loss days</th><th>Avg. loss¹</th><th>Worst net</th></tr></thead>
+<tbody id="matched"></tbody></table></div>
+<p id="risk" aria-live="polite"></p><p class="hint">¹ Average dollars lost on that policy’s negative days. A dash means there were no losses.</p>
 <h3>Benchmark history</h3>
 <p class="hint">Both revisions ran on the same fixed days. Switch the peak above to compare performance under a timing shift.</p>
 <div class="scroll"><table><thead><tr><th>Revision</th><th>Typical</th><th>Earlier</th><th>Days below $0<br>Typical / earlier</th></tr></thead>
@@ -198,7 +206,18 @@ function replay(){
  const first=d.moves[0].findIndex((a,i)=>a!==d.moves[1][i]);
  $('story').textContent='The learned policy finished '+usd(Math.abs(diff))+(diff>=0?' ahead of':' behind')+' the planner on day '+d.day+'. '+(first<0?'Both schedules matched.':'They first differed at '+time(first)+'. The planner chose '+move(d.moves[0][first])+' and the learned policy chose '+move(d.moves[1][first])+'.');
 }
+const paired={"0":{"planner":{"mean":251.68,"negative":0,"conditional_loss":null,"worst":34.9,"paired_change":0.0,"worse":0},"learned":{"mean":264.79,"negative":0,"conditional_loss":null,"worst":50.1,"paired_change":0.0,"worse":0}},"1":{"planner":{"mean":219.3,"negative":0,"conditional_loss":null,"worst":3.8,"paired_change":-32.37,"worse":219},"learned":{"mean":238.71,"negative":0,"conditional_loss":null,"worst":8.0,"paired_change":-26.08,"worse":210}},"2":{"planner":{"mean":166.07,"negative":9,"conditional_loss":15.71,"worst":-41.2,"paired_change":-85.6,"worse":231},"learned":{"mean":186.12,"negative":8,"conditional_loss":25.64,"worst":-46.9,"paired_change":-78.67,"worse":230}},"3":{"planner":{"mean":100.36,"negative":22,"conditional_loss":25.65,"worst":-70.5,"paired_change":-151.32,"worse":239},"learned":{"mean":116.38,"negative":20,"conditional_loss":31.14,"worst":-83.9,"paired_change":-148.41,"worse":237}}};
+function timing(){
+ const days=paired[$('advance').value];
+ $('matched').innerHTML=['planner','learned'].map(k=>{
+  const d=days[k];
+  return '<tr><th scope="row">'+(k==='planner'?'Planner':'Learned')+'</th><td>'+usd(d.mean)+'</td><td>'+usd(d.paired_change)+'</td><td>'+d.negative+'</td><td>'+(d.conditional_loss===null?'—':usd(d.conditional_loss))+'</td><td>'+usd(d.worst)+'</td></tr>';
+ }).join('');
+ $('risk').textContent='The learned policy earned less than on its original day in '+days.learned.worse+' of 240 pairs.'+(days.learned.negative?' It lost money on fewer days than the planner, but the average loss was larger.':' Neither policy had a negative day.');
+}
+$('advance').onchange=timing;
 function benchmark(){
+ timing();
  const s=scenario(),v=data.stats[s],daily=data.days.filter(row=>row[0]===s).map(r=>r[5]/10).sort((a,b)=>a-b);
  $('finding').textContent=s==='test'?'The learned policy earned more on average, but lost to the planner on '+v.losses+' days. Switch to Earlier peak to see what happens when the price surge arrives three hours sooner.':'The learned policy still beats the planner on average, yet it ends below zero on '+v.negative_days+' days. Inspect Largest shortfall in the replay before trusting the average.';
  $('bars').innerHTML=['planner','learned','oracle'].map((k,i)=>'<div class="chartrow"><div class="line"><span>'+['01 · Planner','02 · Learned policy','Hindsight ceiling'][i]+'</span><b>'+usd(v[k])+'</b></div><div class="bar" style="width:'+100*v[k]/300+'%"></div></div>').join('');

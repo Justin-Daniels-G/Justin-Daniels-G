@@ -108,6 +108,13 @@ a{text-underline-offset:3px}.intro a{white-space:nowrap}
  .intro h1{font-size:37px}.intro small{font-size:9.5px}.intro p{font-size:14px}
  .metrics span{font-size:12px}
 }
+#months p{font-size:14px;max-width:82ch;margin:10px 0}
+.month{display:grid;grid-template-columns:38px 48px minmax(34px,1fr) 54px 48px 48px;align-items:center;gap:8px;padding:5px 0;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.month span:first-child{text-align:left}
+.month i{height:10px;position:relative;background:linear-gradient(to right,#f2f3f4 49.7%,#37494f 49.7% 50.3%,#f2f3f4 50.3%)}
+.month i b{position:absolute;top:0;height:100%}
+.phaseLabel{margin-top:8px;padding:5px 0;border-top:1px solid #c7c8c3;font-size:13px;font-weight:700}
+@media(max-width:540px){.month{font-size:11px;grid-template-columns:27px 34px minmax(28px,1fr) 41px 35px 35px;gap:4px}}
 </style></head>
 <body id="page" data-shift="Evening"><div class="mast">
 <header><div class="brand"><svg width="52" height="34" viewBox="0 0 60 38" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -239,6 +246,13 @@ a{text-underline-offset:3px}.intro a{white-space:nowrap}
 <div class="rail"><label for="day" class="tag">Inspect date</label><input type="range" min="0" max="91" id="day"><button id="worst">Largest miss</button></div>
 <div id="detail" aria-live="polite"></div><p id="note"></p>
 </section>
+<section id="months" class="panel"><small>April–December 2012 · Rolling forecasts</small>
+<h2 id="monthTitle"></h2>
+<p>Bias is the average forecast minus actual rentals. Bars left of zero show underprediction. The last two columns compare mean absolute error for ridge and last week.</p>
+<div class="month"><span>Month</span><span>Scored</span><span></span><span>Bias</span><span>Ridge</span><span>Week</span></div>
+<div id="monthRows"></div>
+<p id="monthNote"></p>
+</section>
 <div class="lower"><section class="panel"><h2>How the model was chosen</h2>
 <p>Mean absolute error in rentals across all three windows. Lower is better. The April–July results determined the choice before scoring the final quarter.</p>
 <table><thead><tr><th>Method</th><th>Apr–Jul</th><th>Oct–Dec</th></tr></thead><tbody id="models"></tbody></table>
@@ -302,7 +316,20 @@ function draw(){
  $('chart').innerHTML='<g fill="#49646b" font-size="11">'+svg+'</g><g id="marker"></g>';
  select(selected);
 }
+const months={"All":[[90,90,444.4,334.2,109.9],[93,93,314.7,265.9,28.8],[90,90,353.1,280.8,53.3],[93,93,358.3,267.5,15.1],[93,93,233.3,226.6,-55.0],[90,90,369.7,320.3,-150.0],[88,93,399.6,318.9,42.1],[90,90,492.4,306.3,156.8],[93,93,433.7,339,215.5]],"Evening":[[30,30,582.8,378.1,79.4],[31,31,460.9,332.1,-33.2],[30,30,491.2,381,0.2],[31,31,490.8,355.6,-59.5],[31,31,296.3,315.5,-99.3],[30,30,552.6,448.2,-198.3],[30,31,550.9,423.7,116.9],[30,30,553.2,328.3,218.0],[31,31,494.3,405.9,305.5]],"Midday":[[30,30,519.9,425.0,134.6],[31,31,255.7,257.4,22.1],[30,30,368.4,298.2,107.6],[31,31,380.2,276.1,66.9],[31,31,229.5,191.1,-66.7],[30,30,345.3,336.6,-178.7],[29,31,336.1,306.4,4.7],[30,30,538.2,360.1,150.7],[31,31,454.7,341.2,166.2]],"Morning":[[30,30,230.6,199.4,115.8],[31,31,227.4,208.1,97.4],[30,30,199.7,163,52.2],[31,31,203.8,170.9,38],[31,31,174.2,173.3,0.9],[30,30,211.3,176.0,-73.1],[29,31,306.7,222.9,2.2],[30,30,385.7,230.4,101.6],[31,31,352.2,269.8,174.8]]};
+function byMonth(k){
+ $('monthTitle').textContent=k+' · When does the forecast run high?';
+ const labels=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const phase={0:'Model selection',4:'Band calibration',6:'Holdout'};
+ $('monthRows').innerHTML=months[k].map(([n,total,week,ridge,bias],i)=>{
+  const width=Math.abs(bias)/320*50;
+  const bar='<i aria-hidden="true"><b style="left:'+(bias<0?50-width:50)+'%;width:'+width+'%;background:'+(bias<0?'#2246b5':'#ae4417')+'"></b></i>';
+  return (phase[i]?'<div class="phaseLabel">'+phase[i]+'</div>':'')+'<div class="month"><span>'+labels[i]+'</span><span>'+n+'/'+total+'</span>'+bar+'<b>'+(bias>0?'+':'')+bias.toFixed(1)+'</b><span>'+ridge.toFixed(1)+'</span><span>'+week.toFixed(1)+'</span></div>';
+ }).join('');
+ $('monthNote').textContent='In December the '+k.toLowerCase()+' forecast ran high by '+months[k][8][4].toFixed(1)+' rentals per window. Check staffing assumptions against recent errors. One partial year cannot establish a recurring seasonal pattern.';
+}
 function choose(k){
+ byMonth(k);
  $('page').setAttribute('data-shift',k);
  series=rows.filter(r=>r.shift===k);
  const a=summary.windows[k];
