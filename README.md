@@ -5,7 +5,7 @@
   <img src="https://raw.githubusercontent.com/Justin-Daniels-G/Justin-Daniels-G/main/profile.svg" alt="Justin Gallegos, data science and analytics engineering. ASCII self-portrait and profile. Skills and education are available in text below.">
 </picture>
 
-I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and performed predictive modeling in production. My current focus is evaluating how models behave when conditions change.
+I’m Justin Gallegos. I build reporting pipelines in Python and SQL and help teams decide whether they can trust the results. I’ve migrated reports between cloud warehouses, automated recurring analyses, and built models to forecast customer adoption. My current focus is evaluating how models behave when conditions change.
 
 <details>
 <summary>Experience, tools, and education</summary>
@@ -14,7 +14,7 @@ I build Python tools that validate inputs, track runs, and flag changes in recur
 
 - **Languages** · Python, SQL, R, C++, Java
 - **Data engineering** · SQL, DuckDB, Snowflake, Databricks, BigQuery, API ingestion, orchestration, regression testing
-- **Analysis and BI** · Jupyter, pandas, NumPy, advanced Excel, Power BI, Tableau, Looker Studio, ThoughtSpot
+- **Analysis and BI** · Jupyter, pandas, NumPy, advanced Excel, Power BI, Tableau, Looker, ThoughtSpot
 - **Machine learning** · scikit-learn, PyTorch, XGBoost, TensorFlow, Hugging Face Transformers, reinforcement learning
 - **Web and document formats** · HTML, CSS, JSON, LaTeX
 
