@@ -114,10 +114,11 @@ def run():
                     assert 'EAGLE RIVER' in page.inner_text('#watch18').upper()
                     assert page.locator('.strip18 strong').count() == 6
                     assert page.locator('.split18').count() == 0
+                    page.locator('#weatherArchive summary').first.click()
                     assert '20 daily targets awaiting' in page.inner_text('.pending19')
                     assert page.locator('#watch18 table tbody tr').count() == 5
-                    assert 'v1.7' in page.inner_text('#trial19').lower()
-                    assert 'separate morning trial' in page.inner_text('#morningLive')
+                    assert 'eight alternatives' in page.inner_text('#trial19').lower()
+                    assert 'primary forecast' in page.inner_text('#trial19')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                     page.locator('[data-study="roaring"]').click()
                     page.locator('.tabs a[href="#research"]').click()

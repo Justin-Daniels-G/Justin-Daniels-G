@@ -39,8 +39,8 @@ def verify(browser, docs, revision):
                 assert '40.22' in page.inner_text('#morningResults')
                 assert page.locator('.yr').count() == 10
                 page.locator('.tabs a[href="#monitor"]').click()
-                assert 'v1.7' in page.locator('#trial19').inner_text().lower()
-                assert 'morning trial' in page.locator('#morningLive').inner_text().lower()
+                assert 'eight alternatives' in page.locator('#trial19').inner_text().lower()
+                assert 'primary forecast' in page.locator('#watch18').inner_text().lower()
             if name == 'fulfillment.html':
                 page.locator('#cutoff').select_option(index=4)
                 assert '2,386' in page.locator('#buckets').inner_text()

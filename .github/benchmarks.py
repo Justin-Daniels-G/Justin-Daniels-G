@@ -155,7 +155,7 @@ Each project links to the exact report or ledger behind its published demo. The 
 
 ## Tracking changes
 
-[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) tracks the weather, prior-day and morning trials separately. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
+[Forecast log](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#monitor) compares the primary morning forecast with eight alternatives on matched dates. The earlier weather study keeps its own record. The log weights distinct target dates equally within a gauge. [Weather test](https://justin-daniels-g.github.io/Justin-Daniels-G/headwaters.html#research) weights forecast–target pairs equally. Both differ from the historical comparisons above.
 
 [Headwaters’ earlier regional experiment](https://github.com/Justin-Daniels-G/public-data-lab/tree/main/headwaters#five-day-regional-experiment) compares five-day predictions on two rivers. Its regional scores use a different forecast horizon from the seven-day Poudre study above.
 
